@@ -176,8 +176,8 @@ function reportWarnings({ summary, options, companyId, audit, canonicalCost }) {
     'Resultados exploratórios. A referência física segue a mesma política da candidata. O orçamento canônico permanece fixo e pode ter escopo fiscal diferente.',
     'Consulte o método de armazenagem e a base de estoque nos diagnósticos. Não há acúmulo mensal. A taxa de carregamento é uma premissa.',
     companyId === 'empresa1'
-      ? 'Transferência por kg e tributação usam referências externas. Cobertura por distância não mede pontualidade.'
-      : 'Atendimento ponderado por faturamento. Sem peso por destino, o frete usa percentual de receita. Canais diretos ficam sem limite de CD.',
+      ? 'O varejo exige tarifas próprias para incluir a transferência. A tributação usa referência externa. Cobertura por distância não mede pontualidade.'
+      : 'Atendimento ponderado por faturamento. Sem peso por destino, o frete usa percentual de receita. Canais diretos ficam sem limite de CD. Confira o rateio ou a transferência incremental nos diagnósticos.',
   ];
   if (options.mode !== 'premises')
     warnings.push(
@@ -307,7 +307,7 @@ export function runPairedMonteCarlo({
       seed,
       model: 'paired-v1',
       rng: 'mulberry32-v1/driver + indexed Gaussian copula',
-      months: 12,
+      months: options.mode === 'premises' ? 1 : 12,
     },
     summary,
     samples,

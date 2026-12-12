@@ -311,3 +311,14 @@ assert.throws(() =>
     }),
   })
 );
+const splitCost = runFixed({ fixedShare: 50 });
+near(splitCost.summary.components.storage, 9450 * (0.5 + (0.5 * 2) / 3));
+assert.equal(splitCost.summary.components.transfer, 0);
+assert.equal(splitCost.diagnostics.candidate.transfer_excluded, true);
+assert.throws(() => runFixed({ fixedShare: 50, tariffs: tariff }));
+assert.throws(() =>
+  runFixed({
+    tariffs: JSON.stringify({ transfer_rates: { Norte: { source: 'teste', rate_per_kg: 2 } } }),
+  })
+);
+assert.equal(runFixed({ mode: 'premises' }).config.months, 1);

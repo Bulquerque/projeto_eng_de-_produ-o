@@ -70,6 +70,25 @@ const selective = calculateReformTax({
   },
 });
 assert.equal(selective.flow_breakdown[0].selective_tax, 30);
+
+const creditFlows = [
+  { ...flows[0], flow_id: 'creditable', credit_eligible: true },
+  { ...flows[1], flow_id: 'ineligible', credit_eligible: false },
+];
+const creditResult = calculateReformTax({
+  fiscalFlows: creditFlows,
+  creditOverride: 0.2,
+  regimeDefinition: {
+    cbs_rate: 0.1,
+    ibs_rate: 0.1,
+    category_rules: {
+      default_goods: { cbs_rate_multiplier: 1, ibs_rate_multiplier: 1, credit_rate: 0 },
+    },
+  },
+});
+assert.equal(creditResult.flow_breakdown[0].credits, 40);
+assert.equal(creditResult.flow_breakdown[1].credits, 0);
+assert.equal(creditResult.flow_breakdown[1].credit_method, 'not_eligible');
 assert.equal(DEFAULT_TAX_REFORM_CONFIG.regimes.reform_2026.current_weight, 1);
 const weights = [
   'transition_2029',
@@ -88,6 +107,16 @@ const combined = combineTaxResults({
   regime: DEFAULT_TAX_REFORM_CONFIG.regimes.reform_2026,
 });
 assert.equal(combined.total_tax, 100); // 2026 test levies are offset; do not add them as a second cost.
+const transitional = combineTaxResults({
+  currentResult: { total_current_tax: 100, flow_breakdown: [{ flow_id: 'f', current_tax: 100 }] },
+  reformResult: {
+    total_reform_tax: 15,
+    flow_breakdown: [{ flow_id: 'f', total_tax: 15, cbs: 10, ibs: 10, credits: 5 }],
+  },
+  regime: { current_weight: 0.9 },
+});
+assert.equal(transitional.total_tax, 91.5);
+assert.equal(transitional.flow_breakdown[0].total_tax, 91.5);
 
 const orchestratorInput = {
   taxRegime: 'current',
@@ -100,6 +129,13 @@ assert.equal(
   orchestrated.flow_breakdown.find((row) => row.flow_id === 'es').origin_incentive_applied,
   true
 );
+const reformOrchestrated = runTaxCalculation({
+  ...orchestratorInput,
+  taxRegime: 'reform_full_2033',
+  scenario: { changes: { tax_year: 2033 } },
+});
+assert.equal(reformOrchestrated.tax_regime, 'reform_full_2033');
+assert.ok(reformOrchestrated.total_tax > 0);
 assert.throws(
   () =>
     runTaxCalculation({
@@ -117,3 +153,21 @@ assert.equal(testYear.reform_gross_tax_before_compensation, testYear.test_year_c
 assert.ok(testYear.reform_gross_tax_before_compensation > 0);
 assert.equal(testYear.total_tax, testYear.total_current_tax);
 console.log('fiscal-review: ok');
+assert.equal(DEFAULT_TAX_REFORM_CONFIG.regimes.reform_2027_2028.ibs_rate, 0.001);
+const laneTax = calculateCurrentTax({
+  fiscalFlows: flows,
+  baselineBundle: {
+    core_data: {
+      tax_data: ['ES', 'SP'].map((uf, i) => ({
+        'UF Origem': uf,
+        'UF Destino': 'SP',
+        'Alq ICMS - Original': i ? 12 : 7,
+        'Categoria NCM': 'outra',
+      })),
+    },
+  },
+});
+assert.deepEqual(
+  laneTax.flow_breakdown.map((r) => r.current_tax),
+  [70, 120]
+);

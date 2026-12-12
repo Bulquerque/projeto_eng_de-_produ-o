@@ -59,7 +59,8 @@ function currentTaxComponents(row) {
 
 function buildObservedTaxIndex(taxData) {
   const exact = new Map();
-  const byDestination = new Map();
+  const byDestination = new Map(),
+    lanes = new Map();
   for (const row of taxData || []) {
     const destination = normalizeText(firstValue(row, ['UF_DESTINO', 'UF Destino']));
     const origin = normalizeText(firstValue(row, ['UF_ORIGEM', 'UF Origem']));
@@ -71,6 +72,8 @@ function buildObservedTaxIndex(taxData) {
       0
     );
     const entry = { rate, weight: Math.max(weightedRevenue, 1) };
+    const laneKey = origin + '|' + destination;
+    if (origin) lanes.set(laneKey, [...(lanes.get(laneKey) || []), entry]);
     const exactKey = `${origin}|${destination}|${category}`;
     exact.set(exactKey, [...(exact.get(exactKey) || []), entry]);
     byDestination.set(destination, [...(byDestination.get(destination) || []), entry]);
@@ -82,7 +85,7 @@ function buildObservedTaxIndex(taxData) {
       ? rows.reduce((sum, row) => sum + row.rate * row.weight, 0) / totalWeight
       : null;
   };
-  return { exact, byDestination, weightedRate };
+  return { exact, lanes, byDestination, weightedRate };
 }
 
 export function calculateCurrentTax({
@@ -103,7 +106,7 @@ export function calculateCurrentTax({
   const taxData = baselineBundle?.core_data?.tax_data || [];
   const hasDetailedTax = Array.isArray(taxData) && taxData.length > 0;
   const observedIndex = buildObservedTaxIndex(hasDetailedTax ? taxData : []);
-  const matchCounts = { exact: 0, destination_proxy: 0, fallback: 0 };
+  const matchCounts = { exact: 0, origin_destination_proxy: 0, destination_proxy: 0, fallback: 0 };
 
   const flowBreakdown = fiscalFlows.map((flow) => {
     const grossRevenue = safeNumber(flow.gross_revenue);
@@ -142,6 +145,9 @@ export function calculateCurrentTax({
           ? observedIndex.exact.get(`${origin}|${destination}|${category}`)
           : null;
       const exactRate = observedIndex.weightedRate(exactRows);
+      const laneRate = observedIndex.weightedRate(
+        observedIndex.lanes.get(origin + '|' + destination)
+      );
       const destinationRate = observedIndex.weightedRate(
         observedIndex.byDestination.get(destination)
       );
@@ -149,6 +155,10 @@ export function calculateCurrentTax({
         appliedRate = exactRate;
         source = 'observed_origin_destination_category';
         matchCounts.exact += 1;
+      } else if (laneRate != null) {
+        appliedRate = laneRate;
+        source = 'observed_origin_destination_proxy';
+        matchCounts.origin_destination_proxy++;
       } else if (destinationRate != null) {
         appliedRate = destinationRate;
         source = 'observed_destination_proxy';
@@ -243,7 +253,8 @@ export function calculateCurrentTax({
       'components_are_reported_when_present_but_total_current_tax_remains_effective_rate_aggregate',
     tax_input_match_summary: {
       ...matchCounts,
-      observed_flow_count: matchCounts.exact + matchCounts.destination_proxy,
+      observed_flow_count:
+        matchCounts.exact + matchCounts.origin_destination_proxy + matchCounts.destination_proxy,
       fallback_flow_count: matchCounts.fallback,
       reference_rate: referenceRate,
       reference_rate_source: referenceRateReconciled

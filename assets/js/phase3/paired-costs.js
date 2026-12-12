@@ -76,6 +76,26 @@ export function preparePairedCosts({ companyId, scenario, baselineBundle, templa
   });
   const taxById = new Map(tax.flow_breakdown.map((row) => [row.flow_id, row.total_tax]));
   const logistics = new Map(physical.flow_cost_detail.map((row) => [row.flow_id, row]));
+  // Rateio exploratório. O fixo médio desaparece com o CD. O variável
+  // acompanha somente as unidades movimentadas nos CDs, inclusive após realocação.
+  if (changes.fixed_share != null) {
+    const retail = companyId === 'empresa1';
+    const load = baselineBundle.flows
+      .filter(
+        (f) =>
+          !['factory_to_cd', 'factory_to_destination'].includes(f.flow_type) &&
+          ![1001, 3001].includes(Number(f.origin_code))
+      )
+      .reduce((sum, f) => sum + (retail ? f.annual_weight_kg : (f.annual_revenue ?? f.revenue)), 0);
+    if (!(load > 0)) throw Error('Falta volume para ratear a armazenagem.');
+    const tariff = {
+      fixed_monthly:
+        (costs.storage_cost * changes.fixed_share) / (12 * baselineBundle.model.active_cds.length),
+      [retail ? 'variable_per_kg' : 'variable_per_brl']:
+        (costs.storage_cost * (1 - changes.fixed_share)) / load,
+    };
+    changes.storage_by_cd = Object.fromEntries(changes.active_cds.map((cd) => [cd, tariff]));
+  }
   const explicitStorage = storageByCdCost({
     companyId,
     flows: [],
@@ -88,6 +108,19 @@ export function preparePairedCosts({ companyId, scenario, baselineBundle, templa
     revenue(baselineBundle.flows)
   );
   const rates = new Map();
+  const viaCd = (f) =>
+    f.flow_type !== 'factory_to_cd' &&
+    f.flow_type !== 'factory_to_destination' &&
+    ![1001, 3001].includes(Number(f.origin_code));
+  const viaRevenue = revenue(baselineBundle.flows.filter(viaCd));
+  if (changes.freight_budget) {
+    if (
+      !(viaRevenue > 0 && baseRevenue > 0) ||
+      ![costs.distribution_cost, costs.transfer_cost].every((v) => Number.isFinite(v) && v >= 0)
+    )
+      throw Error('Orçamento de frete ou base de rateio ausente.');
+    changes.distribution_fraction = costs.distribution_cost / baseRevenue;
+  }
 
   for (const f of templates) {
     const row = logistics.get(f.flow_id);
@@ -104,6 +137,9 @@ export function preparePairedCosts({ companyId, scenario, baselineBundle, templa
       throw new Error('Fluxo sem identificador único, tarifa ou vínculo fiscal para a simulação.');
     rates.set(f.flow_id, {
       ...resolveLogisticsRate(f, row, changes),
+      ...(changes.freight_budget
+        ? { transfer: viaCd(f) ? (costs.transfer_cost * revenue([f])) / viaRevenue : 0 }
+        : {}),
       storage: storageVariable(f, changes),
       tax: taxCost,
     });
@@ -111,8 +147,17 @@ export function preparePairedCosts({ companyId, scenario, baselineBundle, templa
   return {
     diagnostics: {
       route_count: rates.size,
+      freight_budget: changes.freight_budget
+        ? {
+            distribution_per_brl: changes.distribution_fraction,
+            transfer_per_brl_via_cd: costs.transfer_cost / viaRevenue,
+          }
+        : null,
       methods: physical.diagnostics.flow_method_counts,
-      transfer_methods: physical.diagnostics.transfer_method_counts,
+      transfer_methods: changes.transfer_rates
+        ? { explicit: rates.size }
+        : physical.diagnostics.transfer_method_counts,
+      transfer_excluded: companyId === 'empresa1' && !changes.transfer_rates,
       tax_regime: tax.tax_regime,
       es_origin_templates: templates.filter((t) => t.origin_uf === 'ES').length,
       transfer_overrides: [...rates.values()].filter((v) => v.explicit_transfer).length,
@@ -120,7 +165,8 @@ export function preparePairedCosts({ companyId, scenario, baselineBundle, templa
       fiscal_coverage_limited: tax.tax_coverage?.coverage_limited ?? null,
       storage_annual_fixed: explicitStorage.cost,
       inventory_method: inventoryBasis.method,
-      storage_method: explicitStorage.method,
+      storage_method:
+        changes.fixed_share != null ? 'aggregate_fixed_share' : explicitStorage.method,
       logistics: logisticsDiagnostics(physical.flow_cost_detail),
       storage_warnings: explicitStorage.warnings,
       reconstruction: (() => {

@@ -13,6 +13,29 @@ const storage = storageByCdCost({
 });
 assert.equal(storage.cost, 3600); // fixed x12 plus served annual volume, without a cap
 assert.equal(storage.method, 'explicit_fixed_plus_served_variable');
+assert.equal(
+  storageByCdCost({
+    companyId: 'empresa2',
+    flows: [
+      { cd: 'B', annual_revenue: 1000, scale: 0.25 },
+      { cd: 'B', annual_revenue: 400, origin_code: 1001 },
+    ],
+    changes: {
+      active_cds: ['B'],
+      storage_by_cd: { B: { fixed_monthly: 10, variable_per_brl: 0.02 } },
+    },
+  }).cost,
+  125
+);
+assert.throws(() =>
+  storageByCdCost({
+    companyId: 'empresa2',
+    changes: {
+      active_cds: ['B'],
+      storage_by_cd: { B: { fixed_monthly: 10, variable_per_kg: 0.02 } },
+    },
+  })
+);
 assert.throws(() =>
   storageByCdCost({ flows: [], changes: { active_cds: ['X'], storage_by_cd: {} }, fallback: 7 })
 );

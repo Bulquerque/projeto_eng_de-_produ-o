@@ -62,7 +62,7 @@
       "current_weight": 0.95,
       "cbs_rate": 0.088,
       "ibs_rate": 0.001,
-      "selective_rate": 0,
+      "selective_rate": 0.01,
       "credit_rate": 0.15
     },
     "transition_2029": {

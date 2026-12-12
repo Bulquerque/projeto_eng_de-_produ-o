@@ -230,12 +230,12 @@ export function renderPairedResults(result, settings, companyId) {
   </header>
   ${warnings.length ? `<details class="ni-workspace-secondary-analytics"><summary>Ressalvas desta execução</summary><ul>${warnings.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></details>` : ''}
   <section class="ni-workspace-kpis" aria-label="Resultados pareados">
-    ${kpi('Custo anual médio', formatBRL(s.mean_cost, true), 'Cenário simulado')}
+    ${kpi(result.diagnostics?.candidate?.transfer_excluded ? 'Custo anual parcial' : 'Custo anual médio', formatBRL(s.mean_cost, true), 'Cenário simulado')}
     ${kpi('Economia média', pct(s.mean_saving_pct), 'Pares comparáveis')}
     ${kpi('P(economia > 0)', rate(s.probability_positive), 'Pares comparáveis')}
     ${kpi(weight ? 'Fill rate médio' : 'Cobertura média', rate(s.mean_fill_rate), weight ? 'Em kg' : 'Receita a preços constantes')}
   </section>
-  <p class="ni-note" data-testid="paired-scope">${comparableNote} O custo de uma malha com menor atendimento pode cair por deixar demanda sem serviço.</p>
+  <p class="ni-note" data-testid="paired-scope">${result.diagnostics?.candidate?.transfer_excluded ? '<strong>Transferência excluída nas duas malhas por falta de tarifa. </strong>' : ''}${comparableNote} O custo de uma malha com menor atendimento pode cair por deixar demanda sem serviço.</p>
   ${result.diagnostics?.external_shock ? '<p class="ni-note">' + esc(shockText(result.diagnostics.external_shock)) + '</p>' : ''}
   ${demandNote(result, config)}
   ${renderPairedCharts(result)}
