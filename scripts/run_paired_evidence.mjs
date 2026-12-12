@@ -101,6 +101,9 @@ for (const companyId of ['empresa1', 'empresa2']) {
       },
     },
   });
+  const samplesFile = dir + '/' + (quick ? 'piloto-' : '') + companyId + '-trajetorias.csv';
+  const exportSamples = process.argv.includes('--samples');
+  if (exportSamples) fs.writeFileSync(samplesFile, '', { mode: 0o600 });
   const run = (
     id,
     label,
@@ -118,6 +121,22 @@ for (const companyId of ['empresa1', 'empresa2']) {
       config,
     });
     if (r.invalid_draws.length) throw new Error('Trajetória inválida em ' + id);
+    if (exportSamples) {
+      const flatten = ({ inputs, components, ...sample }) => ({
+        experiment: id,
+        ...sample,
+        ...inputs,
+        ...Object.fromEntries(
+          Object.entries(components).map(([name, cost]) => ['cost_' + name, cost])
+        ),
+      });
+      const rows = r.samples.map(flatten);
+      const header = fs.statSync(samplesFile).size ? '' : Object.keys(rows[0]).join(',') + '\n';
+      fs.appendFileSync(
+        samplesFile,
+        header + rows.map((row) => Object.values(row).join(',')).join('\n') + '\n'
+      );
+    }
     records[id] = {
       label,
       config: r.config,

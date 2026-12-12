@@ -26,7 +26,7 @@ Execute na raiz do repositório com dependências instaladas. Os dois últimos c
 python scripts/calibrate_demand.py --check
 npm run quality:public
 python scripts/audit_internal_demand.py
-node scripts/run_paired_evidence.mjs
+node scripts/run_paired_evidence.mjs --samples
 ```
 
 O estudo em `entregaveis/risco-pareado` testa a retirada do CD de menor carga positiva. A escolha foi fixada antes da comparação. E0 e E1 representam o modelo anterior. P isola premissas. E2 a E6 acrescentam dimensões de demanda e capacidade. E7 combina as incertezas e repete o experimento com outra semente. E8 varia uma hipótese por execução. A comparação da referência consigo mesma deve produzir economia zero. As hipóteses de capacidade e o fechamento testado servem para investigar sensibilidade e requerem validação antes de orientar uma decisão operacional.
