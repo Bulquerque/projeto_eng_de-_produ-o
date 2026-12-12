@@ -5,7 +5,7 @@
  *
  * Empresa 1 — distance_matrix       : weight_kg × Frete(R$/kg) for distribution
  *             calibrated UF proxy     : rate (R$/kg) derived from Empresa 2 NF data
- *               → Transfer = weight_kg × rate_per_kg[destUF]
+ *               → Transfer = weight_kg × rate_per_kg[receivingCdUF]
  * Empresa 2 — tabelas_cif_dist : weight-bracket rate lookup
  *             aux_custo_transferencia : real NF-based transfer rates
  *             aux_custo_armazenagem   : real storage tariffs per CD
@@ -14,7 +14,7 @@
  * Empresa 2 NF data; never loaded as Empresa 1 observed data):
  *   SP: 0.0083 R$/kg  |  MG: 0.0049 R$/kg
  *   ES: 0.0176 R$/kg  |  RJ: 0.0133 R$/kg
- *   fallback (cross-state): 0.0050 R$/kg
+ *   fallback (unweighted median): 0.0108 R$/kg
  */
 
 import {
@@ -152,34 +152,6 @@ function calcFlowFreightE1(flow, maps, fm) {
   }
 
   return { cost: weightKg * rate * toNum(fm, 1), method: 'distance_matrix', rate };
-}
-
-/** Looks up transfer distance (km) from the distance_matrix for a given flow. */
-function getTransferDistanceKmE1(flow, matrix) {
-  if (flow?.reallocation_status !== 'reallocated' && toNum(flow?.distance_km) > 0) {
-    return toNum(flow.distance_km);
-  }
-  const origin = nodeName(
-    flow.assigned_cd || flow.cd || flow.origin || flow.origin_uf || flow.cd_uf || ''
-  );
-  const dest = nodeName(flow.destination || flow.destination_uf || flow.cd_uf || flow.cd || '');
-  if (!origin || !dest) return 0;
-
-  for (const r of matrix) {
-    const rOrigin = up(r.ORIGEM || r.UF_ORIGEM || '');
-    const rDest = up(r.DESTINO || r.UF_DESTINO || '');
-    if (rOrigin === origin && rDest === dest) return toNum(r['Distancia(KM)']);
-  }
-
-  const originUf = up(flow.assigned_cd_uf || flow.cd_uf || flow.origin_uf || '').slice(0, 2);
-  const destUf = dest.slice(0, 2);
-  for (const r of matrix) {
-    const rOriginUf = up(r.UF_ORIGEM || r.ORIGEM || '').slice(0, 2);
-    const rDestUf = up(r.UF_DESTINO || r.DESTINO || '').slice(0, 2);
-    if (rOriginUf === originUf && rDestUf === destUf) return toNum(r['Distancia(KM)']);
-  }
-
-  return 0;
 }
 
 // ── Empresa 2 helpers ────────────────────────────────────────────────────────
@@ -441,7 +413,7 @@ function calculateCompany1Costs(context, flows) {
   let transferCost = 0;
   let missingRateCount = 0;
   let revenueFallbackCount = 0;
-  let missingDistanceCount = 0;
+  let missingUfRateCount = 0;
   let transferFallbackCount = 0;
   const flowCostDetail = [];
 
@@ -451,13 +423,13 @@ function calculateCompany1Costs(context, flows) {
     if (method === 'revenue_pct_fallback') revenueFallbackCount += 1;
     const weightKg = flowWeight(flow);
     const destinationUf = up(flow.destination_uf || flow.cd_uf || flow.cd || '').slice(0, 2);
-    const distanceKm = getTransferDistanceKmE1(flow, matrix);
-    if (weightKg > 0 && !(distanceKm > 0)) missingDistanceCount += 1;
+    const receivingUf = up(flow.assigned_cd_uf || flow.cd_uf || flow.origin_uf);
+    if (weightKg > 0 && !TRANSFER_RATE_PER_KG_BY_UF[receivingUf]) missingUfRateCount += 1;
     let flowTransferCost = 0;
     let transferMethod = 'not_required';
     let transferSource = 'cross_company_weighted_freight_per_kg';
     const transferRatePerKg =
-      TRANSFER_RATE_PER_KG_BY_UF[destinationUf] || TRANSFER_RATE_PER_KG_FALLBACK;
+      TRANSFER_RATE_PER_KG_BY_UF[receivingUf] || TRANSFER_RATE_PER_KG_FALLBACK;
     if (weightKg > 0 && transferRatePerKg > 0) {
       flowTransferCost = weightKg * transferRatePerKg * freightMultiplier * demandMultiplier;
       transferMethod = 'cross_company_rate_per_kg';
@@ -481,7 +453,8 @@ function calculateCompany1Costs(context, flows) {
       flow_id: flow.flow_id,
       distribution_cost: flowDistributionCost,
       transfer_cost: flowTransferCost,
-      transfer_dist_km: distanceKm,
+      transfer_dist_km: null,
+      transfer_receiving_uf: receivingUf,
       transfer_rate_per_kg: transferRatePerKg,
       dest_uf: destinationUf,
       method,
@@ -495,9 +468,9 @@ function calculateCompany1Costs(context, flows) {
     warnings.push(
       `${missingRateCount} fluxo(s) sem tarifa na distance_matrix; fallback de receita aplicado quando havia faturamento.`
     );
-  if (missingDistanceCount)
+  if (missingUfRateCount)
     warnings.push(
-      `${missingDistanceCount} fluxo(s) sem distância exata na matriz; a transferência usa a taxa ponderada observada em R$/kg e não depende da distância.`
+      `${missingUfRateCount} fluxo(s) sem taxa da UF do CD. A transferência usa a mediana simples das quatro proxies em R$/kg.`
     );
 
   const anyPriced = flowCostDetail.some(
@@ -524,7 +497,7 @@ function calculateCompany1Costs(context, flows) {
     transferCost,
     distributionCost,
     storageCost: storageRatioCost(base, activeCds, baselineCds, demandMultiplier),
-    calculationMethod: anyPriced ? 'physical_distance_matrix_kilometric' : 'heuristic_fallback',
+    calculationMethod: anyPriced ? 'physical_distance_matrix_per_kg' : 'heuristic_fallback',
     flowCostDetail,
     warnings,
     diagnostics: {
@@ -539,7 +512,7 @@ function calculateCompany1Costs(context, flows) {
       fallback_counts: {
         missing_freight_rate: missingRateCount,
         revenue_fallback: revenueFallbackCount,
-        missing_transfer_distance: missingDistanceCount,
+        missing_transfer_uf_rate: missingUfRateCount,
         transfer_fallback: transferFallbackCount,
         heuristic_fallback: anyPriced ? 0 : 1,
       },

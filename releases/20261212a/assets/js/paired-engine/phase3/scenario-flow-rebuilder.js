@@ -107,6 +107,14 @@ export function rebuildScenarioFlows({ scenario, baselineFlows = [], distanceMat
         reallocation_rule: rule,
       };
     }
+    const lane = shouldMove
+      ? distanceMatrix?.find(
+          (r) =>
+            sameCdLabel(r.ORIGEM, target) &&
+            String(r.DESTINO).toUpperCase() === String(flow.destination).toUpperCase()
+        )
+      : null;
+    const receivingUf = lane?.UF_ORIGEM || getCdUf(target) || (shouldMove ? null : flow.cd_uf);
     if (shouldMove) reallocated++;
     else unchanged++;
     return {
@@ -115,9 +123,17 @@ export function rebuildScenarioFlows({ scenario, baselineFlows = [], distanceMat
       previous_cd: shouldMove ? baseCd : undefined,
       previous_cd_uf: shouldMove ? flow.cd_uf || flow.destination_uf || null : undefined,
       cd: target,
-      cd_uf: shouldMove ? getCdUf(target) || flow.cd_uf || null : flow.cd_uf,
+      cd_uf: receivingUf,
+      ...(shouldMove && flow.flow_type !== 'factory_to_cd'
+        ? {
+            origin: target,
+            origin_uf: receivingUf,
+            distance_km: lane?.['Distancia(KM)'] ?? null,
+            freight_per_kg: lane?.['Frete (R$/Kg)'] ?? null,
+          }
+        : {}),
       assigned_cd: target,
-      assigned_cd_uf: getCdUf(target) || flow.cd_uf || flow.destination_uf || null,
+      assigned_cd_uf: receivingUf,
       reallocation_status: shouldMove ? 'reallocated' : 'unchanged',
       reallocation_rule: rule,
       scenario_id: scenario.scenario_id,

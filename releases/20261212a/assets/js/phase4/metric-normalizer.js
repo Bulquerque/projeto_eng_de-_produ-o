@@ -10,7 +10,7 @@ function n(v) {
   return Number.isFinite(x) ? x : null;
 }
 function scoreValue(value, min, max, direction) {
-  if (value === null) return 50;
+  if (value === null) return null;
   if (max === min) return 50;
   const raw = ((value - min) / (max - min)) * 100;
   return Math.max(0, Math.min(100, direction === 'lower_is_better' ? 100 - raw : raw));

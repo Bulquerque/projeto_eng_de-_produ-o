@@ -1,3 +1,4 @@
+import { reviewFields, parseReview, refreshReview } from './paired-review.js';
 import { annualShock, shockText } from '../services/paired-external.js';
 import { densityPreview, DISTRIBUTIONS } from './paired-density.js';
 import { DEMAND_PROFILES } from '../../paired-engine/phase3/demand-profiles.js';
@@ -16,14 +17,14 @@ const MODES = {
 };
 const METHOD = {
   premises:
-    'Cinco choques anuais com limites de engenharia. Os desvios dos perfis são hipóteses de sensibilidade. Um único fator de demanda vale para todos os destinos e meses.',
+    'Choques anuais com limites de engenharia. Os desvios dos perfis são hipóteses de sensibilidade. Um único fator de demanda vale para todos os destinos e meses.',
   demand:
     'Doze meses com demanda por destino. Os custos unitários ficam fixos. As dispersões das premissas servem apenas à análise de sensibilidade separada.',
   combined:
-    'Doze meses com demanda por destino e quatro choques anuais de custo. O fator agregado de demanda fica fixo para evitar dupla contagem.',
+    'Doze meses com demanda por destino e choques anuais de custo. O fator agregado de demanda fica fixo para evitar dupla contagem.',
 };
 const DEFAULT_SETTINGS = {
-  iterations: 300,
+  iterations: 1000,
   seed: 42,
   config: {
     mode: 'combined',
@@ -64,6 +65,7 @@ export function parsePairedForm(form) {
     iterations: Number(value('iterations')),
     seed: Number(value('seed')),
     config: {
+      ...parseReview(form),
       mode: value('mode'),
       externalYear: Number(value('externalYear')) || null,
       exposure: Number(value('exposure')) || 0.5,
@@ -147,6 +149,7 @@ export function refreshPairedControls(form) {
     annualShock(companyId, stress)
   );
   form.elements.namedItem('exposure').disabled = !stress.externalYear;
+  refreshReview(form, stress);
   const group = form.querySelector('[data-triangular]');
   form.querySelector('[data-mode-guide]').textContent = METHOD[mode];
   group.hidden = group.disabled = mode === 'premises';
@@ -226,7 +229,8 @@ export function renderPairedControls(state) {
       ${numeric('seed', 'Semente', seed, 1, 4294967295)}
       ${select('profile', 'Dispersão das premissas', { conservative: 'Conservadora', balanced: 'Equilibrada', broad: 'Ampla' }, c.profile)}
     </div>
-    <p>A mesma semente reproduz os sorteios. Use 1.000 trajetórias ou mais para conferir a estabilidade.</p>
+    <p>A mesma semente reproduz os sorteios. Com 1.000 pares independentes, a margem aproximada de 95% para uma proporção é de até 3,1 pontos percentuais. Com 300, chega a 5,7. Confira a convergência e a quantidade de pares elegíveis.</p>
+    ${reviewFields(c, scenario, weight, state.data.baseline.model?.active_cds ?? scenario.changes.active_cds)}
     <details class="ni-paired-spread"><summary>Hipóteses de engenharia · conferir e editar desvios</summary>
       <p>Desvios assumidos antes dos limites, sem estimação histórica empresarial. Frete, demanda e tributos usam desvios relativos. Estoque varia em dias e a taxa em unidades decimais (0,02 equivale a 2 pontos percentuais).</p>
       <div class="ni-form-grid">

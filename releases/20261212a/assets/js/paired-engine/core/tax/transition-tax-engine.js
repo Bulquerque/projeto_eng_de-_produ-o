@@ -13,7 +13,12 @@ export function combineTaxResults({ currentResult = {}, reformResult = {}, regim
     safeNumber(currentResult.total_current_tax, currentResult.total_tax) * currentWeight;
   const reformComponent =
     safeNumber(reformResult.total_reform_tax, reformResult.total_tax) * reformWeight;
-  const totalTax = currentComponent + reformComponent;
+  const isTestYear = regime.calculation_mode === 'transition_test';
+  const testGross = isTestYear
+    ? safeNumber(reformResult.total_reform_tax, reformResult.total_tax)
+    : 0;
+  const testCompensation = isTestYear ? testGross : 0;
+  const totalTax = currentComponent + reformComponent + testGross - testCompensation;
   const currentRows = new Map(
     (currentResult.flow_breakdown || []).map((row) => [String(row.flow_id), row])
   );
@@ -32,6 +37,8 @@ export function combineTaxResults({ currentResult = {}, reformResult = {}, regim
       selective_tax: selective,
       credits,
       total_tax: currentTax + cbs + ibs + selective - credits,
+      reform_gross_tax_before_compensation: isTestYear ? safeNumber(row.total_tax) : null,
+      test_year_compensation: isTestYear ? safeNumber(row.total_tax) : 0,
       current_weight: currentWeight,
       reform_weight: reformWeight,
     };
@@ -54,6 +61,8 @@ export function combineTaxResults({ currentResult = {}, reformResult = {}, regim
     ibs_total: safeNumber(reformResult.ibs_total) * reformWeight,
     selective_tax_total: safeNumber(reformResult.selective_tax_total) * reformWeight,
     credits_total: safeNumber(reformResult.credits_total) * reformWeight,
+    reform_gross_tax_before_compensation: testGross,
+    test_year_compensation: testCompensation,
     flow_breakdown: flowBreakdown.length ? flowBreakdown : currentResult.flow_breakdown || [],
     tax_breakdown_by_component: {
       current_tax: currentComponent,

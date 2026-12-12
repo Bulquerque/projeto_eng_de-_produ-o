@@ -23,7 +23,11 @@ export const MODEL_DEFAULTS = Object.freeze({
   // FDC 2018 logistics survey: long-haul 40.1% / urban distribution 23.4% of logistics cost.
   transfer_to_distribution_ratio: 0.401 / 0.234,
   // Company 2 workbook proxy: weighted FRETE VALOR / PESO (R$/kg), not R$/kg-km.
-  transfer_rate_per_kg_fallback: 0.005,
+  // Mediana não ponderada dos quatro valores disponíveis, hipótese sem validação local.
+  get transfer_rate_per_kg_fallback() {
+    const values = Object.values(this.transfer_rate_per_kg_by_uf).sort((a, b) => a - b);
+    return (values[1] + values[2]) / 2;
+  },
   transfer_rate_per_kg_by_uf: Object.freeze({
     SP: 0.0083,
     MG: 0.0049,

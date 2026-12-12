@@ -160,6 +160,7 @@ function alignTaxDetailsToTotal(taxDetails = {}, targetTotal = 0) {
 }
 
 function applyCanonicalBaselineReference({ companyId, scenario, baselineBundle, costs }) {
+  if (scenario.metadata?.physical_pair) return costs;
   const baselineNetwork = isCanonicalBaselineNetwork({ companyId, scenario, baselineBundle });
   if (!baselineNetwork) return costs;
   const exactBaseline = isCanonicalBaselineScenario({ companyId, scenario, baselineBundle });

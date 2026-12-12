@@ -185,7 +185,13 @@ export function prepareDemandNetwork({ companyId, scenario, baselineBundle, opti
       });
     }
     routes.sort(
-      (a, b) => Number(a.moved) - Number(b.moved) || a.priority - b.priority || a.node - b.node
+      (a, b) =>
+        (companyId === 'empresa1' && options.routeRule === 'lowest_freight'
+          ? a.template.freight_per_kg - b.template.freight_per_kg
+          : 0) ||
+        Number(a.moved) - Number(b.moved) ||
+        a.priority - b.priority ||
+        a.node - b.node
     );
     if (options.reallocate === false || nodes.every((n) => n.capacity === Infinity))
       routes.splice(1);

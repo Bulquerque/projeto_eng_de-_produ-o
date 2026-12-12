@@ -795,7 +795,24 @@ export function runMonteCarloSimulation({
     safeNumber(baseChanges.inventory_days, MODEL_DEFAULTS.inventory_days)
   );
   const baseWacc = Math.max(0, safeNumber(baseChanges.wacc, MODEL_DEFAULTS.reference_wacc));
-  const baselineTotal = safeNumber(baselineBundle?.costs?.costs?.total_with_tax);
+  const active = baselineBundle.model?.active_cds || [];
+  const referenceOf = (scenario) => ({
+    ...scenario,
+    changes: { ...scenario.changes, active_cds: active, closed_cds: [] },
+  });
+  baseScenario.metadata = { ...baseScenario.metadata, physical_pair: true };
+  const identical =
+    active.length === baseChanges.active_cds?.length &&
+    active.every((cd) => baseChanges.active_cds.includes(cd));
+  const center = runScenario({ companyId, scenario: baseScenario, baselineBundle });
+  const reference = identical
+    ? center
+    : runScenario({ companyId, scenario: referenceOf(baseScenario), baselineBundle });
+  const baselineTotal = safeNumber(reference.total_with_tax);
+  warnings.push(
+    'Economia pareada sobre referência física com os mesmos choques. O orçamento contábil fica separado.'
+  );
+  const deterministic = deterministicResult?.errors?.length ? deterministicResult : center;
   if (!Number.isFinite(baselineTotal) || baselineTotal <= 0) {
     return {
       company_id: companyId,
@@ -838,10 +855,7 @@ export function runMonteCarloSimulation({
       ],
     };
   }
-  const deterministic =
-    normalizedConfig.tax_treatment === 'fixed_baseline'
-      ? runScenario({ companyId, scenario: baseScenario, baselineBundle })
-      : deterministicResult || runScenario({ companyId, scenario: baseScenario, baselineBundle });
+
   const baselineScenarioId = baselineBundle?.model?.scenario_id || null;
 
   if (deterministic?.errors?.length) {
@@ -917,7 +931,17 @@ export function runMonteCarloSimulation({
       ? baselineTaxValue
       : Math.max(0, taxImpact * sampled.tax_multiplier);
     const adjustedTotal = totalLogistics + adjustedTaxImpact;
-    const saving = calculateSaving({ baselineTotal, scenarioTotal: adjustedTotal });
+    const pair = identical
+      ? result
+      : runScenario({ companyId, scenario: referenceOf(sampledScenario), baselineBundle });
+    const pairedTotal =
+      safeNumber(pair.costs?.total_logistics_cost) +
+      (fixedBaselineTax ? baselineTaxValue : Math.max(0, safeNumber(pair.costs?.tax_impact) * sampled.tax_multiplier));
+    if (pair.errors?.length || !(pairedTotal > 0)) {
+      warnings.push('Referência inválida na amostra ' + (index + 1));
+      continue;
+    }
+    const saving = calculateSaving({ baselineTotal: pairedTotal, scenarioTotal: adjustedTotal });
 
     samples.push({
       sample_id: `${selectedScenario.scenario_id || 'scenario'}__mc_${String(index + 1).padStart(4, '0')}`,
@@ -925,6 +949,7 @@ export function runMonteCarloSimulation({
       inputs: sampled,
       scenario_id: result.scenario_id,
       total_with_tax: adjustedTotal,
+      baseline_total_with_tax: pairedTotal,
       total_logistics_cost: totalLogistics,
       raw_tax_impact: taxImpact,
       tax_impact: adjustedTaxImpact,
@@ -973,6 +998,11 @@ export function runMonteCarloSimulation({
     scenario_id: selectedScenario?.scenario_id || null,
     baseline_scenario_id: baselineScenarioId,
     deterministic_scenario_id: deterministic?.scenario_id || selectedScenario?.scenario_id || null,
+    pairing: {
+      status: 'paired',
+      method: 'common_random_numbers_v1',
+      paired_baseline_iterations: samples.length,
+    },
     monte_carlo_status: 'success',
     analysis_type: normalizedConfig.analysis_type,
     forecast: false,

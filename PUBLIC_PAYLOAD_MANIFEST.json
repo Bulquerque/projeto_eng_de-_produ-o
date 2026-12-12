@@ -103,8 +103,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/app/main.css",
-      "bytes": 68496,
-      "sha256": "85b98580fea37648adbe78fb421d60fbb8f39ed54927ecc2ad270bd59a980185"
+      "bytes": 68994,
+      "sha256": "fca6982c40b85fa3f199e284143f7e68c08b84b5f70a841856a93f0b42f32bda"
     },
     {
       "path": "releases/20261212a/assets/js/app/main.js",
@@ -138,8 +138,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/app/pages/paired-controls.js",
-      "bytes": 16997,
-      "sha256": "d565a30bab07857f14d7cb4c0e31a43bf64d52b6c78568bdcfbc4a1a5553faf7"
+      "bytes": 17369,
+      "sha256": "0b7a8c409c870ca28915bd0e1b9dd917a26e59ea8d61b372dc25e306e97a66de"
     },
     {
       "path": "releases/20261212a/assets/js/app/pages/paired-density.js",
@@ -148,8 +148,13 @@
     },
     {
       "path": "releases/20261212a/assets/js/app/pages/paired-results.js",
-      "bytes": 14196,
-      "sha256": "05ba9b2fd4da039ccba6c20a4e5cc6169604da0f451fffa6c4d8ed49d84a1e45"
+      "bytes": 14713,
+      "sha256": "026d3fe2e63c7c1b2a531e5c3504c994749ded8b05f1c46bd84d3752bca196cc"
+    },
+    {
+      "path": "releases/20261212a/assets/js/app/pages/paired-review.js",
+      "bytes": 12541,
+      "sha256": "f2d2e9714e86c0674f17c5d0abce25577cfe4d326197119343e958ce1b23f962"
     },
     {
       "path": "releases/20261212a/assets/js/app/pages/paired-risk.js",
@@ -238,8 +243,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/app/services/paired-worker.js",
-      "bytes": 863,
-      "sha256": "e719590042951a864f47cff752d966c2e9e26d2508d37526430207df6e0c0c05"
+      "bytes": 917,
+      "sha256": "df6ef522a21a9d52fb8eb225cae9f2c933133727b7e795586f7387bdd00384a5"
     },
     {
       "path": "releases/20261212a/assets/js/app/services/risk-service.js",
@@ -333,8 +338,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/core/model-configuration.js",
-      "bytes": 5988,
-      "sha256": "c6c1a50a3c23588f89250770d8b6cf390252b12f040bfeef5b66606d6a831b9a"
+      "bytes": 6216,
+      "sha256": "53814715ae53e249b544d21e726399b53fe5fe369b921a34e89f0a9e363a4bf0"
     },
     {
       "path": "releases/20261212a/assets/js/core/optimization-config-store.js",
@@ -378,8 +383,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/core/tax/current-tax-engine.js",
-      "bytes": 9116,
-      "sha256": "696f94d797cc274efe538e7f4e217fb9ecd527925a41e3d58eba66de14157305"
+      "bytes": 9502,
+      "sha256": "15b710d9ae76b51dc5b2fdc142c4e0659e33688b1647833e783c09f15bcd457f"
     },
     {
       "path": "releases/20261212a/assets/js/core/tax/fiscal-category-rules.js",
@@ -388,18 +393,18 @@
     },
     {
       "path": "releases/20261212a/assets/js/core/tax/fiscal-flow-builder.js",
-      "bytes": 5585,
-      "sha256": "6610564e5bb6f33e207a52188d6c01e55d537cfa9a9f9f737da171df69309900"
+      "bytes": 5762,
+      "sha256": "fa7b78e61a2f9fad717c83e261a066cfeb661f497049555f88bb1a8e249d06eb"
     },
     {
       "path": "releases/20261212a/assets/js/core/tax/reform-tax-engine.js",
-      "bytes": 3941,
-      "sha256": "765b6e2df7021d3d24d7e67a9eebc85915635b22cae8fbb0c84ea8c720ea78b2"
+      "bytes": 5268,
+      "sha256": "2eaf205d190efd7eeb2df144a16b3995b2dacc1164ade48e5ae9121797db9692"
     },
     {
       "path": "releases/20261212a/assets/js/core/tax/tax-orchestrator.js",
-      "bytes": 16681,
-      "sha256": "285de971e901358c237ad7c16c0d85740feb94d4732454f8e4e9cdaca86bf72a"
+      "bytes": 17917,
+      "sha256": "63ba94ac0f897e3718ed6ef8df9e4f271e8db6fa98fb8249db5eafdd11df512a"
     },
     {
       "path": "releases/20261212a/assets/js/core/tax/tax-period-contract.js",
@@ -418,13 +423,13 @@
     },
     {
       "path": "releases/20261212a/assets/js/core/tax/transition-tax-engine.js",
-      "bytes": 3159,
-      "sha256": "26ffd6fbd61e382556c054a0c97430efe8a1bfe5c51ad0c68728bdafa43c90b1"
+      "bytes": 3689,
+      "sha256": "b4e85abb542c61a3ad20bccb3f7dea5a0fb9e14fa176c8189815050d22b86678"
     },
     {
       "path": "releases/20261212a/assets/js/core/tax-reform-config.js",
-      "bytes": 15798,
-      "sha256": "c3f8d4443f2fe7b99c2e2d946f2f5444f19527a1a72ae2c22a89e3f4859a4b6d"
+      "bytes": 15862,
+      "sha256": "046bd961caa812172e29a9b8d2928520009f6194555d83e9c2b3d8da886f0b16"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/core/analysis-quality.js",
@@ -493,8 +498,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/core/model-configuration.js",
-      "bytes": 5988,
-      "sha256": "c6c1a50a3c23588f89250770d8b6cf390252b12f040bfeef5b66606d6a831b9a"
+      "bytes": 6216,
+      "sha256": "53814715ae53e249b544d21e726399b53fe5fe369b921a34e89f0a9e363a4bf0"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/core/project-paths.js",
@@ -518,8 +523,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/core/tax/current-tax-engine.js",
-      "bytes": 9116,
-      "sha256": "696f94d797cc274efe538e7f4e217fb9ecd527925a41e3d58eba66de14157305"
+      "bytes": 9502,
+      "sha256": "15b710d9ae76b51dc5b2fdc142c4e0659e33688b1647833e783c09f15bcd457f"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/core/tax/fiscal-category-rules.js",
@@ -528,18 +533,18 @@
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/core/tax/fiscal-flow-builder.js",
-      "bytes": 5449,
-      "sha256": "d257d392f2b1482ce66d699577c9711dd2c047047a7caf48a4055d3d02e747de"
+      "bytes": 5626,
+      "sha256": "905043547ea3a64266d94d69df9a2c5e2a1934761d5b96813db7e596de26ec71"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/core/tax/reform-tax-engine.js",
-      "bytes": 3941,
-      "sha256": "765b6e2df7021d3d24d7e67a9eebc85915635b22cae8fbb0c84ea8c720ea78b2"
+      "bytes": 5268,
+      "sha256": "2eaf205d190efd7eeb2df144a16b3995b2dacc1164ade48e5ae9121797db9692"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/core/tax/tax-orchestrator.js",
-      "bytes": 16681,
-      "sha256": "285de971e901358c237ad7c16c0d85740feb94d4732454f8e4e9cdaca86bf72a"
+      "bytes": 17917,
+      "sha256": "63ba94ac0f897e3718ed6ef8df9e4f271e8db6fa98fb8249db5eafdd11df512a"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/core/tax/tax-period-contract.js",
@@ -558,18 +563,23 @@
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/core/tax/transition-tax-engine.js",
-      "bytes": 3159,
-      "sha256": "26ffd6fbd61e382556c054a0c97430efe8a1bfe5c51ad0c68728bdafa43c90b1"
+      "bytes": 3689,
+      "sha256": "b4e85abb542c61a3ad20bccb3f7dea5a0fb9e14fa176c8189815050d22b86678"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/core/tax-reform-config.js",
-      "bytes": 15798,
-      "sha256": "c3f8d4443f2fe7b99c2e2d946f2f5444f19527a1a72ae2c22a89e3f4859a4b6d"
+      "bytes": 15862,
+      "sha256": "046bd961caa812172e29a9b8d2928520009f6194555d83e9c2b3d8da886f0b16"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/phase2/baseline-deriver.js",
       "bytes": 9406,
-      "sha256": "13f03c9c41e2eef530bfe5405d03b0600b0c5b01c687f5606e9982a65ecdf63a"
+      "sha256": "54dfbd7f00db5c7499344f06ecfb059540319499172126ff42e64bcf0453e475"
+    },
+    {
+      "path": "releases/20261212a/assets/js/paired-engine/phase3/demand-holdout.js",
+      "bytes": 6895,
+      "sha256": "2b616259a253bd2830b5d9b5f9a01eba5ef62f85f06c47e0a43f9af6ede1d34a"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/phase3/demand-laws.js",
@@ -578,8 +588,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/phase3/demand-network.js",
-      "bytes": 6833,
-      "sha256": "463099837fc51bda0adcf85ab586be7af9b48c1bb29b96e8b45ce4f63765461f"
+      "bytes": 7017,
+      "sha256": "8de247bda94e52632ad8a3739bc3e17c32713988ab643d28e888cc59eca7d9a3"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/phase3/demand-operation.js",
@@ -593,8 +603,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/phase3/monte-carlo-engine.js",
-      "bytes": 30625,
-      "sha256": "a2226619745a910866b5e2e89bad2558e842ebb3d220e9868884df89c3d4571e"
+      "bytes": 31967,
+      "sha256": "1a5e94aedad73710641111c52837b22181818e7fdaff5b788b334924d46774b3"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/phase3/paired-associations.js",
@@ -602,39 +612,59 @@
       "sha256": "a2e327181a9ee5f0eeb0d322bfed205fbeb2ac8bae1876aa247da1457cb49076"
     },
     {
+      "path": "releases/20261212a/assets/js/paired-engine/phase3/paired-comparison.js",
+      "bytes": 5974,
+      "sha256": "92204fb173698bc90d37ce708bd5233fc09156a0afb342ffce7bfb22f8deb342"
+    },
+    {
       "path": "releases/20261212a/assets/js/paired-engine/phase3/paired-costs.js",
-      "bytes": 5127,
-      "sha256": "bbef5b2ee86c1648ab42d72a6891c5e7aff3f87e63c4d5e52d149c7241fb1a73"
+      "bytes": 7472,
+      "sha256": "3ae6426f167bda008f6d5ff22eb6e916603eda3096db0be00338b1a599732461"
+    },
+    {
+      "path": "releases/20261212a/assets/js/paired-engine/phase3/paired-fit.js",
+      "bytes": 1987,
+      "sha256": "7e11df8322f3d49511c0408fe0b4f178a84ce3a52b2ea646060aaa8523e150e2"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/phase3/paired-inputs.js",
-      "bytes": 3970,
-      "sha256": "133842b58af14b68b15effb412aefc16ef6c98b3d16e8b4bf2dc59e7380f5db9"
+      "bytes": 4661,
+      "sha256": "d6666067005ada5b69388986e316a363310f2ae0637aaac9681c4fabcc0481ff"
+    },
+    {
+      "path": "releases/20261212a/assets/js/paired-engine/phase3/paired-logistics.js",
+      "bytes": 5574,
+      "sha256": "7d946893ddae3e21643d5a539c207c4881fc5067724ba5c226960ad26651dabd"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/phase3/paired-monte-carlo.js",
-      "bytes": 11444,
-      "sha256": "e2ea7ca1ae921d5a09b4ab386a12264f58202a51340b1c4f0080d7f7458253ff"
+      "bytes": 12215,
+      "sha256": "785fdbcde756ffc0f721783c5bb81b00d81a55848bfcef48a00eec286c2a5238"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/phase3/paired-statistics.js",
-      "bytes": 4233,
-      "sha256": "6bfde924c90832a95f502908fd0e09acea6017b5a1ad5596fb43bbaf548f3a20"
+      "bytes": 5001,
+      "sha256": "e0141b2d81ae69de57a5cf6dd76ac6e117127e5678ad0f726332cabd0b6c50c9"
+    },
+    {
+      "path": "releases/20261212a/assets/js/paired-engine/phase3/paired-triangles.js",
+      "bytes": 1486,
+      "sha256": "5199982e42045c02ec76aa396c168b1dd0c6fdb0dbd7d1e056ae862352db250d"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/phase3/physical-cost-engine.js",
-      "bytes": 28281,
-      "sha256": "29793e8dbe6dc0b94da404e24909f6e9b9fd0e4e039992aa7e7883e17b2ac916"
+      "bytes": 27195,
+      "sha256": "d9ffeb25220ecfb5b8cbec6ffe03208defdf81c346bad4925466d9036a6dc609"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/phase3/scenario-flow-rebuilder.js",
-      "bytes": 5967,
-      "sha256": "7aede2750ec995dfe178ecd716c8baf79e89dc2e51928e3bfdebae03afbb76c2"
+      "bytes": 6474,
+      "sha256": "c3e7ed6a8ed15fa6f31daa604d2c82708ef1fedf4553dbba8a723923a967ad49"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/phase3/scenario-simulator.js",
-      "bytes": 13579,
-      "sha256": "e13c804720209cc3115a2b4f053728e5485e99ffbd75da6e58a6b06a1fcfa4ef"
+      "bytes": 13633,
+      "sha256": "59c0ad848b2b3cee5dca4e43ee0ebd4de32854886dff9230c3443ecc0893c37c"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/phase3/scenario-validator.js",
@@ -642,9 +672,34 @@
       "sha256": "b36b628a763c8de1772a86fe0a3c08251618f876ed528405c0f284face2c9c54"
     },
     {
+      "path": "releases/20261212a/assets/js/paired-engine/phase4/metric-normalizer.js",
+      "bytes": 1942,
+      "sha256": "8c2704cd515b331f2dfa825130169d021897b5b8381e2ac76b894854eeebd294"
+    },
+    {
+      "path": "releases/20261212a/assets/js/paired-engine/phase4/metric-ranking.js",
+      "bytes": 1498,
+      "sha256": "79901ca9faa50ec6a8e8818279431a5af906a29175d13134daaaf3a3c8154a9b"
+    },
+    {
+      "path": "releases/20261212a/assets/js/paired-engine/phase4/scenario-scoring.js",
+      "bytes": 2403,
+      "sha256": "c8ddf9327422fbf1b5b9fdbb23864045e96561e3d4a1ea2b780b61d2da2c75a8"
+    },
+    {
+      "path": "releases/20261212a/assets/js/paired-engine/phase4/tradeoff-frontier.js",
+      "bytes": 2552,
+      "sha256": "c0b01219c943bf4989324e728cbf7076e4b4033c6ef88a46e73fa0c77010bb81"
+    },
+    {
+      "path": "releases/20261212a/assets/js/paired-engine/phase5/robustness-scorer.js",
+      "bytes": 3969,
+      "sha256": "203d522a0926b68c7bcf0b02ad5d7b8a8f56d97ac578988970f1f36385cee838"
+    },
+    {
       "path": "releases/20261212a/assets/js/paired-engine/phase5/sensitivity-engine.js",
-      "bytes": 6070,
-      "sha256": "284cc026dd4b0e98f3ec6d83247eb6f18cf423a700333397e1915ac5d5f899ef"
+      "bytes": 6195,
+      "sha256": "6c63545732bf0872b0ca36146c82b004732e2d28059747d7e68efa53f7c472e7"
     },
     {
       "path": "releases/20261212a/assets/js/phase1/csv-parser.js",
@@ -689,7 +744,7 @@
     {
       "path": "releases/20261212a/assets/js/phase2/baseline-deriver.js",
       "bytes": 9406,
-      "sha256": "13f03c9c41e2eef530bfe5405d03b0600b0c5b01c687f5606e9982a65ecdf63a"
+      "sha256": "54dfbd7f00db5c7499344f06ecfb059540319499172126ff42e64bcf0453e475"
     },
     {
       "path": "releases/20261212a/assets/js/phase2/calibration-panel.js",
@@ -743,13 +798,13 @@
     },
     {
       "path": "releases/20261212a/assets/js/phase3/monte-carlo-engine.js",
-      "bytes": 35772,
-      "sha256": "53a478ca63152dd89a62a612d91785b74fc477af15b0604445cdbc7779f9a611"
+      "bytes": 37020,
+      "sha256": "17c8c9f79d92d48e70d227f6b0ae852ca1dfdd4076b6446217f64a4ad101b7c3"
     },
     {
       "path": "releases/20261212a/assets/js/phase3/physical-cost-engine.js",
-      "bytes": 29512,
-      "sha256": "4316da8712b430ee37017f8716878ff6e0be5f57d809114b7ad32cd494c206b5"
+      "bytes": 28426,
+      "sha256": "cb1f6570122cdb77f48ed2dc0c9433583fecebb80960c62a1804ee72b61a6fa6"
     },
     {
       "path": "releases/20261212a/assets/js/phase3/scenario-arena/comparison-view.js",
@@ -793,8 +848,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/phase3/scenario-flow-rebuilder.js",
-      "bytes": 5967,
-      "sha256": "7aede2750ec995dfe178ecd716c8baf79e89dc2e51928e3bfdebae03afbb76c2"
+      "bytes": 6474,
+      "sha256": "c3e7ed6a8ed15fa6f31daa604d2c82708ef1fedf4553dbba8a723923a967ad49"
     },
     {
       "path": "releases/20261212a/assets/js/phase3/scenario-import-export.js",
@@ -818,8 +873,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/phase3/scenario-simulator.js",
-      "bytes": 17191,
-      "sha256": "e4f1aa435a506d4e3e96dfdab1a0176e90b5fd88e55b40bae000572f74e81788"
+      "bytes": 17245,
+      "sha256": "bf439f791a28093dd23a28150731ff61517cd2c6bc2312bdc2b97ac8bd7aa9f7"
     },
     {
       "path": "releases/20261212a/assets/js/phase3/scenario-validator.js",
@@ -848,8 +903,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/phase4/metric-normalizer.js",
-      "bytes": 1940,
-      "sha256": "ba2fbb0a71f3bca9c21694c1ebd35cbfc1f3a86d0f5b106f4e0e288c78ab881c"
+      "bytes": 1942,
+      "sha256": "8c2704cd515b331f2dfa825130169d021897b5b8381e2ac76b894854eeebd294"
     },
     {
       "path": "releases/20261212a/assets/js/phase4/objective-builder.js",
@@ -908,18 +963,18 @@
     },
     {
       "path": "releases/20261212a/assets/js/phase4/scenario-optimizer.js",
-      "bytes": 20699,
-      "sha256": "33d255183e20a8062878ce20cc24544ac44e722829afe6549be91f418bf9f0b2"
+      "bytes": 20849,
+      "sha256": "e4f9a071496017ca3c3f00194601066dbfc303b10c48bbab3d629bea6c14e8bd"
     },
     {
       "path": "releases/20261212a/assets/js/phase4/scenario-scoring.js",
-      "bytes": 1167,
-      "sha256": "3606ef8a1d67517f0ccd1522c278ec4487a8b4346d5920e77f796d4dc5f012e2"
+      "bytes": 2403,
+      "sha256": "c8ddf9327422fbf1b5b9fdbb23864045e96561e3d4a1ea2b780b61d2da2c75a8"
     },
     {
       "path": "releases/20261212a/assets/js/phase4/tradeoff-frontier.js",
-      "bytes": 1223,
-      "sha256": "6686b9c8638f80b49d4be361f23b5faa41480f4a3cb5a1e4db8a8bf4b7f25016"
+      "bytes": 2552,
+      "sha256": "c0b01219c943bf4989324e728cbf7076e4b4033c6ef88a46e73fa0c77010bb81"
     },
     {
       "path": "releases/20261212a/assets/js/phase5/audit-trail-engine.js",
@@ -988,8 +1043,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/phase5/robustness-scorer.js",
-      "bytes": 7196,
-      "sha256": "353b0b78b8f07db24732748a1871944bbac17b492d7aec2bfebce5d4628c6eec"
+      "bytes": 3969,
+      "sha256": "203d522a0926b68c7bcf0b02ad5d7b8a8f56d97ac578988970f1f36385cee838"
     },
     {
       "path": "releases/20261212a/assets/js/phase5/sensitivity-engine.js",

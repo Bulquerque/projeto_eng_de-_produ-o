@@ -22,12 +22,26 @@ function normalizeInput(arg1, arg2, arg3) {
       'rebuiltFlows' in arg1 ||
       'baseTaxBlock' in arg1)
   ) {
+    const scenarioIncentive =
+      arg1.scenario?.changes?.esOriginIncentive ?? arg1.scenario?.changes?.es_origin_incentive;
+    const esOriginIncentive =
+      arg1.esOriginIncentive ?? arg1.es_origin_incentive ?? scenarioIncentive ?? null;
+    if (
+      esOriginIncentive?.enabled === true &&
+      (esOriginIncentive.rate_reduction == null ||
+        !Number.isFinite(Number(esOriginIncentive.rate_reduction)) ||
+        Number(esOriginIncentive.rate_reduction) < 0 ||
+        Number(esOriginIncentive.rate_reduction) > 1)
+    ) {
+      throw new RangeError('esOriginIncentive.rate_reduction deve ser uma fração entre 0 e 1.');
+    }
     return {
       baselineBundle: arg1.baselineBundle || null,
       scenario: arg1.scenario || null,
       rebuiltFlows: arg1.rebuiltFlows || arg1.flows || [],
       baseTaxBlock: arg1.baseTaxBlock || arg1.base_tax_block || {},
       demandMultiplier: safeNumber(arg1.demandMultiplier ?? arg1.demand_multiplier, 1),
+      esOriginIncentive,
       taxMode: arg1.taxMode ?? arg1.tax_mode ?? null,
       taxRegime: arg1.taxRegime ?? arg1.tax_regime ?? null,
       parameters: arg1.parameters || null,
@@ -326,8 +340,16 @@ export function runTaxCalculation(arg1, arg2, arg3) {
     baseTaxBlock: baseTax,
     demandMultiplier: input.demandMultiplier,
     baselineBundle: input.baselineBundle,
+    esOriginIncentive: input.esOriginIncentive || null,
   });
+  const creditOverride = input.scenario?.changes?.credit_override;
+  if (
+    creditOverride != null &&
+    (!Number.isFinite(creditOverride) || creditOverride < 0 || creditOverride > 1)
+  )
+    throw RangeError('Crédito fiscal inválido.');
   const reformResult = calculateReformTax({
+    creditOverride,
     fiscalFlows: fiscal.fiscal_flows,
     taxRegime: regimeId,
     demandMultiplier: input.demandMultiplier,
@@ -361,6 +383,12 @@ export function runTaxCalculation(arg1, arg2, arg3) {
     total_tax_impact: totalTax,
     total_current_tax: safeNumber(combined.total_current_tax, currentResult.total_current_tax),
     total_reform_tax: safeNumber(combined.total_reform_tax, reformResult.total_reform_tax),
+    reform_gross_tax_before_compensation: safeNumber(
+      combined.reform_gross_tax_before_compensation,
+      0
+    ),
+    test_year_compensation: safeNumber(combined.test_year_compensation, 0),
+    tax_diagnostics: reformResult.diagnostics || [],
     cbs_total: safeNumber(combined.cbs_total, reformResult.cbs_total),
     ibs_total: safeNumber(combined.ibs_total, reformResult.ibs_total),
     selective_tax_total: safeNumber(combined.selective_tax_total, reformResult.selective_tax_total),
