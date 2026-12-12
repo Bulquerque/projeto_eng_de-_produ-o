@@ -103,8 +103,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/app/main.css",
-      "bytes": 67976,
-      "sha256": "258d20ef6e2c2447685afcc2c64b0134fe79abe9cf3a35840b8e33e92e57bba5"
+      "bytes": 68496,
+      "sha256": "85b98580fea37648adbe78fb421d60fbb8f39ed54927ecc2ad270bd59a980185"
     },
     {
       "path": "releases/20261212a/assets/js/app/main.js",
@@ -138,8 +138,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/app/pages/paired-controls.js",
-      "bytes": 14010,
-      "sha256": "3b8ab258132b43f1cfc6aa92dd0c9ca8b7c41d77715002d7432e01b749a69d61"
+      "bytes": 15205,
+      "sha256": "44570c9eb6df464f66355fde4938a1cfefebe39d1632135d1d69904ed155f02d"
     },
     {
       "path": "releases/20261212a/assets/js/app/pages/paired-density.js",
@@ -148,8 +148,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/app/pages/paired-results.js",
-      "bytes": 10937,
-      "sha256": "c69101906348fd903705701cde08bd97efcb7afa08931ec76f334a90c0dac2f9"
+      "bytes": 14006,
+      "sha256": "b4ec6288011a40d490f46735db1bd941968acd409e10149139b52aeb18c40cc1"
     },
     {
       "path": "releases/20261212a/assets/js/app/pages/paired-risk.js",
@@ -587,6 +587,11 @@
       "sha256": "a2226619745a910866b5e2e89bad2558e842ebb3d220e9868884df89c3d4571e"
     },
     {
+      "path": "releases/20261212a/assets/js/paired-engine/phase3/paired-associations.js",
+      "bytes": 1777,
+      "sha256": "a2e327181a9ee5f0eeb0d322bfed205fbeb2ac8bae1876aa247da1457cb49076"
+    },
+    {
       "path": "releases/20261212a/assets/js/paired-engine/phase3/paired-costs.js",
       "bytes": 5127,
       "sha256": "bbef5b2ee86c1648ab42d72a6891c5e7aff3f87e63c4d5e52d149c7241fb1a73"
@@ -598,8 +603,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/phase3/paired-monte-carlo.js",
-      "bytes": 11316,
-      "sha256": "30a2303617cc8028f580ca74fd4737933ce1b3378a366e1e84e957d67afb8d89"
+      "bytes": 11444,
+      "sha256": "e2ea7ca1ae921d5a09b4ab386a12264f58202a51340b1c4f0080d7f7458253ff"
     },
     {
       "path": "releases/20261212a/assets/js/paired-engine/phase3/paired-statistics.js",

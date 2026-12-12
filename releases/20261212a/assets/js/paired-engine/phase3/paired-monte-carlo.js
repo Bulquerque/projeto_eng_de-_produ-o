@@ -1,3 +1,4 @@
+import { driverAssociations } from './paired-associations.js';
 import { validateScenario } from './scenario-validator.js';
 import { prepareDemandOperation } from './demand-operation.js';
 import { preparePremises } from './paired-inputs.js';
@@ -302,6 +303,7 @@ export function runPairedMonteCarlo({
     convergence: convergenceTable(samples),
     sensitivity: pairedSensitivity({ base: premises.base, spread: premises.spread, evaluate }),
     diagnostics: {
+      associations: driverAssociations(samples, premises.audit),
       drivers: premises.audit,
       base: base.diagnostics,
       candidate: candidate.diagnostics,

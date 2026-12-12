@@ -13,6 +13,14 @@ const MODES = {
   demand: ['Demanda estocástica', 'Demanda mensal por destino, com as demais premissas fixas.'],
   combined: ['Combinado', 'Demanda por destino e incerteza nas premissas de custo.'],
 };
+const METHOD = {
+  premises:
+    'Cinco choques anuais com limites de engenharia. Os desvios dos perfis são hipóteses de sensibilidade. Um único fator de demanda vale para todos os destinos e meses.',
+  demand:
+    'Doze meses com demanda por destino. Os custos unitários ficam fixos. As dispersões das premissas servem apenas à análise de sensibilidade separada.',
+  combined:
+    'Doze meses com demanda por destino e quatro choques anuais de custo. O fator agregado de demanda fica fixo para evitar dupla contagem.',
+};
 const DEFAULT_SETTINGS = {
   iterations: 300,
   seed: 42,
@@ -120,7 +128,7 @@ function triangularPreview(companyId, config) {
     );
     return `${densityPreview(profile)}
       ${tri ? '<div class="paired-limits">' + ['Mínimo', 'Moda', 'Máximo'].map((label, i) => '<span>' + label + ' <b>' + formatNumber([profile.a, profile.m, profile.b][i], 4) + '×</b></span>').join('') + '</div>' : ''}
-      <p class="paired-meta">${config.triangle ? 'Limites manuais' : esc(profile.source)} · ρ espacial = ${formatNumber(profile.rho, 2)}${profile.rho_source === 'proxy' ? ' (proxy)' : ' (hipótese)'} · ρ temporal = ${formatNumber(profile.temporalRho, 2)}</p>
+      <p class="paired-meta">${config.triangle ? 'Limites manuais' : esc(profile.source)} · ρ espacial = ${formatNumber(profile.rho, 2)}${profile.rho_source === 'proxy' ? ' (proxy)' : profile.rho_source === 'scenario' ? ' (manual)' : ' (hipótese)'} · ρ temporal = ${formatNumber(profile.temporalRho, 2)}</p>
       ${region.length ? `<details><summary>Ajustes por UF · ${region.length}</summary>${table(['UF', 'Média', 'Desvio', 'Variância'], region)}</details>` : ''}
       <p>${profile.byUF ? 'Cada destino usa a curva de sua UF. ' : ''}A cobertura fora da amostra foi baixa nas proxies nacionais principais. ${companyId === 'empresa1' ? 'Varejo geral, 4 de 10 meses' : 'Produção de cosméticos, 3 de 10 meses'} dentro da faixa P5–P95 em 2026.</p>`;
   } catch (error) {
@@ -132,6 +140,7 @@ export function refreshPairedControls(form) {
   const companyId = form.dataset.company;
   const { mode, proxy, utilization } = parsePairedForm(form).config;
   const group = form.querySelector('[data-triangular]');
+  form.querySelector('[data-mode-guide]').textContent = METHOD[mode];
   group.hidden = group.disabled = mode === 'premises';
   const capacities = form.querySelector('[data-capacities]');
   capacities.hidden = capacities.disabled = utilization == null;
@@ -202,6 +211,7 @@ export function renderPairedControls(state) {
   return `<form id="niPairedForm" class="ni-card ni-form ni-paired-form" data-company="${companyId}">
     <fieldset><legend>O que deve variar em cada trajetória?</legend>
       <div class="ni-paired-modes">${modes.join('')}</div>
+      <p class="paired-guide" data-mode-guide aria-live="polite">${METHOD[c.mode]}</p>
     </fieldset>
     <div class="ni-form-grid">
       ${numeric('iterations', 'Trajetórias anuais', iterations, 1, 20000)}
@@ -209,8 +219,8 @@ export function renderPairedControls(state) {
       ${select('profile', 'Dispersão das premissas', { conservative: 'Conservadora', balanced: 'Equilibrada', broad: 'Ampla' }, c.profile)}
     </div>
     <p>A mesma semente reproduz os sorteios. Use 1.000 trajetórias ou mais para conferir a estabilidade.</p>
-    <details class="ni-paired-spread"><summary>Personalizar dispersões das premissas</summary>
-      <p>Desvios padrão assumidos. 0,08 significa 8%. No modo combinado, a demanda agregada varia apenas na sensibilidade.</p>
+    <details class="ni-paired-spread"><summary>Hipóteses de engenharia · conferir e editar desvios</summary>
+      <p>Desvios assumidos antes dos limites, sem estimação histórica empresarial. Frete, demanda e tributos usam desvios relativos. Estoque varia em dias e a taxa em unidades decimais (0,02 equivale a 2 pontos percentuais).</p>
       <div class="ni-form-grid">
         ${numeric('spread_freight_multiplier', 'Frete · relativo', spread.freight_multiplier, 0, 1, 0.005)}
         ${numeric('spread_demand_multiplier', 'Demanda agregada · relativo', spread.demand_multiplier, 0, 1, 0.005)}
@@ -221,6 +231,7 @@ export function renderPairedControls(state) {
     </details>
     <fieldset data-triangular${c.mode === 'premises' ? hidden : ''}>
       <legend>Distribuição da demanda mensal</legend>
+      <p class="paired-guide">O IBGE fornece a variação setorial. O ajuste principal usa o coeficiente de variação dos resíduos de 2022 a 2024. A transferência para a empresa é uma hipótese. A curva mostra o multiplicador antes da sazonalidade.</p>
       <div class="paired-law-grid"><div class="paired-law-options">
       ${select('distribution', 'Distribuição', DISTRIBUTIONS, c.distribution ?? 'triangular')}
       ${select('proxy', 'Referência setorial', proxies, c.proxy)}
@@ -267,7 +278,7 @@ export function renderPairedControls(state) {
       </div>
       <fieldset data-capacities${c.utilization == null ? hidden : ''}>
         ${toggle('reallocate', 'Realocar por rotas elegíveis com capacidade disponível', c.reallocate)}
-        <p>Capacidade mensal hipotética = carga de referência do CD ÷ utilização. ${caps ? 'Informe a capacidade de cada CD sem carga de referência.' : ''}</p>
+        <p>Capacidade mensal hipotética = carga de referência do CD ÷ utilização. A 80%, há espaço para mais 25% da carga inicial. A 95%, a margem cai para 5,3%. ${caps ? 'Informe a capacidade de cada CD sem carga de referência.' : ''}</p>
         ${caps ? `<div class="ni-form-grid">${caps}</div>` : ''}
       </fieldset>
       <p>${weight ? 'O atendimento é medido em kg. O raio indica cobertura geográfica.' : 'O atendimento usa receita a preços constantes. Não há peso ou distância confiável para esse indicador.'} A meta é uma hipótese de serviço, sem medição de prazo de entrega.</p>
