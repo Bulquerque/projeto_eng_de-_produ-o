@@ -1,0 +1,247 @@
+.ni-paired-charts {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  margin: 18px 0;
+  color: #173451;
+  font-family: inherit;
+}
+
+.ni-paired-charts .pc-panel {
+  min-width: 0;
+  padding: clamp(14px, 2.4vw, 24px);
+  overflow: hidden;
+  border: 1px solid #dce5eb;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(23 52 81 / 5%);
+}
+
+.ni-paired-charts .pc-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ni-paired-charts .pc-panel-head h3 {
+  margin: 0;
+  color: #173451;
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.2;
+}
+
+.ni-paired-charts .pc-panel-head p:not(.pc-kicker) {
+  margin: 6px 0 0;
+  color: #657789;
+  font-size: 13px;
+}
+
+.ni-paired-charts .pc-kicker {
+  margin: 0 0 6px;
+  color: #078477;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.ni-paired-charts .pc-unit {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border: 1px solid #dce5eb;
+  border-radius: 999px;
+  color: #52697e;
+  background: #f7fafb;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ni-paired-charts .pc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 18px;
+  margin: 17px 0 3px;
+  color: #52697e;
+  font-size: 12px;
+}
+
+.ni-paired-charts .pc-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ni-paired-charts .pc-legend-item i {
+  width: 18px;
+  height: 3px;
+  border-radius: 4px;
+  background: var(--pc-legend);
+}
+
+.ni-paired-charts .pc-legend-item b {
+  color: #173451;
+  font-variant-numeric: tabular-nums;
+}
+
+.ni-paired-charts .pc-svg-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: #b9c9d3 transparent;
+}
+
+.ni-paired-charts .pc-svg {
+  display: block;
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+
+.ni-paired-charts .pc-grid {
+  stroke: #dce5eb;
+  stroke-width: 1;
+}
+
+.ni-paired-charts .pc-grid-vertical {
+  stroke-dasharray: 2 5;
+}
+.ni-paired-charts .pc-tick {
+  fill: #657789;
+  font-size: 11px;
+}
+.ni-paired-charts .pc-axis-label {
+  fill: #52697e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ni-paired-charts .pc-density-fill {
+  opacity: 0.11;
+}
+.ni-paired-charts .pc-density-line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ni-paired-charts .pc-bar {
+  opacity: 0.86;
+}
+.ni-paired-charts .pc-bar:hover {
+  opacity: 1;
+  stroke: #173451;
+  stroke-width: 1.5;
+}
+.ni-paired-charts .pc-zero {
+  stroke: #173451;
+  stroke-width: 2.4;
+}
+
+.ni-paired-charts .pc-reference-legend {
+  margin: 10px 0 0;
+  gap: 8px 16px;
+}
+.ni-paired-charts .pc-reference-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ni-paired-charts .pc-swatch {
+  display: inline-block;
+  width: 13px;
+  height: 8px;
+  border-radius: 2px;
+}
+.ni-paired-charts .pc-positive-swatch {
+  background: #078477;
+}
+.ni-paired-charts .pc-negative-swatch {
+  background: #c88624;
+}
+.ni-paired-charts .pc-zero-swatch {
+  width: 2px;
+  height: 12px;
+  margin-inline: 5px;
+  background: #173451;
+}
+
+.ni-paired-charts .pc-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ni-paired-charts .pc-summary span {
+  display: inline-flex;
+  gap: 5px;
+  align-items: baseline;
+  padding: 7px 10px;
+  border: 1px solid #e2e9ee;
+  border-radius: 9px;
+  color: #657789;
+  background: #fbfcfd;
+  font-size: 11px;
+}
+
+.ni-paired-charts .pc-summary b {
+  color: #173451;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ni-paired-charts .pc-summary .pc-positive b {
+  color: #08786e;
+}
+.ni-paired-charts .pc-summary .pc-negative b {
+  color: #a96812;
+}
+
+.ni-paired-charts .pc-empty {
+  margin: 16px 0 0;
+  padding: 13px 15px;
+  border-left: 3px solid #c88624;
+  border-radius: 0 8px 8px 0;
+  color: #52697e;
+  background: #fffaf1;
+  font-size: 13px;
+}
+
+.ni-paired-charts .pc-footnote {
+  margin: 8px 0 0;
+  color: #657789;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .ni-paired-charts {
+    gap: 12px;
+  }
+  .ni-paired-charts .pc-panel {
+    padding: 14px 12px;
+    border-radius: 12px;
+  }
+  .ni-paired-charts .pc-svg {
+    min-width: 520px;
+  }
+  .ni-paired-charts .pc-legend {
+    gap: 8px 12px;
+    font-size: 11px;
+  }
+  .ni-paired-charts .pc-summary {
+    gap: 6px;
+  }
+  .ni-paired-charts .pc-summary span {
+    padding: 6px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ni-paired-charts .pc-bar {
+    transition: opacity 120ms ease;
+  }
+}
