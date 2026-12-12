@@ -4,17 +4,11 @@
  * Calculates per-flow logistics costs from real data tables.
  *
  * Empresa 1 — distance_matrix       : weight_kg × Frete(R$/kg) for distribution
- *             calibrated UF proxy     : rate (R$/kg) derived from Empresa 2 NF data
- *               → Transfer = weight_kg × rate_per_kg[receivingCdUF]
+ *             transfer excluded unless supplied separately in paired costing
  * Empresa 2 — tabelas_cif_dist : weight-bracket rate lookup
  *             aux_custo_transferencia : real NF-based transfer rates
  *             aux_custo_armazenagem   : real storage tariffs per CD
  *
- * Per-kilogram rates for Empresa 1 transfer (cross-company calibrated proxy from
- * Empresa 2 NF data; never loaded as Empresa 1 observed data):
- *   SP: 0.0083 R$/kg  |  MG: 0.0049 R$/kg
- *   ES: 0.0176 R$/kg  |  RJ: 0.0133 R$/kg
- *   fallback (unweighted median): 0.0108 R$/kg
  */
 
 import {
@@ -72,7 +66,7 @@ function heuristicFallback(base, fm, dm, companyId = '') {
   const baseTransfer = toNum(base.transfer_cost);
   if (companyId === 'empresa1' && baseTransfer === 0) {
     return {
-      transfer_cost: baseDist * fm * dm * MODEL_DEFAULTS.transfer_to_distribution_ratio,
+      transfer_cost: 0,
       distribution_cost: baseDist * fm * dm,
     };
   }
@@ -287,8 +281,8 @@ function buildTransferRateMapE2(transferTable) {
   for (const row of transferTable) {
     const origins = [row.ORIGEM, row['ORIGEM UF']].map(up).filter(Boolean);
     const destination = up(row['DESTINO UF']);
-    const peso = toNum(row.PESO);
-    const frete = toNum(row['FRETE VALOR']);
+    const peso = toNum(String(row.PESO).replace(',', '.'));
+    const frete = toNum(String(row['FRETE VALOR']).replace(',', '.'));
     if (!origins.length || !destination || peso <= 0 || frete <= 0) continue;
     for (const origin of new Set(origins)) {
       const key = `${origin}→${destination}`;
@@ -335,9 +329,6 @@ function resolveStorageCostFromTable(storageCostMap, activeCds, dm) {
 
   return total > 0 ? total * 12 * dm : null; // annualise monthly figures
 }
-
-const TRANSFER_RATE_PER_KG_BY_UF = MODEL_DEFAULTS.transfer_rate_per_kg_by_uf;
-const TRANSFER_RATE_PER_KG_FALLBACK = MODEL_DEFAULTS.transfer_rate_per_kg_fallback;
 
 function buildCostContext({ scenario, baselineBundle }) {
   const changes = scenario.changes || {};
@@ -406,15 +397,14 @@ function calculateCompany1Costs(context, flows) {
     ? []
     : ['distance_matrix não disponível; usando fallback heurístico.'];
   warnings.push(
-    `Empresa 1: transferência usa proxy ponderado em R$/kg calibrado com ${MODEL_DEFAULTS.transfer_rate_per_kg_provenance.source_company} / ${MODEL_DEFAULTS.transfer_rate_per_kg_provenance.source_dataset}; não é uma tarifa observada da Empresa 1.`
+    'Custo parcial. Sem tarifa própria de abastecimento, a transferência da Empresa 1 fica fora do total. Use a simulação pareada para incluir cotações.'
   );
   const freightMaps = buildFreightMapE1(matrix);
   let distributionCost = 0;
   let transferCost = 0;
   let missingRateCount = 0;
   let revenueFallbackCount = 0;
-  let missingUfRateCount = 0;
-  let transferFallbackCount = 0;
+
   const flowCostDetail = [];
 
   for (const flow of flows) {
@@ -424,28 +414,10 @@ function calculateCompany1Costs(context, flows) {
     const weightKg = flowWeight(flow);
     const destinationUf = up(flow.destination_uf || flow.cd_uf || flow.cd || '').slice(0, 2);
     const receivingUf = up(flow.assigned_cd_uf || flow.cd_uf || flow.origin_uf);
-    if (weightKg > 0 && !TRANSFER_RATE_PER_KG_BY_UF[receivingUf]) missingUfRateCount += 1;
-    let flowTransferCost = 0;
-    let transferMethod = 'not_required';
-    let transferSource = 'cross_company_weighted_freight_per_kg';
-    const transferRatePerKg =
-      TRANSFER_RATE_PER_KG_BY_UF[receivingUf] || TRANSFER_RATE_PER_KG_FALLBACK;
-    if (weightKg > 0 && transferRatePerKg > 0) {
-      flowTransferCost = weightKg * transferRatePerKg * freightMultiplier * demandMultiplier;
-      transferMethod = 'cross_company_rate_per_kg';
-    } else if (weightKg > 0) {
-      const fallback = resolveTransferFallback({
-        distributionCost: flowDistributionCost,
-        revenue: flowRevenue(flow),
-        freightMultiplier,
-        demandMultiplier,
-      });
-      flowTransferCost = fallback.cost;
-      transferMethod = fallback.method;
-      transferSource = fallback.source;
-      transferFallbackCount += 1;
-    }
-
+    const flowTransferCost = 0;
+    const transferMethod = weightKg > 0 ? 'excluded_no_supplier_rate' : 'not_required';
+    const transferSource = null;
+    const transferRatePerKg = null;
     distributionCost += flowDistributionCost;
     transferCost += flowTransferCost;
     if (method === 'missing_rate') missingRateCount += 1;
@@ -468,11 +440,6 @@ function calculateCompany1Costs(context, flows) {
     warnings.push(
       `${missingRateCount} fluxo(s) sem tarifa na distance_matrix; fallback de receita aplicado quando havia faturamento.`
     );
-  if (missingUfRateCount)
-    warnings.push(
-      `${missingUfRateCount} fluxo(s) sem taxa da UF do CD. A transferência usa a mediana simples das quatro proxies em R$/kg.`
-    );
-
   const anyPriced = flowCostDetail.some(
     (flow) => flow.method === 'distance_matrix' || flow.method === 'revenue_pct_fallback'
   );
@@ -512,8 +479,9 @@ function calculateCompany1Costs(context, flows) {
       fallback_counts: {
         missing_freight_rate: missingRateCount,
         revenue_fallback: revenueFallbackCount,
-        missing_transfer_uf_rate: missingUfRateCount,
-        transfer_fallback: transferFallbackCount,
+        excluded_transfer: flowCostDetail.filter(
+          (f) => f.transfer_method === 'excluded_no_supplier_rate'
+        ).length,
         heuristic_fallback: anyPriced ? 0 : 1,
       },
       fallback_cost_share: anyPriced
@@ -528,13 +496,9 @@ function calculateCompany1Costs(context, flows) {
                     (base.inventory_cost || 0))
                 : 0,
           },
-      proxy_sources: [
-        'distance_matrix',
-        'calibrated_uf_transfer_rate_per_kg',
-        `${MODEL_DEFAULTS.transfer_rate_per_kg_provenance.source_company}_${MODEL_DEFAULTS.transfer_rate_per_kg_provenance.source_dataset}`,
-      ],
-      source_classification: 'observed_distribution_plus_cross_company_calibrated_transfer_proxy',
-      transfer_proxy_provenance: MODEL_DEFAULTS.transfer_rate_per_kg_provenance,
+      proxy_sources: ['distance_matrix'],
+      source_classification: 'distribution_only_transfer_unavailable',
+      transfer_proxy_provenance: null,
     },
   });
 }
@@ -581,11 +545,11 @@ function calculateCompany2Costs(context, flows) {
     let transferMethod = 'not_required';
     let transferSource = 'aux_custo_transferencia';
     if (flow.reallocation_status === 'reallocated') {
-      const originUf = up(flow.previous_cd_uf || flow.origin_uf || flow.cd_uf).slice(0, 2);
-      const destinationUf = up(flow.destination_uf || flow.assigned_cd_uf || flow.cd_uf).slice(
+      const originUf = up(flow.supply_origin_uf || flow.previous_cd_uf || flow.origin_uf).slice(
         0,
         2
       );
+      const destinationUf = up(flow.assigned_cd_uf || flow.cd_uf).slice(0, 2);
       const transferRate =
         transferRateMap[`${originUf}→${destinationUf}`] || transferRateMap[`${originUf}→`] || 0;
       const weightKg = flowWeightE2(flow);

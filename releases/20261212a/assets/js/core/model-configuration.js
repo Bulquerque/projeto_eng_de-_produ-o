@@ -22,29 +22,6 @@ export const MODEL_DEFAULTS = Object.freeze({
   missing_freight_revenue_pct: 0.025,
   // FDC 2018 logistics survey: long-haul 40.1% / urban distribution 23.4% of logistics cost.
   transfer_to_distribution_ratio: 0.401 / 0.234,
-  // Company 2 workbook proxy: weighted FRETE VALOR / PESO (R$/kg), not R$/kg-km.
-  // Mediana não ponderada dos quatro valores disponíveis, hipótese sem validação local.
-  get transfer_rate_per_kg_fallback() {
-    const values = Object.values(this.transfer_rate_per_kg_by_uf).sort((a, b) => a - b);
-    return (values[1] + values[2]) / 2;
-  },
-  transfer_rate_per_kg_by_uf: Object.freeze({
-    SP: 0.0083,
-    MG: 0.0049,
-    ES: 0.0176,
-    RJ: 0.0133,
-  }),
-  transfer_rate_per_kg_provenance: Object.freeze({
-    classification: 'cross_company_calibrated_proxy',
-    source_company: 'empresa2',
-    source_dataset: 'aux_custo_transferencia',
-    rationale: 'Empresa 1 não possui custo de transferência observado por kg no pacote.',
-    interpretation: 'proxy em R$/kg; não é tarifa histórica da Empresa 1 nem inclui distância.',
-    calibration_method: 'weighted_freight_per_kg_by_destination_uf',
-    reproducibility_status: 'limited_runtime_snapshot',
-    reproducibility_note:
-      'As taxas publicadas são um snapshot; a memória de linhas, período e validação deve acompanhar o dataset de calibração.',
-  }),
   storage_active_cd_provenance: 'company_baseline_cost_per_active_cd',
 });
 

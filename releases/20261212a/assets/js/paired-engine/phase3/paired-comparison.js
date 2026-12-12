@@ -36,7 +36,7 @@ function reviewedChanges(changes, c) {
     out.tax_regime = c.regime;
     out.tax_mode = resolveTaxModeForRegime(c.regime);
   }
-  for (const key of ['cmv', 'pooling', 'es', 'distributionPct', 'credit']) {
+  for (const key of ['cmv', 'pooling', 'es', 'distributionPct', 'credit', 'fixedShare']) {
     const v = c[key];
     if (v != null && (!Number.isFinite(v) || v < 0 || v > 100))
       throw Error('Informe percentuais entre 0 e 100.');
@@ -59,6 +59,11 @@ function reviewedChanges(changes, c) {
     out.inventory_pooling_factor = 1 - c.pooling / 100;
   }
   if (c.distributionPct != null) out.distribution_fraction = c.distributionPct / 100;
+  if (c.fixedShare != null) {
+    if (out.storage_by_cd)
+      throw Error('Escolha tarifas por CD ou partição da armazenagem agregada.');
+    out.fixed_share = c.fixedShare / 100;
+  }
   if (c.strict) out.strict_transfer = true;
   return out;
 }
@@ -71,6 +76,15 @@ const directions = {
 export function reviewedRun(args) {
   const { selectedScenario, config: c, baselineBundle, companyId } = args;
   const changes = reviewedChanges(selectedScenario.changes, c);
+  if (companyId === 'empresa2' && changes.transfer_rates)
+    throw Error('A indústria não dispõe de peso por remessa nas rotas de distribuição.');
+  if (companyId === 'empresa1' && changes.distribution_fraction != null)
+    throw Error('A distribuição do varejo usa tarifas por kg.');
+  if (c.freightBudget) {
+    if (companyId !== 'empresa2' || changes.distribution_fraction != null)
+      throw Error('O rateio do orçamento industrial exige o percentual de distribuição em branco.');
+    changes.freight_budget = true;
+  }
   const all = baselineBundle.model.active_cds;
   const key = (cds) => JSON.stringify([...cds].sort());
   const known = new Set([key(all), key(changes.active_cds)]);

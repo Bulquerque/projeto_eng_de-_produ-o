@@ -8,13 +8,18 @@ export function storageVariable(f, changes) {
   )
     return 0;
   const t = changes.storage_by_cd[f.assigned_cd ?? f.cd];
-  const quantity =
+  if (!t) throw Error('Tarifa ausente para o CD atendido.');
+  const rawQuantity =
     t.variable_per_kg != null
       ? (f.annual_weight_kg ?? f.weight_kg)
       : (f.annual_revenue ?? f.revenue);
-  if (!Number.isFinite(quantity) || quantity < 0)
+  if (rawQuantity == null || String(rawQuantity).trim() === '')
     throw Error('Volume ausente na unidade da tarifa de armazenagem.');
-  return quantity * (t.variable_per_kg ?? t.variable_per_brl);
+  const quantity = Number(rawQuantity);
+  const variable = Number(t.variable_per_kg ?? t.variable_per_brl);
+  if (!Number.isFinite(quantity) || quantity < 0 || !Number.isFinite(variable) || variable < 0)
+    throw Error('Volume ausente na unidade da tarifa de armazenagem.');
+  return quantity * variable;
 }
 export function storageByCdCost({ flows = [], changes = {}, fallback = 0, companyId }) {
   const tariffs = changes.storage_by_cd;
@@ -95,7 +100,11 @@ export function resolveLogisticsRate(flow, row, changes = {}) {
       Number(flow.annual_weight_kg ?? flow.weight_kg) < 0)
   )
     throw new Error(`Tarifa de transferência inválida: ${transferKey}`);
-  if (changes.strict_transfer && row.transfer_method === 'cross_company_rate_per_kg' && !transfer)
+  if (
+    (changes.strict_transfer || changes.transfer_rates != null) &&
+    row.transfer_method === 'excluded_no_supplier_rate' &&
+    !transfer
+  )
     throw new Error(`Tarifa explícita de transferência ausente para CD de chegada: ${transferKey}`);
   return {
     distribution:

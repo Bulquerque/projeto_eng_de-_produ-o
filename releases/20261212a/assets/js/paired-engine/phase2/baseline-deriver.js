@@ -47,7 +47,7 @@ function buildCostBreakdown(physicalCosts, taxImpact) {
       metric: 'transfer_cost',
       value: transferCost,
       source: isPhysicalDistanceMatrix
-        ? 'distance_matrix_recomputed_with_transfer_proxy'
+        ? 'excluded_no_supplier_rate'
         : 'heuristic_fallback_recomputed',
     },
     {
@@ -150,13 +150,13 @@ function refreshEmpresa1ModelMetadata(bundle) {
     metadata: {
       ...currentMetadata,
       methodology:
-        'Baseline da Empresa 1 recalculado em runtime com matriz de distância, proxy de transferência por kg pela UF do CD e referência tributária compartilhada usada como proxy paramétrico. O pacote bruto é mantido em phase2_raw para auditoria.',
+        'Baseline da Empresa 1 recalculado em runtime com matriz de distância, transferência sem tarifa excluída e referência tributária compartilhada usada como proxy paramétrico. O pacote bruto é mantido em phase2_raw para auditoria.',
       derived_baseline: {
         active: true,
         preserves_raw_snapshot: true,
         comparability_status: 'not_comparable_to_raw_snapshot',
         decision_use: 'exploratory_only',
-        transfer_source: 'cross_company_rate_per_kg_by_cd_uf',
+        transfer_source: 'excluded_no_supplier_rate',
         tax_source: 'shared_reference_proxy_recomputed',
         tax_source_classification: 'shared_reference_proxy',
         calculation_method: 'parametric_recomputation',

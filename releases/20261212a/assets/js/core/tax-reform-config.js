@@ -159,7 +159,7 @@ export const DEFAULT_TAX_REFORM_CONFIG = {
       calculation_mode: 'reform_cbs',
       current_weight: 0.95,
       cbs_rate: 0.088,
-      ibs_rate: 0,
+      ibs_rate: 0.001,
       selective_rate: 0.01,
       credit_rate: 0.15,
       category_rules: {
