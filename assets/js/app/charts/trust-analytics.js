@@ -2,7 +2,11 @@ import { renderBarChart } from '../../core/chart-renderer.js';
 import { selectDecision } from '../selectors/business-selectors.js';
 import { evidenceClassLabel, userStatusLabel } from '../presentation/status.js';
 
-export { evidenceClassLabel, robustnessPresentation, userStatusLabel } from '../presentation/status.js';
+export {
+  evidenceClassLabel,
+  robustnessPresentation,
+  userStatusLabel,
+} from '../presentation/status.js';
 
 export function countStatuses(rows = []) {
   const counts = new Map();

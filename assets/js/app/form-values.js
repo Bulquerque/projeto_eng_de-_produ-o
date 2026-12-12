@@ -19,7 +19,12 @@ export function parseScenarioForm(data, checkedActiveCds, rawValues = {}) {
     active_cds: [...checkedActiveCds].map((input) => input.value),
     freight_multiplier: readFormNumber(data, rawValues, 'freight_multiplier', 1),
     demand_multiplier: readFormNumber(data, rawValues, 'demand_multiplier', 1),
-    inventory_days: readFormNumber(data, rawValues, 'inventory_days', MODEL_DEFAULTS.inventory_days),
+    inventory_days: readFormNumber(
+      data,
+      rawValues,
+      'inventory_days',
+      MODEL_DEFAULTS.inventory_days
+    ),
     wacc: readFormNumber(data, rawValues, 'wacc', MODEL_DEFAULTS.reference_wacc),
     tax_mode: data.get('tax_mode') || 'current',
   };

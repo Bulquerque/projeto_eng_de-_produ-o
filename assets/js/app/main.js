@@ -15,6 +15,7 @@ import { renderShell, setActiveNav, showLoading, showToast, updateGlobalContext 
 import { installBindings } from './bindings.js';
 import { createOperationGuard } from './operation-guard.js';
 import { createScenarioActions } from './scenario-actions.js';
+import { createPairedActions } from './paired-actions.js';
 import { createAnalysisActions } from './analysis-actions.js';
 import { sanitizeError } from './dev/dev-console.js';
 import { routeFallback } from './view-helpers.js';
@@ -165,6 +166,8 @@ function initializeNetworkIntelligence() {
       state.data.scenario_quality = selected?.quality || null;
       state.data.comparison = packageResult.comparison || null;
       state.data.monte_carlo = risk.monte_carlo || null;
+      state.data.paired_risk = null;
+      state.ui.paired_error = null;
       state.data.stress = risk.stress || null;
       state.data.sensitivity = risk.sensitivity || null;
       state.data.sensitivity_matrix = risk.sensitivity_matrix || null;
@@ -300,13 +303,22 @@ function initializeNetworkIntelligence() {
       },
     });
 
+    const pairedActions = createPairedActions({
+      root,
+      store,
+      getProvider: () => provider,
+      operationGuard: { beginAction, isCurrentAction, finishAction },
+      showToast: (message, kind) => showToast(root, message, kind),
+    });
     const controller = {
+      ...pairedActions,
       ...scenarioActions,
       ...analysisActions,
       async switchCompany(companyId) {
         if (!getCompanyDefinition(companyId)) return;
         const current = store.getState();
         if (current.context.company_id === companyId && (provider || current.ui.loading)) return;
+        pairedActions.cancelPaired();
         cancelActiveAction();
         const token = nextOperation();
         replaceCompanyQuery(companyId);
@@ -350,6 +362,7 @@ function initializeNetworkIntelligence() {
       },
       lock() {
         nextOperation();
+        pairedActions.cancelPaired();
         cancelActiveAction();
         const activeProvider = provider;
         provider = null;
@@ -390,6 +403,7 @@ function initializeNetworkIntelligence() {
     stopRouter = startRouter({
       initialRoute: config.default_route,
       onRouteChange(route) {
+        if (route.path !== '/network/scenarios/paired') pairedActions.cancelPaired();
         root.querySelector('#networkToastRoot')?.replaceChildren();
         store.update((state) => setRoute(state, route.hash));
         window.requestAnimationFrame(() => {
@@ -403,6 +417,7 @@ function initializeNetworkIntelligence() {
     window.addEventListener(
       'beforeunload',
       () => {
+        pairedActions.cancelPaired();
         void provider?.dispose({ lock: true });
         stopRouter?.();
       },

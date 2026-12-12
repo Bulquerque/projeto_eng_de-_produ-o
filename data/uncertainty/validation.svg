@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 730" role="img" aria-labelledby="title desc">
+<title id="title">Validação das proxies nacionais do IBGE</title>
+<desc id="desc">Desvio mensal observado contra a tendência e a sazonalidade ajustadas em 2022–24, com faixa de 90% da triangular M1.</desc>
+<rect width="1120" height="730" fill="#fff"/>
+<g font-family="Arial, sans-serif" font-size="15" fill="#1c3147">
+<text x="42" y="46" font-weight="bold" font-size="26">As proxies nacionais ficaram abaixo da tendência em 2026</text>
+<text x="42" y="75">Desvio mensal em relação ao índice esperado com tendência e sazonalidade de 2022–2024.</text>
+<rect x="42" y="98" width="23" height="15" fill="#bee8dc"/>
+<text x="74" y="111">P5 a P95 de M1</text>
+<path d="M235 106h32" stroke="#527579" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="276" y="111">Mínimo e máximo</text>
+<circle cx="475" cy="106" r="5" fill="#1c405f"/><text x="488" y="111">Índice observado</text>
+<circle cx="680" cy="106" r="5" fill="#c13924"/><text x="693" y="111">Fora do suporte</text>
+<text x="42" y="166" font-size="19" font-weight="bold">PMC · Varejo geral</text>
+<text x="1075" text-anchor="end" y="166" font-size="16">Cobertura em 2026 · 4 de 10 meses</text>
+<rect x="91" y="243.39" width="990" height="65.21" fill="#d1f0e8"/>
+<path d="M91 228.31h990M91 323.69h990" stroke="#527579" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M631 191v170" stroke="#7c939e" stroke-width="1.4"/>
+<path d="M91 191h990" stroke="#a0b3bf"/>
+<text x="76" y="196" text-anchor="end">5%</text>
+<path d="M91 276h990" stroke="#a0b3bf"/>
+<text x="76" y="281" text-anchor="end">0%</text>
+<path d="M91 361h990" stroke="#a0b3bf"/>
+<text x="76" y="366" text-anchor="end">-5%</text>
+<polyline points="113,261.68 158,259.65 203,312.18 248,266.21 293,271.90 338,319.25 383,296.14 428,303.10 473,322.89 518,290.04 563,284.83 608,311.12 653,265.21 698,303.67 743,297.05 788,294.38 833,308.98 878,320.69 923,323.30 968,343.37 1013,342.43 1058,309.49" fill="none" stroke="#1c405f" stroke-width="2.4"/>
+<circle cx="113" cy="261.68" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<text x="113" y="387" text-anchor="middle">jan/25</text>
+<circle cx="158" cy="259.65" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="203" cy="312.18" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="248" cy="266.21" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<text x="248" y="387" text-anchor="middle">abr/25</text>
+<circle cx="293" cy="271.90" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="338" cy="319.25" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="383" cy="296.14" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<text x="383" y="387" text-anchor="middle">jul/25</text>
+<circle cx="428" cy="303.10" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="473" cy="322.89" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="518" cy="290.04" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<text x="518" y="387" text-anchor="middle">out/25</text>
+<circle cx="563" cy="284.83" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="608" cy="311.12" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="653" cy="265.21" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<text x="653" y="387" text-anchor="middle">jan/26</text>
+<circle cx="698" cy="303.67" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="743" cy="297.05" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="788" cy="294.38" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<text x="788" y="387" text-anchor="middle">abr/26</text>
+<circle cx="833" cy="308.98" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="878" cy="320.69" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="923" cy="323.30" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<text x="923" y="387" text-anchor="middle">jul/26</text>
+<circle cx="968" cy="343.37" r="5" fill="#c13924" stroke="#fff" stroke-width="1.2"/>
+<circle cx="1013" cy="342.43" r="5" fill="#c13924" stroke="#fff" stroke-width="1.2"/>
+<circle cx="1058" cy="309.49" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<text x="1058" y="387" text-anchor="middle">out/26</text>
+<text x="42" y="431" font-size="19" font-weight="bold">PIM-PF · Cosméticos, perfumaria e higiene pessoal</text>
+<text x="1075" text-anchor="end" y="431" font-size="16">Cobertura em 2026 · 3 de 10 meses</text>
+<rect x="91" y="508.20" width="990" height="65.61" fill="#d1f0e8"/>
+<path d="M91 493.03h990M91 588.97h990" stroke="#527579" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M631 456v170" stroke="#7c939e" stroke-width="1.4"/>
+<path d="M91 456h990" stroke="#a0b3bf"/>
+<text x="76" y="461" text-anchor="end">30%</text>
+<path d="M91 541h990" stroke="#a0b3bf"/>
+<text x="76" y="546" text-anchor="end">0%</text>
+<path d="M91 626h990" stroke="#a0b3bf"/>
+<text x="76" y="631" text-anchor="end">-30%</text>
+<polyline points="113,547.55 158,541.37 203,577.31 248,583.30 293,561.54 338,586.02 383,609.43 428,594.66 473,585.60 518,586.26 563,568.24 608,582.19 653,577.37 698,582.44 743,583.56 788,598.21 833,577.06 878,614.73 923,595.78 968,571.54 1013,555.24 1058,560.41" fill="none" stroke="#1c405f" stroke-width="2.4"/>
+<circle cx="113" cy="547.55" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<text x="113" y="652" text-anchor="middle">jan/25</text>
+<circle cx="158" cy="541.37" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="203" cy="577.31" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="248" cy="583.30" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<text x="248" y="652" text-anchor="middle">abr/25</text>
+<circle cx="293" cy="561.54" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="338" cy="586.02" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="383" cy="609.43" r="5" fill="#c13924" stroke="#fff" stroke-width="1.2"/>
+<text x="383" y="652" text-anchor="middle">jul/25</text>
+<circle cx="428" cy="594.66" r="5" fill="#c13924" stroke="#fff" stroke-width="1.2"/>
+<circle cx="473" cy="585.60" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="518" cy="586.26" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<text x="518" y="652" text-anchor="middle">out/25</text>
+<circle cx="563" cy="568.24" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="608" cy="582.19" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="653" cy="577.37" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<text x="653" y="652" text-anchor="middle">jan/26</text>
+<circle cx="698" cy="582.44" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="743" cy="583.56" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="788" cy="598.21" r="5" fill="#c13924" stroke="#fff" stroke-width="1.2"/>
+<text x="788" y="652" text-anchor="middle">abr/26</text>
+<circle cx="833" cy="577.06" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="878" cy="614.73" r="5" fill="#c13924" stroke="#fff" stroke-width="1.2"/>
+<circle cx="923" cy="595.78" r="5" fill="#c13924" stroke="#fff" stroke-width="1.2"/>
+<text x="923" y="652" text-anchor="middle">jul/26</text>
+<circle cx="968" cy="571.54" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="1013" cy="555.24" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<circle cx="1058" cy="560.41" r="5" fill="#1c405f" stroke="#fff" stroke-width="1.2"/>
+<text x="1058" y="652" text-anchor="middle">out/26</text>
+<text x="42" y="692" fill="#4b6377">Fonte IBGE · PMC 8880 e PIM-PF 8885. Validação em 2025 e teste de janeiro a outubro de 2026.</text>
+<text x="42" y="714" fill="#4b6377">O gráfico avalia índices setoriais. As escalas verticais diferem e os pontos não representam vendas das empresas.</text>
+</g></svg>

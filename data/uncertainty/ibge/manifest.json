@@ -1,0 +1,81 @@
+{
+  "varejo_uf": {
+    "url": "https://servicodados.ibge.gov.br/api/v3/agregados/8880/periodos/201701-202610/variaveis/7169|7170?localidades=N1%5B1%5D%7CN3%5B11%2C12%2C13%2C14%2C15%2C16%2C17%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C31%2C32%2C33%2C35%2C41%2C42%2C43%2C50%2C51%2C52%2C53%5D&classificacao=11046%5B56734%5D",
+    "retrieved_utc": "2026-12-11T21:36:17+00:00",
+    "sha256": "17789092e48ee5410254857169e016e1825a0c72a4e3fe84a4c630d028673681",
+    "valid": 6608,
+    "missing": 0,
+    "complete": 56,
+    "series": 56
+  },
+  "varejo_setores_br": {
+    "url": "https://servicodados.ibge.gov.br/api/v3/agregados/8882/periodos/201701-202610/variaveis/7169|7170?localidades=N1%5B1%5D&classificacao=11046%5B56734%5D%7C85%5B90671%2C90672%2C103154%2C90673%2C2759%2C31555%2C31556%2C103155%2C103156%2C103157%2C103158%5D",
+    "retrieved_utc": "2026-12-11T21:36:23+00:00",
+    "sha256": "33825a362cbcb3e2c1a33f452d77fc6c7bc3d81188572b87039b048ef1f31537",
+    "valid": 2360,
+    "missing": 236,
+    "complete": 20,
+    "series": 22
+  },
+  "varejo_setores_uf": {
+    "url": "https://servicodados.ibge.gov.br/api/v3/agregados/8882/periodos/201701-202610/variaveis/7169|7170?localidades=N3%5B11%2C12%2C13%2C14%2C15%2C16%2C17%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C31%2C32%2C33%2C35%2C41%2C42%2C43%2C50%2C51%2C52%2C53%5D&classificacao=11046%5B56734%5D%7C85%5B90672%2C103154%2C103155%5D",
+    "retrieved_utc": "2026-12-11T21:36:25+00:00",
+    "sha256": "a49a1a77fb463217ac3137bfa2f016c5c3aadd881efdc666123684f32d6d7dec",
+    "valid": 4248,
+    "missing": 14868,
+    "complete": 36,
+    "series": 162
+  },
+  "industria_br": {
+    "url": "https://servicodados.ibge.gov.br/api/v3/agregados/8888/periodos/201701-202610/variaveis/12606|12607?localidades=N1%5B1%5D&classificacao=544%5B129314%2C129316%2C129317%2C129318%2C56689%2C129330%5D",
+    "retrieved_utc": "2026-12-11T21:36:25+00:00",
+    "sha256": "5a3b4dff747606cd07efdf4a3cb11960ecd26f3499f74bd5da952274f4ffa239",
+    "valid": 1416,
+    "missing": 0,
+    "complete": 12,
+    "series": 12
+  },
+  "industria_consumo": {
+    "url": "https://servicodados.ibge.gov.br/api/v3/agregados/8889/periodos/201701-202610/variaveis/12606?localidades=N1%5B1%5D&classificacao=25%5B40553%2C40554%2C56691%2C40561%5D",
+    "retrieved_utc": "2026-12-11T21:36:27+00:00",
+    "sha256": "99c3f178fb18f481592ff60156af8f267d0214777ad9e2c5e1622e0b133c00b6",
+    "valid": 472,
+    "missing": 0,
+    "complete": 4,
+    "series": 4
+  },
+  "industria_cosmeticos_especifica": {
+    "url": "https://servicodados.ibge.gov.br/api/v3/agregados/8885/periodos/201701-202610/variaveis/12606?localidades=N1%5B1%5D&classificacao=542%5B129218%2C129219%2C129220%2C129221%5D",
+    "retrieved_utc": "2026-12-11T21:36:33+00:00",
+    "sha256": "e9c6f5b10ab8a60992b75ad68458c87d6ffd3c6c90702955bb3cb65f49887db9",
+    "valid": 472,
+    "missing": 0,
+    "complete": 4,
+    "series": 4
+  },
+  "metadados_8880": {
+    "url": "https://servicodados.ibge.gov.br/api/v3/agregados/8880/metadados",
+    "retrieved_utc": "2026-12-11T21:36:33+00:00",
+    "sha256": "3c341198c847716a72e9607faca984f91ecf655660b5fd53da32f2e9dc4efc34"
+  },
+  "metadados_8882": {
+    "url": "https://servicodados.ibge.gov.br/api/v3/agregados/8882/metadados",
+    "retrieved_utc": "2026-12-11T21:36:33+00:00",
+    "sha256": "33ac783d15ff7c48d3afd0f14758c3280ff4d835c246bd0f792083ffef09ee7a"
+  },
+  "metadados_8885": {
+    "url": "https://servicodados.ibge.gov.br/api/v3/agregados/8885/metadados",
+    "retrieved_utc": "2026-12-11T21:36:33+00:00",
+    "sha256": "ebec18c6984c6456dda31dff6fed625b2f069b50ee28f768845f0e88eb29b7bd"
+  },
+  "metadados_8888": {
+    "url": "https://servicodados.ibge.gov.br/api/v3/agregados/8888/metadados",
+    "retrieved_utc": "2026-12-11T21:36:33+00:00",
+    "sha256": "a29b1e578ca171013fd2b388e79f1306469d773edfcad53f0c8101be545ce280"
+  },
+  "metadados_8889": {
+    "url": "https://servicodados.ibge.gov.br/api/v3/agregados/8889/metadados",
+    "retrieved_utc": "2026-12-11T21:36:33+00:00",
+    "sha256": "a8b06fa0cd2a50ac237c826b73a4395272aa3c33ac4bccea479e7f02059e077d"
+  }
+}

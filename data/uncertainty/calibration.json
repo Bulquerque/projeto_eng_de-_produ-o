@@ -1,0 +1,5836 @@
+{
+  "version": 1,
+  "series_centrais_sha256": "811950832a3bb9fd15997c2d0ab6e87316bb30bebad79066fe0e9519e152b1b1",
+  "api_manifest_sha256": "602d64b18f34053aae4c40524782eff21fe789960084927184843e07fedda0aa",
+  "training": [
+    "202201",
+    "202412"
+  ],
+  "validation": [
+    "202501",
+    "202512"
+  ],
+  "test": [
+    "202601",
+    "202610"
+  ],
+  "seed_base": 20261211,
+  "replications": 2000,
+  "proxies": {
+    "varejo_geral": {
+      "cv": 0.0114515535,
+      "annual_trend": 0.0292711359,
+      "lag1": 0.0748825884,
+      "bootstrap_cv": {
+        "3": {
+          "p10": 0.0097535527,
+          "p50": 0.0112355621,
+          "p90": 0.012580257
+        },
+        "6": {
+          "p10": 0.0100481797,
+          "p50": 0.011251809,
+          "p90": 0.0124434763
+        },
+        "12": {
+          "p10": 0.0103510189,
+          "p50": 0.011226199,
+          "p90": 0.0120301342
+        }
+      },
+      "historic_m1": {
+        "a": 0.9700085187,
+        "m": 1,
+        "b": 1.0299914813
+      },
+      "stress_against_historic_m1": {
+        "n": 24,
+        "crps": 0.0375232523,
+        "coverage90": 0.2083333333,
+        "outside": 12,
+        "variance_error": -0.00322752,
+        "mean_error": 0.0124093024
+      },
+      "training": {
+        "M1": {
+          "n": 36,
+          "crps": 0.0064175749,
+          "coverage90": 0.8888888889,
+          "outside": 0,
+          "variance_error": 0.0,
+          "mean_error": 0.0
+        },
+        "M2": {
+          "n": 36,
+          "crps": 0.0064186711,
+          "coverage90": 0.8611111111,
+          "outside": 0,
+          "variance_error": -1.74902e-05,
+          "mean_error": 0.0
+        },
+        "M3": {
+          "n": 36,
+          "crps": 0.0064175749,
+          "coverage90": 0.8888888889,
+          "outside": 0,
+          "variance_error": 0.0,
+          "mean_error": 0.0
+        },
+        "low": {
+          "n": 36,
+          "crps": 0.0064299321,
+          "coverage90": 0.8333333333,
+          "outside": 1,
+          "variance_error": -3.01722e-05,
+          "mean_error": 0.0
+        },
+        "moderate": {
+          "n": 36,
+          "crps": 0.0064159285,
+          "coverage90": 0.8888888889,
+          "outside": 0,
+          "variance_error": -4.5349e-06,
+          "mean_error": 0.0
+        },
+        "high": {
+          "n": 36,
+          "crps": 0.006441,
+          "coverage90": 0.9444444444,
+          "outside": 0,
+          "variance_error": 2.3702e-05,
+          "mean_error": 0.0
+        }
+      },
+      "validation": {
+        "M1": {
+          "n": 12,
+          "crps": 0.0093978797,
+          "coverage90": 0.6666666667,
+          "outside": 0,
+          "variance_error": -4.81086e-05,
+          "mean_error": 0.0091661912
+        },
+        "M2": {
+          "n": 12,
+          "crps": 0.0095145713,
+          "coverage90": 0.6666666667,
+          "outside": 1,
+          "variance_error": -6.55988e-05,
+          "mean_error": 0.0091661912
+        },
+        "M3": {
+          "n": 12,
+          "crps": 0.0093978797,
+          "coverage90": 0.6666666667,
+          "outside": 0,
+          "variance_error": -4.81086e-05,
+          "mean_error": 0.0091661912
+        },
+        "low": {
+          "n": 12,
+          "crps": 0.0096164082,
+          "coverage90": 0.6666666667,
+          "outside": 2,
+          "variance_error": -7.82808e-05,
+          "mean_error": 0.0091661912
+        },
+        "moderate": {
+          "n": 12,
+          "crps": 0.0094251611,
+          "coverage90": 0.6666666667,
+          "outside": 1,
+          "variance_error": -5.26435e-05,
+          "mean_error": 0.0091661912
+        },
+        "high": {
+          "n": 12,
+          "crps": 0.0092810957,
+          "coverage90": 0.75,
+          "outside": 0,
+          "variance_error": -2.44066e-05,
+          "mean_error": 0.0091661912
+        }
+      },
+      "test": {
+        "M1": {
+          "n": 10,
+          "crps": 0.0161625355,
+          "coverage90": 0.4,
+          "outside": 2,
+          "variance_error": -5.75806e-05,
+          "mean_error": 0.020503333
+        },
+        "M2": {
+          "n": 10,
+          "crps": 0.0164412077,
+          "coverage90": 0.4,
+          "outside": 3,
+          "variance_error": -7.50708e-05,
+          "mean_error": 0.020503333
+        },
+        "M3": {
+          "n": 10,
+          "crps": 0.0161625355,
+          "coverage90": 0.4,
+          "outside": 2,
+          "variance_error": -5.75806e-05,
+          "mean_error": 0.020503333
+        },
+        "low": {
+          "n": 10,
+          "crps": 0.0166569319,
+          "coverage90": 0.4,
+          "outside": 4,
+          "variance_error": -8.77528e-05,
+          "mean_error": 0.020503333
+        },
+        "moderate": {
+          "n": 10,
+          "crps": 0.0162290883,
+          "coverage90": 0.4,
+          "outside": 3,
+          "variance_error": -6.21155e-05,
+          "mean_error": 0.020503333
+        },
+        "high": {
+          "n": 10,
+          "crps": 0.0158509078,
+          "coverage90": 0.6,
+          "outside": 2,
+          "variance_error": -3.38786e-05,
+          "mean_error": 0.020503333
+        }
+      },
+      "regional": {
+        "ufs": [
+          "RO",
+          "AC",
+          "AM",
+          "RR",
+          "PA",
+          "AP",
+          "TO",
+          "MA",
+          "PI",
+          "CE",
+          "RN",
+          "PB",
+          "PE",
+          "AL",
+          "SE",
+          "BA",
+          "MG",
+          "ES",
+          "RJ",
+          "SP",
+          "PR",
+          "SC",
+          "RS",
+          "MS",
+          "MT",
+          "GO",
+          "DF"
+        ],
+        "pairs": 351,
+        "min": -0.3316669043,
+        "mean": 0.287552382,
+        "max": 0.7701472827,
+        "by_uf": {
+          "RO": {
+            "cv": 0.0180832779,
+            "annual_trend": 0.0111994707,
+            "lag1": 0.3205207999,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0146571133,
+                "p50": 0.0176279838,
+                "p90": 0.0203830738
+              },
+              "6": {
+                "p10": 0.0146085614,
+                "p50": 0.017594687,
+                "p90": 0.0200964034
+              },
+              "12": {
+                "p10": 0.0155801149,
+                "p50": 0.0175602364,
+                "p90": 0.0194371855
+              }
+            },
+            "historic_m1": {
+              "a": 0.9244363044,
+              "m": 1,
+              "b": 1.0755636956
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0899362819,
+              "coverage90": 0.5,
+              "outside": 12,
+              "variance_error": -0.0225095557,
+              "mean_error": 0.0197628695
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0102435117,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0101930628,
+                "coverage90": 0.8888888889,
+                "outside": 0,
+                "variance_error": 1.84465e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0102435117,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0103738979,
+                "coverage90": 0.8333333333,
+                "outside": 2,
+                "variance_error": -0.0001135949,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0102463753,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -1.74319e-05,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0102771108,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 7.68605e-05,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0306129017,
+                "coverage90": 0.5,
+                "outside": 4,
+                "variance_error": -0.0016978698,
+                "mean_error": -0.0323830756
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0304338204,
+                "coverage90": 0.5,
+                "outside": 4,
+                "variance_error": -0.0016794233,
+                "mean_error": -0.0323830756
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0306129017,
+                "coverage90": 0.5,
+                "outside": 4,
+                "variance_error": -0.0016978698,
+                "mean_error": -0.0323830756
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0314755365,
+                "coverage90": 0.5,
+                "outside": 4,
+                "variance_error": -0.0018114646,
+                "mean_error": -0.0323830756
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0307230193,
+                "coverage90": 0.5,
+                "outside": 4,
+                "variance_error": -0.0017153017,
+                "mean_error": -0.0323830756
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0301931446,
+                "coverage90": 0.6666666667,
+                "outside": 4,
+                "variance_error": -0.0016210093,
+                "mean_error": -0.0323830756
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.040070066,
+                "coverage90": 0.4,
+                "outside": 6,
+                "variance_error": -0.0010460062,
+                "mean_error": -0.0466742748
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.039822467,
+                "coverage90": 0.4,
+                "outside": 6,
+                "variance_error": -0.0010275598,
+                "mean_error": -0.0466742748
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.040070066,
+                "coverage90": 0.4,
+                "outside": 6,
+                "variance_error": -0.0010460062,
+                "mean_error": -0.0466742748
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0410345593,
+                "coverage90": 0.4,
+                "outside": 6,
+                "variance_error": -0.0011596011,
+                "mean_error": -0.0466742748
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0402032573,
+                "coverage90": 0.4,
+                "outside": 6,
+                "variance_error": -0.0010634382,
+                "mean_error": -0.0466742748
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0395288357,
+                "coverage90": 0.4,
+                "outside": 5,
+                "variance_error": -0.0009691458,
+                "mean_error": -0.0466742748
+              }
+            }
+          },
+          "AC": {
+            "cv": 0.0188240682,
+            "annual_trend": 0.050452291,
+            "lag1": 0.6135175392,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0156681196,
+                "p50": 0.0183439247,
+                "p90": 0.020690233
+              },
+              "6": {
+                "p10": 0.0156285355,
+                "p50": 0.0183015765,
+                "p90": 0.0204130627
+              },
+              "12": {
+                "p10": 0.0164229391,
+                "p50": 0.0185166374,
+                "p90": 0.0201969765
+              }
+            },
+            "historic_m1": {
+              "a": 0.9468270954,
+              "m": 1,
+              "b": 1.0531729046
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0836016232,
+              "coverage90": 0.25,
+              "outside": 15,
+              "variance_error": -0.0126525658,
+              "mean_error": 0.0426825933
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0106653573,
+                "coverage90": 0.9722222222,
+                "outside": 0,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0106343433,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -4.20229e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0106653573,
+                "coverage90": 0.9722222222,
+                "outside": 0,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0107716476,
+                "coverage90": 0.8055555556,
+                "outside": 1,
+                "variance_error": -0.0001100944,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.010668612,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": -1.93978e-05,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0106850117,
+                "coverage90": 0.9722222222,
+                "outside": 0,
+                "variance_error": 6.23476e-05,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0164407808,
+                "coverage90": 0.75,
+                "outside": 1,
+                "variance_error": 5.02006e-05,
+                "mean_error": 0.021930901
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0164411708,
+                "coverage90": 0.6666666667,
+                "outside": 3,
+                "variance_error": 8.1777e-06,
+                "mean_error": 0.021930901
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0164407808,
+                "coverage90": 0.75,
+                "outside": 1,
+                "variance_error": 5.02006e-05,
+                "mean_error": 0.021930901
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0169684623,
+                "coverage90": 0.5833333333,
+                "outside": 3,
+                "variance_error": -5.98938e-05,
+                "mean_error": 0.021930901
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0165153694,
+                "coverage90": 0.6666666667,
+                "outside": 1,
+                "variance_error": 3.08028e-05,
+                "mean_error": 0.021930901
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.01624186,
+                "coverage90": 0.75,
+                "outside": 1,
+                "variance_error": 0.0001125482,
+                "mean_error": 0.021930901
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0083818586,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0001594459,
+                "mean_error": -0.005730944
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0083520292,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.000117423,
+                "mean_error": -0.005730944
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0083818586,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0001594459,
+                "mean_error": -0.005730944
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0081865249,
+                "coverage90": 0.9,
+                "outside": 0,
+                "variance_error": 4.93514e-05,
+                "mean_error": -0.005730944
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0083396398,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.000140048,
+                "mean_error": -0.005730944
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0085310686,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0002217934,
+                "mean_error": -0.005730944
+              }
+            }
+          },
+          "AM": {
+            "cv": 0.0139576678,
+            "annual_trend": 0.0397625229,
+            "lag1": -0.2200747805,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0117664593,
+                "p50": 0.0138061336,
+                "p90": 0.0157550131
+              },
+              "6": {
+                "p10": 0.0117972788,
+                "p50": 0.0137327031,
+                "p90": 0.015789095
+              },
+              "12": {
+                "p10": 0.0122214362,
+                "p50": 0.0137952699,
+                "p90": 0.015386827
+              }
+            },
+            "historic_m1": {
+              "a": 0.9219072312,
+              "m": 1,
+              "b": 1.0780927688
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0786940174,
+              "coverage90": 0.4583333333,
+              "outside": 11,
+              "variance_error": -0.0145546777,
+              "mean_error": 0.0208179589
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0078296947,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0078573405,
+                "coverage90": 0.8888888889,
+                "outside": 0,
+                "variance_error": -4.023e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0078296947,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0078641071,
+                "coverage90": 0.8611111111,
+                "outside": 1,
+                "variance_error": -5.56407e-05,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0078280421,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -6.2294e-06,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0078824608,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 5.4479e-05,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0260053924,
+                "coverage90": 0.1666666667,
+                "outside": 4,
+                "variance_error": -0.0004852697,
+                "mean_error": 0.0278402669
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0267844145,
+                "coverage90": 0.1666666667,
+                "outside": 5,
+                "variance_error": -0.0005254997,
+                "mean_error": 0.0278402669
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0260053924,
+                "coverage90": 0.1666666667,
+                "outside": 4,
+                "variance_error": -0.0004852697,
+                "mean_error": 0.0278402669
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0270273341,
+                "coverage90": 0.0833333333,
+                "outside": 6,
+                "variance_error": -0.0005409104,
+                "mean_error": 0.0278402669
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0261069882,
+                "coverage90": 0.1666666667,
+                "outside": 5,
+                "variance_error": -0.000491499,
+                "mean_error": 0.0278402669
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0252259548,
+                "coverage90": 0.3333333333,
+                "outside": 3,
+                "variance_error": -0.0004307906,
+                "mean_error": 0.0278402669
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0471434194,
+                "coverage90": 0.1,
+                "outside": 9,
+                "variance_error": -0.000293071,
+                "mean_error": 0.0547528808
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0479625019,
+                "coverage90": 0.1,
+                "outside": 9,
+                "variance_error": -0.000333301,
+                "mean_error": 0.0547528808
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0471434194,
+                "coverage90": 0.1,
+                "outside": 9,
+                "variance_error": -0.000293071,
+                "mean_error": 0.0547528808
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0482493983,
+                "coverage90": 0.1,
+                "outside": 9,
+                "variance_error": -0.0003487117,
+                "mean_error": 0.0547528808
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0472579841,
+                "coverage90": 0.1,
+                "outside": 9,
+                "variance_error": -0.0002993004,
+                "mean_error": 0.0547528808
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0462148322,
+                "coverage90": 0.1,
+                "outside": 9,
+                "variance_error": -0.000238592,
+                "mean_error": 0.0547528808
+              }
+            }
+          },
+          "RR": {
+            "cv": 0.0286227424,
+            "annual_trend": 0.0446590645,
+            "lag1": 0.6535349338,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.020701671,
+                "p50": 0.0275951501,
+                "p90": 0.0336679268
+              },
+              "6": {
+                "p10": 0.0214267096,
+                "p50": 0.0280105331,
+                "p90": 0.0332118013
+              },
+              "12": {
+                "p10": 0.0230782568,
+                "p50": 0.0281863574,
+                "p90": 0.0316870501
+              }
+            },
+            "historic_m1": {
+              "a": 0.9214399912,
+              "m": 1,
+              "b": 1.0785600088
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0395981584,
+              "coverage90": 0.75,
+              "outside": 4,
+              "variance_error": -0.0036590763,
+              "mean_error": 0.0264613337
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0158162525,
+                "coverage90": 0.9166666667,
+                "outside": 1,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0157446257,
+                "coverage90": 0.8611111111,
+                "outside": 1,
+                "variance_error": -6.72423e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0159563971,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 0.0002068355,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0159222905,
+                "coverage90": 0.7777777778,
+                "outside": 2,
+                "variance_error": -0.0003601575,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0158023992,
+                "coverage90": 0.9166666667,
+                "outside": 1,
+                "variance_error": -3.46714e-05,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0160271718,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 0.0002837624,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0507140762,
+                "coverage90": 0.3333333333,
+                "outside": 7,
+                "variance_error": 0.0001742773,
+                "mean_error": 0.0659668737
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0516119845,
+                "coverage90": 0.3333333333,
+                "outside": 7,
+                "variance_error": 0.000107035,
+                "mean_error": 0.0659668737
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0492968789,
+                "coverage90": 0.3333333333,
+                "outside": 5,
+                "variance_error": 0.0003811128,
+                "mean_error": 0.0659668737
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0540355137,
+                "coverage90": 0.1666666667,
+                "outside": 8,
+                "variance_error": -0.0001858802,
+                "mean_error": 0.0659668737
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0509785281,
+                "coverage90": 0.3333333333,
+                "outside": 7,
+                "variance_error": 0.0001396059,
+                "mean_error": 0.0659668737
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0488281509,
+                "coverage90": 0.3333333333,
+                "outside": 4,
+                "variance_error": 0.0004580396,
+                "mean_error": 0.0659668737
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.064282087,
+                "coverage90": 0.0,
+                "outside": 7,
+                "variance_error": 0.0003376974,
+                "mean_error": 0.0805847332
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0650688868,
+                "coverage90": 0.0,
+                "outside": 6,
+                "variance_error": 0.0002704551,
+                "mean_error": 0.0805847332
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0624466243,
+                "coverage90": 0.1,
+                "outside": 5,
+                "variance_error": 0.0005445329,
+                "mean_error": 0.0805847332
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.068338643,
+                "coverage90": 0.0,
+                "outside": 9,
+                "variance_error": -2.24601e-05,
+                "mean_error": 0.0805847332
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0646194192,
+                "coverage90": 0.0,
+                "outside": 7,
+                "variance_error": 0.000303026,
+                "mean_error": 0.0805847332
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0618317153,
+                "coverage90": 0.1,
+                "outside": 4,
+                "variance_error": 0.0006214597,
+                "mean_error": 0.0805847332
+              }
+            }
+          },
+          "PA": {
+            "cv": 0.0163041013,
+            "annual_trend": 0.0261161603,
+            "lag1": 0.2888135706,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0122943056,
+                "p50": 0.0158273435,
+                "p90": 0.0193568303
+              },
+              "6": {
+                "p10": 0.0126014709,
+                "p50": 0.0160401851,
+                "p90": 0.0190484036
+              },
+              "12": {
+                "p10": 0.0135416523,
+                "p50": 0.0160653452,
+                "p90": 0.017991947
+              }
+            },
+            "historic_m1": {
+              "a": 0.9515557638,
+              "m": 1,
+              "b": 1.0484442362
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0755833413,
+              "coverage90": 0.125,
+              "outside": 18,
+              "variance_error": -0.0091944761,
+              "mean_error": -0.0355805715
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0086880198,
+                "coverage90": 0.9444444444,
+                "outside": 2,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0085694362,
+                "coverage90": 0.8888888889,
+                "outside": 2,
+                "variance_error": -0.0001258128,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0090930514,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 0.0001759478,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0085836933,
+                "coverage90": 0.8888888889,
+                "outside": 2,
+                "variance_error": -0.0001070267,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0086729323,
+                "coverage90": 0.9444444444,
+                "outside": 2,
+                "variance_error": -8.5362e-06,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0088962409,
+                "coverage90": 0.9444444444,
+                "outside": 1,
+                "variance_error": 9.7018e-05,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0149169444,
+                "coverage90": 0.75,
+                "outside": 2,
+                "variance_error": -0.0001535064,
+                "mean_error": 0.0157572243
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0158343029,
+                "coverage90": 0.5833333333,
+                "outside": 2,
+                "variance_error": -0.0002793192,
+                "mean_error": 0.0157572243
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0144598556,
+                "coverage90": 0.8333333333,
+                "outside": 1,
+                "variance_error": 2.24414e-05,
+                "mean_error": 0.0157572243
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0156062203,
+                "coverage90": 0.5833333333,
+                "outside": 2,
+                "variance_error": -0.000260533,
+                "mean_error": 0.0157572243
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0149551161,
+                "coverage90": 0.75,
+                "outside": 2,
+                "variance_error": -0.0001620426,
+                "mean_error": 0.0157572243
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0146022666,
+                "coverage90": 0.8333333333,
+                "outside": 1,
+                "variance_error": -5.64884e-05,
+                "mean_error": 0.0157572243
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0461179838,
+                "coverage90": 0.1,
+                "outside": 6,
+                "variance_error": -0.0002779312,
+                "mean_error": 0.0551584306
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.048519616,
+                "coverage90": 0.1,
+                "outside": 9,
+                "variance_error": -0.000403744,
+                "mean_error": 0.0551584306
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0437912327,
+                "coverage90": 0.2,
+                "outside": 6,
+                "variance_error": -0.0001019834,
+                "mean_error": 0.0551584306
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.04806395,
+                "coverage90": 0.1,
+                "outside": 9,
+                "variance_error": -0.0003849578,
+                "mean_error": 0.0551584306
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0462543932,
+                "coverage90": 0.1,
+                "outside": 8,
+                "variance_error": -0.0002864674,
+                "mean_error": 0.0551584306
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0447344035,
+                "coverage90": 0.1,
+                "outside": 6,
+                "variance_error": -0.0001809132,
+                "mean_error": 0.0551584306
+              }
+            }
+          },
+          "AP": {
+            "cv": 0.0552421483,
+            "annual_trend": 0.0904896458,
+            "lag1": 0.7787502981,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0440967872,
+                "p50": 0.0530518933,
+                "p90": 0.0617245354
+              },
+              "6": {
+                "p10": 0.0434110485,
+                "p50": 0.0523746928,
+                "p90": 0.0607741154
+              },
+              "12": {
+                "p10": 0.0448484279,
+                "p50": 0.0536984272,
+                "p90": 0.0603898471
+              }
+            },
+            "historic_m1": {
+              "a": 0.8522514765,
+              "m": 1,
+              "b": 1.1477485235
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.1042444753,
+              "coverage90": 0.5416666667,
+              "outside": 8,
+              "variance_error": -0.0268002645,
+              "mean_error": 0.0275309006
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0311054945,
+                "coverage90": 0.9166666667,
+                "outside": 1,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0311814669,
+                "coverage90": 0.8888888889,
+                "outside": 1,
+                "variance_error": -0.0006789265,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0311110013,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 7.98156e-05,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0315114201,
+                "coverage90": 0.8333333333,
+                "outside": 1,
+                "variance_error": -0.0011671758,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0311143246,
+                "coverage90": 0.9166666667,
+                "outside": 1,
+                "variance_error": -0.0003085865,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0312209431,
+                "coverage90": 0.9722222222,
+                "outside": 0,
+                "variance_error": 0.0006417982,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0236521348,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0016940987,
+                "mean_error": -0.0187544009
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0235702469,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0010151722,
+                "mean_error": -0.0187544009
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0237193605,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0017739143,
+                "mean_error": -0.0187544009
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0229312597,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 0.0005269228,
+                "mean_error": -0.0187544009
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0234070907,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0013855122,
+                "mean_error": -0.0187544009
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0242245805,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0023358968,
+                "mean_error": -0.0187544009
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0273694312,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0020453641,
+                "mean_error": 0.0362387912
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0261851922,
+                "coverage90": 0.8,
+                "outside": 0,
+                "variance_error": 0.0013664376,
+                "mean_error": 0.0362387912
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0274001643,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0021251797,
+                "mean_error": 0.0362387912
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0273547245,
+                "coverage90": 0.8,
+                "outside": 0,
+                "variance_error": 0.0008781883,
+                "mean_error": 0.0362387912
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0272767818,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0017367776,
+                "mean_error": 0.0362387912
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0276767406,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0026871622,
+                "mean_error": 0.0362387912
+              }
+            }
+          },
+          "TO": {
+            "cv": 0.0234344305,
+            "annual_trend": 0.1007588639,
+            "lag1": 0.3711995782,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0192998865,
+                "p50": 0.02287274,
+                "p90": 0.0263271834
+              },
+              "6": {
+                "p10": 0.0189761509,
+                "p50": 0.0226638471,
+                "p90": 0.02592579
+              },
+              "12": {
+                "p10": 0.0186373809,
+                "p50": 0.0231869579,
+                "p90": 0.0259960489
+              }
+            },
+            "historic_m1": {
+              "a": 0.9245878006,
+              "m": 1,
+              "b": 1.0754121994
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.114481839,
+              "coverage90": 0.0833333333,
+              "outside": 17,
+              "variance_error": -0.0074184293,
+              "mean_error": 0.1161937803
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0130237432,
+                "coverage90": 0.8611111111,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0130255272,
+                "coverage90": 0.8611111111,
+                "outside": 1,
+                "variance_error": -4.96666e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0130237432,
+                "coverage90": 0.8611111111,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0130621145,
+                "coverage90": 0.8611111111,
+                "outside": 3,
+                "variance_error": -0.0001890782,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0130117112,
+                "coverage90": 0.8611111111,
+                "outside": 1,
+                "variance_error": -3.55226e-05,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0131093625,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 0.0001229741,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.1037978921,
+                "coverage90": 0.0833333333,
+                "outside": 11,
+                "variance_error": -0.0009572816,
+                "mean_error": 0.1171393772
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.1045128152,
+                "coverage90": 0.0833333333,
+                "outside": 10,
+                "variance_error": -0.0010069482,
+                "mean_error": 0.1171393772
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.1037978921,
+                "coverage90": 0.0833333333,
+                "outside": 11,
+                "variance_error": -0.0009572816,
+                "mean_error": 0.1171393772
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.1062991219,
+                "coverage90": 0.0,
+                "outside": 11,
+                "variance_error": -0.0011463598,
+                "mean_error": 0.1171393772
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.1042264284,
+                "coverage90": 0.0,
+                "outside": 11,
+                "variance_error": -0.0009928042,
+                "mean_error": 0.1171393772
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.102423255,
+                "coverage90": 0.0833333333,
+                "outside": 10,
+                "variance_error": -0.0008343076,
+                "mean_error": 0.1171393772
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.1346162237,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": -0.0011183276,
+                "mean_error": 0.1480097944
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.1353067994,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": -0.0011679941,
+                "mean_error": 0.1480097944
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.1346162237,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": -0.0011183276,
+                "mean_error": 0.1480097944
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.1371642815,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": -0.0013074058,
+                "mean_error": 0.1480097944
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.1350566382,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": -0.0011538501,
+                "mean_error": 0.1480097944
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.1331923274,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": -0.0009953535,
+                "mean_error": 0.1480097944
+              }
+            }
+          },
+          "MA": {
+            "cv": 0.0209366829,
+            "annual_trend": 0.0789953481,
+            "lag1": 0.4387249337,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0159781939,
+                "p50": 0.0200996899,
+                "p90": 0.0242010994
+              },
+              "6": {
+                "p10": 0.0154358546,
+                "p50": 0.020053622,
+                "p90": 0.024301205
+              },
+              "12": {
+                "p10": 0.0145598555,
+                "p50": 0.0199562609,
+                "p90": 0.0232428243
+              }
+            },
+            "historic_m1": {
+              "a": 0.9470324972,
+              "m": 1,
+              "b": 1.0529675028
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0600706004,
+              "coverage90": 0.5416666667,
+              "outside": 10,
+              "variance_error": -0.0088244869,
+              "mean_error": -0.0099013346
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0114273413,
+                "coverage90": 0.9444444444,
+                "outside": 1,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0114069192,
+                "coverage90": 0.8888888889,
+                "outside": 2,
+                "variance_error": -0.0001634319,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0117293651,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 0.0002238563,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0114552675,
+                "coverage90": 0.8055555556,
+                "outside": 2,
+                "variance_error": -0.0002000791,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0114000666,
+                "coverage90": 0.9444444444,
+                "outside": 1,
+                "variance_error": -3.61969e-05,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0116151432,
+                "coverage90": 0.9444444444,
+                "outside": 1,
+                "variance_error": 0.0001522039,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0509774926,
+                "coverage90": 0.0833333333,
+                "outside": 9,
+                "variance_error": 8.54945e-05,
+                "mean_error": 0.062577245
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0532861828,
+                "coverage90": 0.0833333333,
+                "outside": 11,
+                "variance_error": -7.79374e-05,
+                "mean_error": 0.062577245
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0485441089,
+                "coverage90": 0.0833333333,
+                "outside": 6,
+                "variance_error": 0.0003093507,
+                "mean_error": 0.062577245
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0538884144,
+                "coverage90": 0.0833333333,
+                "outside": 11,
+                "variance_error": -0.0001145846,
+                "mean_error": 0.062577245
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0514383157,
+                "coverage90": 0.0833333333,
+                "outside": 10,
+                "variance_error": 4.92975e-05,
+                "mean_error": 0.062577245
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0492564824,
+                "coverage90": 0.0833333333,
+                "outside": 8,
+                "variance_error": 0.0002376983,
+                "mean_error": 0.062577245
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.1062753344,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": -0.0001611614,
+                "mean_error": 0.1182413578
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.1087660306,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": -0.0003245933,
+                "mean_error": 0.1182413578
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.103533925,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": 6.26949e-05,
+                "mean_error": 0.1182413578
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.1094192441,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": -0.0003612405,
+                "mean_error": 0.1182413578
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.1067800337,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": -0.0001973583,
+                "mean_error": 0.1182413578
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.1043523961,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": -8.9575e-06,
+                "mean_error": 0.1182413578
+              }
+            }
+          },
+          "PI": {
+            "cv": 0.0211730936,
+            "annual_trend": 0.0283704557,
+            "lag1": 0.5724309408,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0170779891,
+                "p50": 0.0206040926,
+                "p90": 0.0233061704
+              },
+              "6": {
+                "p10": 0.0163030268,
+                "p50": 0.0207991299,
+                "p90": 0.0229555315
+              },
+              "12": {
+                "p10": 0.0143105075,
+                "p50": 0.0207825613,
+                "p90": 0.0225633443
+              }
+            },
+            "historic_m1": {
+              "a": 0.9083658113,
+              "m": 1,
+              "b": 1.0916341887
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.1807696336,
+              "coverage90": 0.125,
+              "outside": 20,
+              "variance_error": -0.0200136324,
+              "mean_error": -0.1676952069
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0120607726,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0118848641,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -5.78886e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0120607726,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0123280868,
+                "coverage90": 0.7777777778,
+                "outside": 0,
+                "variance_error": -0.0001825112,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0120647776,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -1.56961e-05,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0120731266,
+                "coverage90": 0.9722222222,
+                "outside": 0,
+                "variance_error": 7.86565e-05,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0251961149,
+                "coverage90": 0.5833333333,
+                "outside": 2,
+                "variance_error": -0.0009638617,
+                "mean_error": 0.0129782427
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0255997608,
+                "coverage90": 0.5,
+                "outside": 2,
+                "variance_error": -0.0010217503,
+                "mean_error": 0.0129782427
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0251961149,
+                "coverage90": 0.5833333333,
+                "outside": 2,
+                "variance_error": -0.0009638617,
+                "mean_error": 0.0129782427
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0270477077,
+                "coverage90": 0.25,
+                "outside": 3,
+                "variance_error": -0.0011463729,
+                "mean_error": 0.0129782427
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0253178051,
+                "coverage90": 0.5,
+                "outside": 2,
+                "variance_error": -0.0009795578,
+                "mean_error": 0.0129782427
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0246596926,
+                "coverage90": 0.75,
+                "outside": 2,
+                "variance_error": -0.0008852052,
+                "mean_error": 0.0129782427
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0277404264,
+                "coverage90": 0.6,
+                "outside": 3,
+                "variance_error": -0.0003632715,
+                "mean_error": 0.0339097888
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0285021978,
+                "coverage90": 0.6,
+                "outside": 3,
+                "variance_error": -0.0004211601,
+                "mean_error": 0.0339097888
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0277404264,
+                "coverage90": 0.6,
+                "outside": 3,
+                "variance_error": -0.0003632715,
+                "mean_error": 0.0339097888
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0292306139,
+                "coverage90": 0.4,
+                "outside": 3,
+                "variance_error": -0.0005457827,
+                "mean_error": 0.0339097888
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0278380221,
+                "coverage90": 0.6,
+                "outside": 3,
+                "variance_error": -0.0003789676,
+                "mean_error": 0.0339097888
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0273072894,
+                "coverage90": 0.7,
+                "outside": 3,
+                "variance_error": -0.000284615,
+                "mean_error": 0.0339097888
+              }
+            }
+          },
+          "CE": {
+            "cv": 0.0135776926,
+            "annual_trend": 0.0787800606,
+            "lag1": -0.0650095126,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0116821202,
+                "p50": 0.0133408456,
+                "p90": 0.0149483096
+              },
+              "6": {
+                "p10": 0.0116684858,
+                "p50": 0.0133900844,
+                "p90": 0.0149835342
+              },
+              "12": {
+                "p10": 0.0120888238,
+                "p50": 0.0134735054,
+                "p90": 0.014453281
+              }
+            },
+            "historic_m1": {
+              "a": 0.9611154551,
+              "m": 1,
+              "b": 1.0388845449
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0904150502,
+              "coverage90": 0.1666666667,
+              "outside": 18,
+              "variance_error": -0.0101340543,
+              "mean_error": 0.0867228556
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0075864413,
+                "coverage90": 0.8888888889,
+                "outside": 0,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0076133204,
+                "coverage90": 0.8611111111,
+                "outside": 1,
+                "variance_error": -2.4028e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0075864413,
+                "coverage90": 0.8888888889,
+                "outside": 0,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0076013365,
+                "coverage90": 0.8333333333,
+                "outside": 2,
+                "variance_error": -4.82002e-05,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0075841483,
+                "coverage90": 0.8888888889,
+                "outside": 0,
+                "variance_error": -5.0594e-06,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0076269945,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 4.01526e-05,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0360460934,
+                "coverage90": 0.0833333333,
+                "outside": 9,
+                "variance_error": -9.53345e-05,
+                "mean_error": 0.0436415122
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0365047595,
+                "coverage90": 0.0833333333,
+                "outside": 11,
+                "variance_error": -0.0001193625,
+                "mean_error": 0.0436415122
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0360460934,
+                "coverage90": 0.0833333333,
+                "outside": 9,
+                "variance_error": -9.53345e-05,
+                "mean_error": 0.0436415122
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0370629046,
+                "coverage90": 0.0833333333,
+                "outside": 10,
+                "variance_error": -0.0001435347,
+                "mean_error": 0.0436415122
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0361447312,
+                "coverage90": 0.0833333333,
+                "outside": 9,
+                "variance_error": -0.0001003939,
+                "mean_error": 0.0436415122
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0353179346,
+                "coverage90": 0.0833333333,
+                "outside": 8,
+                "variance_error": -5.5182e-05,
+                "mean_error": 0.0436415122
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.078000743,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": -0.0002313006,
+                "mean_error": 0.0857608541
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0785600972,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": -0.0002553285,
+                "mean_error": 0.0857608541
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.078000743,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": -0.0002313006,
+                "mean_error": 0.0857608541
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0790919193,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": -0.0002795007,
+                "mean_error": 0.0857608541
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0781079674,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": -0.0002363599,
+                "mean_error": 0.0857608541
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0771972569,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": -0.000191148,
+                "mean_error": 0.0857608541
+              }
+            }
+          },
+          "RN": {
+            "cv": 0.0202985489,
+            "annual_trend": 0.0201761147,
+            "lag1": 0.3864667816,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0165187993,
+                "p50": 0.0197397598,
+                "p90": 0.0225843658
+              },
+              "6": {
+                "p10": 0.01694826,
+                "p50": 0.019858881,
+                "p90": 0.0219826189
+              },
+              "12": {
+                "p10": 0.0173166784,
+                "p50": 0.0199567858,
+                "p90": 0.0215566488
+              }
+            },
+            "historic_m1": {
+              "a": 0.9388391181,
+              "m": 1,
+              "b": 1.0611608819
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0839247524,
+              "coverage90": 0.2083333333,
+              "outside": 16,
+              "variance_error": -0.0030337626,
+              "mean_error": 0.094248509
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0112719228,
+                "coverage90": 0.9166666667,
+                "outside": 1,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0112784641,
+                "coverage90": 0.8888888889,
+                "outside": 1,
+                "variance_error": -0.0001207143,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0112825375,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 1.80857e-05,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.011285428,
+                "coverage90": 0.9166666667,
+                "outside": 3,
+                "variance_error": -0.0001247876,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0112639787,
+                "coverage90": 0.9166666667,
+                "outside": 1,
+                "variance_error": -1.76559e-05,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0113260766,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 7.12044e-05,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0303393398,
+                "coverage90": 0.5833333333,
+                "outside": 4,
+                "variance_error": -0.0006182666,
+                "mean_error": -0.0353262122
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0311241164,
+                "coverage90": 0.3333333333,
+                "outside": 5,
+                "variance_error": -0.0007389809,
+                "mean_error": -0.0353262122
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0302130519,
+                "coverage90": 0.6666666667,
+                "outside": 4,
+                "variance_error": -0.0006001809,
+                "mean_error": -0.0353262122
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.031422817,
+                "coverage90": 0.5,
+                "outside": 4,
+                "variance_error": -0.0007430542,
+                "mean_error": -0.0353262122
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0304688087,
+                "coverage90": 0.5833333333,
+                "outside": 4,
+                "variance_error": -0.0006359225,
+                "mean_error": -0.0353262122
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0298745114,
+                "coverage90": 0.6666666667,
+                "outside": 3,
+                "variance_error": -0.0005470622,
+                "mean_error": -0.0353262122
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0212493561,
+                "coverage90": 0.6,
+                "outside": 1,
+                "variance_error": -0.0002178717,
+                "mean_error": -0.0252028629
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0218942582,
+                "coverage90": 0.5,
+                "outside": 4,
+                "variance_error": -0.0003385861,
+                "mean_error": -0.0252028629
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0211617013,
+                "coverage90": 0.6,
+                "outside": 1,
+                "variance_error": -0.000199786,
+                "mean_error": -0.0252028629
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0220296263,
+                "coverage90": 0.5,
+                "outside": 2,
+                "variance_error": -0.0003426593,
+                "mean_error": -0.0252028629
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0213403591,
+                "coverage90": 0.6,
+                "outside": 1,
+                "variance_error": -0.0002355277,
+                "mean_error": -0.0252028629
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0209334398,
+                "coverage90": 0.6,
+                "outside": 1,
+                "variance_error": -0.0001466673,
+                "mean_error": -0.0252028629
+              }
+            }
+          },
+          "PB": {
+            "cv": 0.0734279082,
+            "annual_trend": 0.0432624684,
+            "lag1": 0.7254360508,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0549079635,
+                "p50": 0.0700394304,
+                "p90": 0.0850719697
+              },
+              "6": {
+                "p10": 0.0536541116,
+                "p50": 0.0697064373,
+                "p90": 0.0842095776
+              },
+              "12": {
+                "p10": 0.0591669782,
+                "p50": 0.0721072095,
+                "p90": 0.0811502051
+              }
+            },
+            "historic_m1": {
+              "a": 0.89983894,
+              "m": 1,
+              "b": 1.10016106
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0508423806,
+              "coverage90": 0.5833333333,
+              "outside": 6,
+              "variance_error": -0.0056615018,
+              "mean_error": 0.0026829947
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0408729002,
+                "coverage90": 0.9166666667,
+                "outside": 1,
+                "variance_error": 0.0,
+                "mean_error": -0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0407272354,
+                "coverage90": 0.8611111111,
+                "outside": 1,
+                "variance_error": -9.77876e-05,
+                "mean_error": -0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0409731108,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 0.0005867726,
+                "mean_error": -0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0414135854,
+                "coverage90": 0.8333333333,
+                "outside": 2,
+                "variance_error": -0.002512894,
+                "mean_error": -0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0408330807,
+                "coverage90": 0.8333333333,
+                "outside": 1,
+                "variance_error": -0.0005326703,
+                "mean_error": -0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0412819498,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 0.0016995953,
+                "mean_error": -0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.033276549,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0026509891,
+                "mean_error": -0.0264443636
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0336201427,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0025532015,
+                "mean_error": -0.0264443636
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.033582902,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0032377616,
+                "mean_error": -0.0264443636
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0327741757,
+                "coverage90": 0.8333333333,
+                "outside": 0,
+                "variance_error": 0.0001380951,
+                "mean_error": -0.0264443636
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0330370281,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0021183188,
+                "mean_error": -0.0264443636
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0342462376,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0043505843,
+                "mean_error": -0.0264443636
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0321642331,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0026615037,
+                "mean_error": -0.0204541042
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0326402918,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0025637162,
+                "mean_error": -0.0204541042
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0324904173,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0032482763,
+                "mean_error": -0.0204541042
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0316333338,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0001486097,
+                "mean_error": -0.0204541042
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.031907837,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0021288334,
+                "mean_error": -0.0204541042
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0331919022,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.004361099,
+                "mean_error": -0.0204541042
+              }
+            }
+          },
+          "PE": {
+            "cv": 0.0128976539,
+            "annual_trend": 0.0272825324,
+            "lag1": 0.3417253046,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0109474769,
+                "p50": 0.0126076343,
+                "p90": 0.0143034618
+              },
+              "6": {
+                "p10": 0.0109671399,
+                "p50": 0.0126017547,
+                "p90": 0.0142122648
+              },
+              "12": {
+                "p10": 0.0109272754,
+                "p50": 0.0126388423,
+                "p90": 0.0139426156
+              }
+            },
+            "historic_m1": {
+              "a": 0.9603255024,
+              "m": 1,
+              "b": 1.0396744976
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0645327166,
+              "coverage90": 0.1666666667,
+              "outside": 16,
+              "variance_error": -0.0076151811,
+              "mean_error": -0.0186670965
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0072841872,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0072992302,
+                "coverage90": 0.8611111111,
+                "outside": 1,
+                "variance_error": -3.00387e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0072841872,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0073319288,
+                "coverage90": 0.8333333333,
+                "outside": 1,
+                "variance_error": -4.60713e-05,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0072846671,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -7.5453e-06,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0073081151,
+                "coverage90": 0.9722222222,
+                "outside": 0,
+                "variance_error": 3.5639e-05,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0106686113,
+                "coverage90": 0.75,
+                "outside": 1,
+                "variance_error": -0.0001864456,
+                "mean_error": 0.0007402064
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0108441788,
+                "coverage90": 0.6666666667,
+                "outside": 1,
+                "variance_error": -0.0002164843,
+                "mean_error": 0.0007402064
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0106686113,
+                "coverage90": 0.75,
+                "outside": 1,
+                "variance_error": -0.0001864456,
+                "mean_error": 0.0007402064
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0109683713,
+                "coverage90": 0.6666666667,
+                "outside": 2,
+                "variance_error": -0.0002325169,
+                "mean_error": 0.0007402064
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0107073873,
+                "coverage90": 0.75,
+                "outside": 1,
+                "variance_error": -0.0001939908,
+                "mean_error": 0.0007402064
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.010525533,
+                "coverage90": 0.75,
+                "outside": 1,
+                "variance_error": -0.0001508066,
+                "mean_error": 0.0007402064
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0530323221,
+                "coverage90": 0.1,
+                "outside": 8,
+                "variance_error": -0.0009476538,
+                "mean_error": -0.0597423961
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0536421899,
+                "coverage90": 0.1,
+                "outside": 9,
+                "variance_error": -0.0009776925,
+                "mean_error": -0.0597423961
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0530323221,
+                "coverage90": 0.1,
+                "outside": 8,
+                "variance_error": -0.0009476538,
+                "mean_error": -0.0597423961
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0539881778,
+                "coverage90": 0.1,
+                "outside": 9,
+                "variance_error": -0.0009937251,
+                "mean_error": -0.0597423961
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0531785145,
+                "coverage90": 0.1,
+                "outside": 8,
+                "variance_error": -0.0009551991,
+                "mean_error": -0.0597423961
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0523860651,
+                "coverage90": 0.1,
+                "outside": 8,
+                "variance_error": -0.0009120148,
+                "mean_error": -0.0597423961
+              }
+            }
+          },
+          "AL": {
+            "cv": 0.0227135138,
+            "annual_trend": 0.0491827865,
+            "lag1": 0.3867601451,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0192311211,
+                "p50": 0.0220733581,
+                "p90": 0.0247878433
+              },
+              "6": {
+                "p10": 0.0197137456,
+                "p50": 0.022378649,
+                "p90": 0.0245231065
+              },
+              "12": {
+                "p10": 0.0202705836,
+                "p50": 0.0223638915,
+                "p90": 0.0241859081
+              }
+            },
+            "historic_m1": {
+              "a": 0.9583316006,
+              "m": 1,
+              "b": 1.0416683994
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0542125708,
+              "coverage90": 0.3333333333,
+              "outside": 11,
+              "variance_error": -0.0070272114,
+              "mean_error": 0.0182814325
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0128425029,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0128747185,
+                "coverage90": 0.8888888889,
+                "outside": 0,
+                "variance_error": -9.11622e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0128425029,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0129108899,
+                "coverage90": 0.8888888889,
+                "outside": 0,
+                "variance_error": -0.0001272719,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0128430208,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -1.50998e-05,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0128673151,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 8.5479e-05,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0124672939,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 8.35395e-05,
+                "mean_error": 0.0086966929
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0126220606,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -7.6227e-06,
+                "mean_error": 0.0086966929
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0124672939,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 8.35395e-05,
+                "mean_error": 0.0086966929
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0125061114,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -4.37324e-05,
+                "mean_error": 0.0086966929
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0124645901,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 6.84397e-05,
+                "mean_error": 0.0086966929
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0125090748,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 0.0001690186,
+                "mean_error": 0.0086966929
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0333715714,
+                "coverage90": 0.5,
+                "outside": 3,
+                "variance_error": -6.94695e-05,
+                "mean_error": 0.0442409246
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0341955004,
+                "coverage90": 0.5,
+                "outside": 4,
+                "variance_error": -0.0001606317,
+                "mean_error": 0.0442409246
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0333715714,
+                "coverage90": 0.5,
+                "outside": 3,
+                "variance_error": -6.94695e-05,
+                "mean_error": 0.0442409246
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0344102189,
+                "coverage90": 0.4,
+                "outside": 4,
+                "variance_error": -0.0001967415,
+                "mean_error": 0.0442409246
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0334812585,
+                "coverage90": 0.5,
+                "outside": 3,
+                "variance_error": -8.45693e-05,
+                "mean_error": 0.0442409246
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0328061564,
+                "coverage90": 0.5,
+                "outside": 3,
+                "variance_error": 1.60095e-05,
+                "mean_error": 0.0442409246
+              }
+            }
+          },
+          "SE": {
+            "cv": 0.0197792218,
+            "annual_trend": 0.0344631598,
+            "lag1": 0.5132168637,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0162074654,
+                "p50": 0.0193087208,
+                "p90": 0.0220276869
+              },
+              "6": {
+                "p10": 0.016720333,
+                "p50": 0.019374192,
+                "p90": 0.0217151049
+              },
+              "12": {
+                "p10": 0.017737756,
+                "p50": 0.0194470639,
+                "p90": 0.0210815678
+              }
+            },
+            "historic_m1": {
+              "a": 0.9649907092,
+              "m": 1,
+              "b": 1.0350092908
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0589478596,
+              "coverage90": 0.2083333333,
+              "outside": 16,
+              "variance_error": -0.0046153779,
+              "mean_error": 0.0499354366
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.011148771,
+                "coverage90": 0.8888888889,
+                "outside": 0,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.011140852,
+                "coverage90": 0.8888888889,
+                "outside": 0,
+                "variance_error": -4.17344e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.011148771,
+                "coverage90": 0.8888888889,
+                "outside": 0,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.011218042,
+                "coverage90": 0.8611111111,
+                "outside": 0,
+                "variance_error": -0.0001116481,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0111483358,
+                "coverage90": 0.8888888889,
+                "outside": 0,
+                "variance_error": -1.58583e-05,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0111865736,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 8.03282e-05,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0132486715,
+                "coverage90": 0.8333333333,
+                "outside": 0,
+                "variance_error": 0.0001205848,
+                "mean_error": 0.0168623364
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0136026377,
+                "coverage90": 0.8333333333,
+                "outside": 0,
+                "variance_error": 7.88504e-05,
+                "mean_error": 0.0168623364
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0132486715,
+                "coverage90": 0.8333333333,
+                "outside": 0,
+                "variance_error": 0.0001205848,
+                "mean_error": 0.0168623364
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0134776691,
+                "coverage90": 0.75,
+                "outside": 1,
+                "variance_error": 8.9367e-06,
+                "mean_error": 0.0168623364
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0132699618,
+                "coverage90": 0.8333333333,
+                "outside": 0,
+                "variance_error": 0.0001047265,
+                "mean_error": 0.0168623364
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0131836232,
+                "coverage90": 0.8333333333,
+                "outside": 0,
+                "variance_error": 0.000200913,
+                "mean_error": 0.0168623364
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0264687363,
+                "coverage90": 0.4,
+                "outside": 3,
+                "variance_error": 1.6456e-06,
+                "mean_error": 0.0355168324
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0270774506,
+                "coverage90": 0.4,
+                "outside": 3,
+                "variance_error": -4.00889e-05,
+                "mean_error": 0.0355168324
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0264687363,
+                "coverage90": 0.4,
+                "outside": 3,
+                "variance_error": 1.6456e-06,
+                "mean_error": 0.0355168324
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0274652401,
+                "coverage90": 0.4,
+                "outside": 3,
+                "variance_error": -0.0001100025,
+                "mean_error": 0.0355168324
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0265918761,
+                "coverage90": 0.4,
+                "outside": 3,
+                "variance_error": -1.42127e-05,
+                "mean_error": 0.0355168324
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0259168256,
+                "coverage90": 0.5,
+                "outside": 3,
+                "variance_error": 8.19737e-05,
+                "mean_error": 0.0355168324
+              }
+            }
+          },
+          "BA": {
+            "cv": 0.0171691221,
+            "annual_trend": 0.0587340614,
+            "lag1": 0.1002231654,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0148402936,
+                "p50": 0.0168086051,
+                "p90": 0.0188639727
+              },
+              "6": {
+                "p10": 0.0147717505,
+                "p50": 0.0168728445,
+                "p90": 0.0189544853
+              },
+              "12": {
+                "p10": 0.0153744119,
+                "p50": 0.0169767658,
+                "p90": 0.0184623404
+              }
+            },
+            "historic_m1": {
+              "a": 0.9558341574,
+              "m": 1,
+              "b": 1.0441658426
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0686699302,
+              "coverage90": 0.3333333333,
+              "outside": 15,
+              "variance_error": -0.0080017623,
+              "mean_error": 0.0517884706
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0097589853,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0097848062,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -4.414e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0097589853,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0098351457,
+                "coverage90": 0.7777777778,
+                "outside": 0,
+                "variance_error": -7.65741e-05,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0097613936,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": -1.00859e-05,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0097808212,
+                "coverage90": 0.9722222222,
+                "outside": 0,
+                "variance_error": 6.44938e-05,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0205139275,
+                "coverage90": 0.5833333333,
+                "outside": 2,
+                "variance_error": -0.0001773518,
+                "mean_error": 0.0270282111
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0207678291,
+                "coverage90": 0.5833333333,
+                "outside": 3,
+                "variance_error": -0.0002214918,
+                "mean_error": 0.0270282111
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0205139275,
+                "coverage90": 0.5833333333,
+                "outside": 2,
+                "variance_error": -0.0001773518,
+                "mean_error": 0.0270282111
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0210302243,
+                "coverage90": 0.5833333333,
+                "outside": 3,
+                "variance_error": -0.0002539259,
+                "mean_error": 0.0270282111
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0205717245,
+                "coverage90": 0.5833333333,
+                "outside": 2,
+                "variance_error": -0.0001874377,
+                "mean_error": 0.0270282111
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0202002728,
+                "coverage90": 0.75,
+                "outside": 2,
+                "variance_error": -0.000112858,
+                "mean_error": 0.0270282111
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0487617917,
+                "coverage90": 0.0,
+                "outside": 8,
+                "variance_error": 7.20002e-05,
+                "mean_error": 0.0585484074
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0495089195,
+                "coverage90": 0.0,
+                "outside": 8,
+                "variance_error": 2.78602e-05,
+                "mean_error": 0.0585484074
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0487617917,
+                "coverage90": 0.0,
+                "outside": 8,
+                "variance_error": 7.20002e-05,
+                "mean_error": 0.0585484074
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0501089252,
+                "coverage90": 0.0,
+                "outside": 9,
+                "variance_error": -4.5739e-06,
+                "mean_error": 0.0585484074
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0489265136,
+                "coverage90": 0.0,
+                "outside": 8,
+                "variance_error": 6.19143e-05,
+                "mean_error": 0.0585484074
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0477819473,
+                "coverage90": 0.1,
+                "outside": 8,
+                "variance_error": 0.000136494,
+                "mean_error": 0.0585484074
+              }
+            }
+          },
+          "MG": {
+            "cv": 0.0100314387,
+            "annual_trend": 0.0307992918,
+            "lag1": 0.1166216814,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0085766693,
+                "p50": 0.0098190441,
+                "p90": 0.0109209508
+              },
+              "6": {
+                "p10": 0.0086072076,
+                "p50": 0.0098353321,
+                "p90": 0.0108771865
+              },
+              "12": {
+                "p10": 0.0087826432,
+                "p50": 0.0098820874,
+                "p90": 0.0107711214
+              }
+            },
+            "historic_m1": {
+              "a": 0.9499230792,
+              "m": 1,
+              "b": 1.0500769208
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0581390842,
+              "coverage90": 0.375,
+              "outside": 14,
+              "variance_error": -0.004742229,
+              "mean_error": -0.0452577627
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0055442223,
+                "coverage90": 0.8611111111,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0055474434,
+                "coverage90": 0.8611111111,
+                "outside": 0,
+                "variance_error": 2.3408e-06,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0055442223,
+                "coverage90": 0.8611111111,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0055338359,
+                "coverage90": 0.8333333333,
+                "outside": 2,
+                "variance_error": -2.65457e-05,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.005539547,
+                "coverage90": 0.8611111111,
+                "outside": 0,
+                "variance_error": -3.896e-06,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0055755058,
+                "coverage90": 0.8888888889,
+                "outside": 0,
+                "variance_error": 1.76834e-05,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0125926243,
+                "coverage90": 0.5,
+                "outside": 2,
+                "variance_error": -0.0001718348,
+                "mean_error": 0.0112610381
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0125467792,
+                "coverage90": 0.5,
+                "outside": 2,
+                "variance_error": -0.000169494,
+                "mean_error": 0.0112610381
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0125926243,
+                "coverage90": 0.5,
+                "outside": 2,
+                "variance_error": -0.0001718348,
+                "mean_error": 0.0112610381
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0130522665,
+                "coverage90": 0.4166666667,
+                "outside": 3,
+                "variance_error": -0.0001983806,
+                "mean_error": 0.0112610381
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0126510584,
+                "coverage90": 0.5,
+                "outside": 2,
+                "variance_error": -0.0001757308,
+                "mean_error": 0.0112610381
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0123584586,
+                "coverage90": 0.5833333333,
+                "outside": 2,
+                "variance_error": -0.0001541514,
+                "mean_error": 0.0112610381
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0277683985,
+                "coverage90": 0.2,
+                "outside": 7,
+                "variance_error": -0.0002887664,
+                "mean_error": 0.0324855031
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0277041097,
+                "coverage90": 0.2,
+                "outside": 7,
+                "variance_error": -0.0002864256,
+                "mean_error": 0.0324855031
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0277683985,
+                "coverage90": 0.2,
+                "outside": 7,
+                "variance_error": -0.0002887664,
+                "mean_error": 0.0324855031
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0283638217,
+                "coverage90": 0.2,
+                "outside": 7,
+                "variance_error": -0.0003153121,
+                "mean_error": 0.0324855031
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0278494488,
+                "coverage90": 0.2,
+                "outside": 7,
+                "variance_error": -0.0002926624,
+                "mean_error": 0.0324855031
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0274224554,
+                "coverage90": 0.2,
+                "outside": 7,
+                "variance_error": -0.000271083,
+                "mean_error": 0.0324855031
+              }
+            }
+          },
+          "ES": {
+            "cv": 0.0259809873,
+            "annual_trend": 0.0191389811,
+            "lag1": -0.0047936764,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0212525032,
+                "p50": 0.0255095724,
+                "p90": 0.029579827
+              },
+              "6": {
+                "p10": 0.0213540905,
+                "p50": 0.0255839667,
+                "p90": 0.0295216941
+              },
+              "12": {
+                "p10": 0.0237598129,
+                "p50": 0.0257437604,
+                "p90": 0.0278548535
+              }
+            },
+            "historic_m1": {
+              "a": 0.9294743922,
+              "m": 1,
+              "b": 1.0705256078
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.034267314,
+              "coverage90": 0.6666666667,
+              "outside": 4,
+              "variance_error": -0.0031102572,
+              "mean_error": 0.0193082674
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0144572815,
+                "coverage90": 0.9166666667,
+                "outside": 1,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0144132202,
+                "coverage90": 0.8888888889,
+                "outside": 1,
+                "variance_error": -0.000157503,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0145110255,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 0.0001011174,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0145059689,
+                "coverage90": 0.8333333333,
+                "outside": 1,
+                "variance_error": -0.0002190145,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0144508416,
+                "coverage90": 0.9166666667,
+                "outside": 1,
+                "variance_error": -2.04723e-05,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0145879206,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 0.0001965187,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0176285036,
+                "coverage90": 0.8333333333,
+                "outside": 0,
+                "variance_error": -0.0001435624,
+                "mean_error": -0.0126296217
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0178767896,
+                "coverage90": 0.8333333333,
+                "outside": 0,
+                "variance_error": -0.0003010654,
+                "mean_error": -0.0126296217
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0175198187,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -4.2445e-05,
+                "mean_error": -0.0126296217
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0181375573,
+                "coverage90": 0.75,
+                "outside": 1,
+                "variance_error": -0.0003625769,
+                "mean_error": -0.0126296217
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0176582794,
+                "coverage90": 0.8333333333,
+                "outside": 0,
+                "variance_error": -0.0001640347,
+                "mean_error": -0.0126296217
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0174648808,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 5.29563e-05,
+                "mean_error": -0.0126296217
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0286710625,
+                "coverage90": 0.8,
+                "outside": 1,
+                "variance_error": -0.0022929986,
+                "mean_error": -0.0199086477
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0291616096,
+                "coverage90": 0.6,
+                "outside": 1,
+                "variance_error": -0.0024505017,
+                "mean_error": -0.0199086477
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.028502519,
+                "coverage90": 0.9,
+                "outside": 1,
+                "variance_error": -0.0021918812,
+                "mean_error": -0.0199086477
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0293072428,
+                "coverage90": 0.7,
+                "outside": 1,
+                "variance_error": -0.0025120132,
+                "mean_error": -0.0199086477
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0287127993,
+                "coverage90": 0.7,
+                "outside": 1,
+                "variance_error": -0.002313471,
+                "mean_error": -0.0199086477
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0283898719,
+                "coverage90": 0.9,
+                "outside": 1,
+                "variance_error": -0.0020964799,
+                "mean_error": -0.0199086477
+              }
+            }
+          },
+          "RJ": {
+            "cv": 0.0150877142,
+            "annual_trend": 0.0041908489,
+            "lag1": 0.3226400794,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0131565671,
+                "p50": 0.0147983862,
+                "p90": 0.016406067
+              },
+              "6": {
+                "p10": 0.0133107072,
+                "p50": 0.0149529847,
+                "p90": 0.0166122393
+              },
+              "12": {
+                "p10": 0.0133909951,
+                "p50": 0.0150351954,
+                "p90": 0.0165148994
+              }
+            },
+            "historic_m1": {
+              "a": 0.9609224665,
+              "m": 1,
+              "b": 1.0390775335
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0391749284,
+              "coverage90": 0.3333333333,
+              "outside": 12,
+              "variance_error": -0.0034476968,
+              "mean_error": -0.0017794051
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0085666456,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0085844313,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -4.68116e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0085666456,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0086125435,
+                "coverage90": 0.9166666667,
+                "outside": 1,
+                "variance_error": -5.04642e-05,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0085673719,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": -4.0474e-06,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0085862114,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 4.83274e-05,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0142488804,
+                "coverage90": 0.75,
+                "outside": 2,
+                "variance_error": -0.0001612607,
+                "mean_error": 0.0159048878
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0143982339,
+                "coverage90": 0.6666666667,
+                "outside": 2,
+                "variance_error": -0.0002080723,
+                "mean_error": 0.0159048878
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0142488804,
+                "coverage90": 0.75,
+                "outside": 2,
+                "variance_error": -0.0001612607,
+                "mean_error": 0.0159048878
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0144920578,
+                "coverage90": 0.6666666667,
+                "outside": 2,
+                "variance_error": -0.0002117249,
+                "mean_error": 0.0159048878
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0142648028,
+                "coverage90": 0.75,
+                "outside": 2,
+                "variance_error": -0.000165308,
+                "mean_error": 0.0159048878
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0140940229,
+                "coverage90": 0.8333333333,
+                "outside": 2,
+                "variance_error": -0.0001129333,
+                "mean_error": 0.0159048878
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0176231438,
+                "coverage90": 0.5,
+                "outside": 1,
+                "variance_error": -0.0003864461,
+                "mean_error": 0.0172732552
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0178697637,
+                "coverage90": 0.5,
+                "outside": 2,
+                "variance_error": -0.0004332577,
+                "mean_error": 0.0172732552
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0176231438,
+                "coverage90": 0.5,
+                "outside": 1,
+                "variance_error": -0.0003864461,
+                "mean_error": 0.0172732552
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0180335702,
+                "coverage90": 0.5,
+                "outside": 2,
+                "variance_error": -0.0004369103,
+                "mean_error": 0.0172732552
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0176517721,
+                "coverage90": 0.5,
+                "outside": 1,
+                "variance_error": -0.0003904934,
+                "mean_error": 0.0172732552
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0173281362,
+                "coverage90": 0.6,
+                "outside": 1,
+                "variance_error": -0.0003381187,
+                "mean_error": 0.0172732552
+              }
+            }
+          },
+          "SP": {
+            "cv": 0.014600344,
+            "annual_trend": 0.0223498908,
+            "lag1": 0.002916408,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0121417081,
+                "p50": 0.0143383527,
+                "p90": 0.0162973948
+              },
+              "6": {
+                "p10": 0.0122506209,
+                "p50": 0.014222859,
+                "p90": 0.0162052421
+              },
+              "12": {
+                "p10": 0.0129203135,
+                "p50": 0.0142850098,
+                "p90": 0.0152475014
+              }
+            },
+            "historic_m1": {
+              "a": 0.965820307,
+              "m": 1,
+              "b": 1.034179693
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0315458667,
+              "coverage90": 0.4166666667,
+              "outside": 9,
+              "variance_error": -0.0027896915,
+              "mean_error": 0.0111727828
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0081432185,
+                "coverage90": 0.9166666667,
+                "outside": 1,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.008143758,
+                "coverage90": 0.8888888889,
+                "outside": 1,
+                "variance_error": -2.23979e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0081520908,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 1.28321e-05,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0081661008,
+                "coverage90": 0.8611111111,
+                "outside": 1,
+                "variance_error": -6.30923e-05,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0081385517,
+                "coverage90": 0.8888888889,
+                "outside": 1,
+                "variance_error": -1.08803e-05,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0081936233,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 4.94398e-05,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0122654534,
+                "coverage90": 0.75,
+                "outside": 2,
+                "variance_error": -7.69776e-05,
+                "mean_error": 0.0141492584
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0124600355,
+                "coverage90": 0.75,
+                "outside": 2,
+                "variance_error": -9.93755e-05,
+                "mean_error": 0.0141492584
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0122357267,
+                "coverage90": 0.75,
+                "outside": 2,
+                "variance_error": -6.41455e-05,
+                "mean_error": 0.0141492584
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0124873757,
+                "coverage90": 0.75,
+                "outside": 2,
+                "variance_error": -0.0001400699,
+                "mean_error": 0.0141492584
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.012293996,
+                "coverage90": 0.75,
+                "outside": 2,
+                "variance_error": -8.78579e-05,
+                "mean_error": 0.0141492584
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0121702771,
+                "coverage90": 0.75,
+                "outside": 2,
+                "variance_error": -2.75377e-05,
+                "mean_error": 0.0141492584
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0222445886,
+                "coverage90": 0.3,
+                "outside": 4,
+                "variance_error": 0.0001000342,
+                "mean_error": 0.029816128
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0226898569,
+                "coverage90": 0.3,
+                "outside": 3,
+                "variance_error": 7.76363e-05,
+                "mean_error": 0.029816128
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0220637949,
+                "coverage90": 0.3,
+                "outside": 3,
+                "variance_error": 0.0001128663,
+                "mean_error": 0.029816128
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0232762775,
+                "coverage90": 0.2,
+                "outside": 6,
+                "variance_error": 3.69418e-05,
+                "mean_error": 0.029816128
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0224048011,
+                "coverage90": 0.3,
+                "outside": 4,
+                "variance_error": 8.91538e-05,
+                "mean_error": 0.029816128
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0215925503,
+                "coverage90": 0.3,
+                "outside": 1,
+                "variance_error": 0.000149474,
+                "mean_error": 0.029816128
+              }
+            }
+          },
+          "PR": {
+            "cv": 0.0140109165,
+            "annual_trend": 0.0213137475,
+            "lag1": -0.3120315387,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0121889978,
+                "p50": 0.0139046088,
+                "p90": 0.0156762264
+              },
+              "6": {
+                "p10": 0.0123100662,
+                "p50": 0.0138346173,
+                "p90": 0.0154161699
+              },
+              "12": {
+                "p10": 0.0126918568,
+                "p50": 0.0139118391,
+                "p90": 0.0149371914
+              }
+            },
+            "historic_m1": {
+              "a": 0.9548864343,
+              "m": 1,
+              "b": 1.0451135657
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0312561126,
+              "coverage90": 0.5416666667,
+              "outside": 10,
+              "variance_error": -0.0025049165,
+              "mean_error": 0.0109456837
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0079697244,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0079993264,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -2.82165e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0079697244,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0080191553,
+                "coverage90": 0.8611111111,
+                "outside": 0,
+                "variance_error": -4.47681e-05,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0079711608,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -4.9091e-06,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0079850798,
+                "coverage90": 0.9722222222,
+                "outside": 0,
+                "variance_error": 4.13525e-05,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0087870451,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 3.28582e-05,
+                "mean_error": -0.0090820782
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0086427186,
+                "coverage90": 0.75,
+                "outside": 0,
+                "variance_error": 4.6417e-06,
+                "mean_error": -0.0090820782
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0087870451,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 3.28582e-05,
+                "mean_error": -0.0090820782
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0088879639,
+                "coverage90": 0.8333333333,
+                "outside": 0,
+                "variance_error": -1.19099e-05,
+                "mean_error": -0.0090820782
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0087938545,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 2.7949e-05,
+                "mean_error": -0.0090820782
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0087602634,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 7.42107e-05,
+                "mean_error": -0.0090820782
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0197517089,
+                "coverage90": 0.4,
+                "outside": 4,
+                "variance_error": -3.73498e-05,
+                "mean_error": -0.0260265153
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0199250813,
+                "coverage90": 0.4,
+                "outside": 5,
+                "variance_error": -6.55662e-05,
+                "mean_error": -0.0260265153
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0197517089,
+                "coverage90": 0.4,
+                "outside": 4,
+                "variance_error": -3.73498e-05,
+                "mean_error": -0.0260265153
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0203012217,
+                "coverage90": 0.4,
+                "outside": 5,
+                "variance_error": -8.21178e-05,
+                "mean_error": -0.0260265153
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0198063465,
+                "coverage90": 0.4,
+                "outside": 4,
+                "variance_error": -4.22589e-05,
+                "mean_error": -0.0260265153
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0193356732,
+                "coverage90": 0.5,
+                "outside": 2,
+                "variance_error": 4.0028e-06,
+                "mean_error": -0.0260265153
+              }
+            }
+          },
+          "SC": {
+            "cv": 0.0147907563,
+            "annual_trend": 0.0330999892,
+            "lag1": -0.1783647355,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0127743169,
+                "p50": 0.0145625296,
+                "p90": 0.0163521592
+              },
+              "6": {
+                "p10": 0.0131772616,
+                "p50": 0.0146932337,
+                "p90": 0.0161923529
+              },
+              "12": {
+                "p10": 0.0130329427,
+                "p50": 0.0146777591,
+                "p90": 0.0160110722
+              }
+            },
+            "historic_m1": {
+              "a": 0.955838969,
+              "m": 1,
+              "b": 1.044161031
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0647218029,
+              "coverage90": 0.2916666667,
+              "outside": 16,
+              "variance_error": -0.0049683264,
+              "mean_error": 0.0532111034
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0084156005,
+                "coverage90": 0.9722222222,
+                "outside": 0,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0084575635,
+                "coverage90": 0.9166666667,
+                "outside": 1,
+                "variance_error": -5.92538e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0084156005,
+                "coverage90": 0.9722222222,
+                "outside": 0,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0084595233,
+                "coverage90": 0.9444444444,
+                "outside": 1,
+                "variance_error": -4.51262e-05,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0084163181,
+                "coverage90": 0.9444444444,
+                "outside": 1,
+                "variance_error": -2.8754e-06,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0084293004,
+                "coverage90": 0.9722222222,
+                "outside": 0,
+                "variance_error": 4.34258e-05,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0196036134,
+                "coverage90": 0.5,
+                "outside": 3,
+                "variance_error": -1.50985e-05,
+                "mean_error": -0.0262765066
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0204184929,
+                "coverage90": 0.4166666667,
+                "outside": 4,
+                "variance_error": -7.43523e-05,
+                "mean_error": -0.0262765066
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0196036134,
+                "coverage90": 0.5,
+                "outside": 3,
+                "variance_error": -1.50985e-05,
+                "mean_error": -0.0262765066
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0200977823,
+                "coverage90": 0.4166666667,
+                "outside": 4,
+                "variance_error": -6.02247e-05,
+                "mean_error": -0.0262765066
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0196317413,
+                "coverage90": 0.5,
+                "outside": 3,
+                "variance_error": -1.79738e-05,
+                "mean_error": -0.0262765066
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0192234024,
+                "coverage90": 0.5,
+                "outside": 3,
+                "variance_error": 2.83273e-05,
+                "mean_error": -0.0262765066
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0268959795,
+                "coverage90": 0.4,
+                "outside": 5,
+                "variance_error": -0.00018384,
+                "mean_error": -0.0337157804
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.02777936,
+                "coverage90": 0.4,
+                "outside": 5,
+                "variance_error": -0.0002430938,
+                "mean_error": -0.0337157804
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0268959795,
+                "coverage90": 0.4,
+                "outside": 5,
+                "variance_error": -0.00018384,
+                "mean_error": -0.0337157804
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0274677853,
+                "coverage90": 0.4,
+                "outside": 5,
+                "variance_error": -0.0002289663,
+                "mean_error": -0.0337157804
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0269295133,
+                "coverage90": 0.4,
+                "outside": 5,
+                "variance_error": -0.0001867154,
+                "mean_error": -0.0337157804
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0264281174,
+                "coverage90": 0.4,
+                "outside": 5,
+                "variance_error": -0.0001404142,
+                "mean_error": -0.0337157804
+              }
+            }
+          },
+          "RS": {
+            "cv": 0.0241472086,
+            "annual_trend": 0.0495623485,
+            "lag1": 0.5557486862,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0190256799,
+                "p50": 0.023309363,
+                "p90": 0.0273324557
+              },
+              "6": {
+                "p10": 0.0193648911,
+                "p50": 0.0232237732,
+                "p90": 0.0271159446
+              },
+              "12": {
+                "p10": 0.020129998,
+                "p50": 0.0235271519,
+                "p90": 0.0255791686
+              }
+            },
+            "historic_m1": {
+              "a": 0.9429063169,
+              "m": 1,
+              "b": 1.0570936831
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0602825194,
+              "coverage90": 0.3333333333,
+              "outside": 14,
+              "variance_error": -0.0029332187,
+              "mean_error": 0.0641948034
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0134119005,
+                "coverage90": 0.8888888889,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0134046129,
+                "coverage90": 0.8888888889,
+                "outside": 0,
+                "variance_error": 3.0354e-06,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0134119005,
+                "coverage90": 0.8888888889,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0134554898,
+                "coverage90": 0.8333333333,
+                "outside": 2,
+                "variance_error": -0.0002080887,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0133975267,
+                "coverage90": 0.8611111111,
+                "outside": 1,
+                "variance_error": -4.3744e-05,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0135217734,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 0.0001521868,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.02068755,
+                "coverage90": 0.6666666667,
+                "outside": 0,
+                "variance_error": -0.0004344894,
+                "mean_error": 0.014495036
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0205030798,
+                "coverage90": 0.6666666667,
+                "outside": 0,
+                "variance_error": -0.000431454,
+                "mean_error": 0.014495036
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.02068755,
+                "coverage90": 0.6666666667,
+                "outside": 0,
+                "variance_error": -0.0004344894,
+                "mean_error": 0.014495036
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0217686549,
+                "coverage90": 0.5,
+                "outside": 1,
+                "variance_error": -0.000642578,
+                "mean_error": 0.014495036
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.020860655,
+                "coverage90": 0.6666666667,
+                "outside": 0,
+                "variance_error": -0.0004782334,
+                "mean_error": 0.014495036
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0202409658,
+                "coverage90": 0.8333333333,
+                "outside": 0,
+                "variance_error": -0.0002823026,
+                "mean_error": 0.014495036
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0407071279,
+                "coverage90": 0.3,
+                "outside": 4,
+                "variance_error": 1.86845e-05,
+                "mean_error": 0.0533340362
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0405608371,
+                "coverage90": 0.3,
+                "outside": 5,
+                "variance_error": 2.17199e-05,
+                "mean_error": 0.0533340362
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0407071279,
+                "coverage90": 0.3,
+                "outside": 4,
+                "variance_error": 1.86845e-05,
+                "mean_error": 0.0533340362
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0428184097,
+                "coverage90": 0.2,
+                "outside": 5,
+                "variance_error": -0.0001894042,
+                "mean_error": 0.0533340362
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0410906436,
+                "coverage90": 0.3,
+                "outside": 5,
+                "variance_error": -2.50596e-05,
+                "mean_error": 0.0533340362
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0395526658,
+                "coverage90": 0.5,
+                "outside": 3,
+                "variance_error": 0.0001708713,
+                "mean_error": 0.0533340362
+              }
+            }
+          },
+          "MS": {
+            "cv": 0.022214587,
+            "annual_trend": 0.0363108151,
+            "lag1": 0.5883111759,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0183200106,
+                "p50": 0.0214173426,
+                "p90": 0.0244365249
+              },
+              "6": {
+                "p10": 0.0184698861,
+                "p50": 0.0213700904,
+                "p90": 0.0239465248
+              },
+              "12": {
+                "p10": 0.0193400425,
+                "p50": 0.0215891904,
+                "p90": 0.0237313306
+              }
+            },
+            "historic_m1": {
+              "a": 0.9526783905,
+              "m": 1,
+              "b": 1.0473216095
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0640024628,
+              "coverage90": 0.1666666667,
+              "outside": 16,
+              "variance_error": -0.0039587542,
+              "mean_error": -0.0594828748
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0125768604,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.012520238,
+                "coverage90": 0.8888888889,
+                "outside": 0,
+                "variance_error": -7.75285e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0125768604,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 0.0,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0126962146,
+                "coverage90": 0.8333333333,
+                "outside": 1,
+                "variance_error": -0.0001523512,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0125828964,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -3.68071e-05,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0125978654,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 7.99482e-05,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0199697459,
+                "coverage90": 0.8333333333,
+                "outside": 2,
+                "variance_error": -8.48589e-05,
+                "mean_error": 0.0248933702
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0199801845,
+                "coverage90": 0.5,
+                "outside": 2,
+                "variance_error": -0.0001623873,
+                "mean_error": 0.0248933702
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0199697459,
+                "coverage90": 0.8333333333,
+                "outside": 2,
+                "variance_error": -8.48589e-05,
+                "mean_error": 0.0248933702
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0205636369,
+                "coverage90": 0.5833333333,
+                "outside": 2,
+                "variance_error": -0.0002372101,
+                "mean_error": 0.0248933702
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0200827566,
+                "coverage90": 0.8333333333,
+                "outside": 2,
+                "variance_error": -0.000121666,
+                "mean_error": 0.0248933702
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0197709968,
+                "coverage90": 0.8333333333,
+                "outside": 2,
+                "variance_error": -4.9107e-06,
+                "mean_error": 0.0248933702
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.019795823,
+                "coverage90": 0.7,
+                "outside": 0,
+                "variance_error": 0.000148271,
+                "mean_error": 0.0264695592
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0198843937,
+                "coverage90": 0.6,
+                "outside": 1,
+                "variance_error": 7.07426e-05,
+                "mean_error": 0.0264695592
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.019795823,
+                "coverage90": 0.7,
+                "outside": 0,
+                "variance_error": 0.000148271,
+                "mean_error": 0.0264695592
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0207578093,
+                "coverage90": 0.6,
+                "outside": 1,
+                "variance_error": -4.0802e-06,
+                "mean_error": 0.0264695592
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0199823878,
+                "coverage90": 0.6,
+                "outside": 0,
+                "variance_error": 0.0001114639,
+                "mean_error": 0.0264695592
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0194657765,
+                "coverage90": 0.8,
+                "outside": 0,
+                "variance_error": 0.0002282192,
+                "mean_error": 0.0264695592
+              }
+            }
+          },
+          "MT": {
+            "cv": 0.0292598589,
+            "annual_trend": 0.024713497,
+            "lag1": 0.2623287238,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0217460334,
+                "p50": 0.0281636885,
+                "p90": 0.0349122052
+              },
+              "6": {
+                "p10": 0.0225691844,
+                "p50": 0.0286654835,
+                "p90": 0.0337499436
+              },
+              "12": {
+                "p10": 0.0246123091,
+                "p50": 0.0286771951,
+                "p90": 0.0323601978
+              }
+            },
+            "historic_m1": {
+              "a": 0.9464850846,
+              "m": 1,
+              "b": 1.0535149154
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0339917878,
+              "coverage90": 0.5416666667,
+              "outside": 8,
+              "variance_error": -0.0026308717,
+              "mean_error": 0.0025083005
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0158690125,
+                "coverage90": 0.9166666667,
+                "outside": 1,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0157472119,
+                "coverage90": 0.8611111111,
+                "outside": 1,
+                "variance_error": -9.8366e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0164247736,
+                "coverage90": 0.9722222222,
+                "outside": 0,
+                "variance_error": 0.0005177941,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0158054232,
+                "coverage90": 0.8333333333,
+                "outside": 2,
+                "variance_error": -0.0003467713,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0158454575,
+                "coverage90": 0.9166666667,
+                "outside": 1,
+                "variance_error": -3.44294e-05,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0161382508,
+                "coverage90": 0.9444444444,
+                "outside": 1,
+                "variance_error": 0.0002829194,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0150252678,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 0.0001952796,
+                "mean_error": -0.0080921582
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0151835356,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 9.69136e-05,
+                "mean_error": -0.0080921582
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0155331882,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0007130737,
+                "mean_error": -0.0080921582
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0151364341,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -0.0001514917,
+                "mean_error": -0.0080921582
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0150107031,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 0.0001608502,
+                "mean_error": -0.0080921582
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0152535926,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0004781989,
+                "mean_error": -0.0080921582
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0203552324,
+                "coverage90": 0.8,
+                "outside": 0,
+                "variance_error": -0.0003707046,
+                "mean_error": 0.0106078596
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0205073682,
+                "coverage90": 0.6,
+                "outside": 0,
+                "variance_error": -0.0004690706,
+                "mean_error": 0.0106078596
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.02011965,
+                "coverage90": 1.0,
+                "outside": 0,
+                "variance_error": 0.0001470895,
+                "mean_error": 0.0106078596
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0211704278,
+                "coverage90": 0.6,
+                "outside": 1,
+                "variance_error": -0.0007174759,
+                "mean_error": 0.0106078596
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0204029307,
+                "coverage90": 0.8,
+                "outside": 0,
+                "variance_error": -0.000405134,
+                "mean_error": 0.0106078596
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0201374303,
+                "coverage90": 0.9,
+                "outside": 0,
+                "variance_error": -8.77853e-05,
+                "mean_error": 0.0106078596
+              }
+            }
+          },
+          "GO": {
+            "cv": 0.0148656565,
+            "annual_trend": 0.0260947451,
+            "lag1": 0.3145168798,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0128869829,
+                "p50": 0.0145078903,
+                "p90": 0.0160670796
+              },
+              "6": {
+                "p10": 0.0129624979,
+                "p50": 0.0144868547,
+                "p90": 0.0156937499
+              },
+              "12": {
+                "p10": 0.0129882701,
+                "p50": 0.0143900326,
+                "p90": 0.0153420574
+              }
+            },
+            "historic_m1": {
+              "a": 0.9378213628,
+              "m": 1,
+              "b": 1.0621786372
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0418509663,
+              "coverage90": 0.4166666667,
+              "outside": 8,
+              "variance_error": -0.0036095882,
+              "mean_error": 0.0288828315
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0084212208,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0084820297,
+                "coverage90": 0.8888888889,
+                "outside": 1,
+                "variance_error": -5.91319e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0084212208,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0084681896,
+                "coverage90": 0.8888888889,
+                "outside": 1,
+                "variance_error": -5.29614e-05,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0084233539,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -1.11188e-05,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0084278459,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": 2.5306e-05,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0099488793,
+                "coverage90": 0.8333333333,
+                "outside": 0,
+                "variance_error": -2.02449e-05,
+                "mean_error": 0.0085790312
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.0101019233,
+                "coverage90": 0.6666666667,
+                "outside": 1,
+                "variance_error": -7.93768e-05,
+                "mean_error": 0.0085790312
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0099488793,
+                "coverage90": 0.8333333333,
+                "outside": 0,
+                "variance_error": -2.02449e-05,
+                "mean_error": 0.0085790312
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0101079943,
+                "coverage90": 0.6666666667,
+                "outside": 0,
+                "variance_error": -7.32062e-05,
+                "mean_error": 0.0085790312
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.009973095,
+                "coverage90": 0.8333333333,
+                "outside": 0,
+                "variance_error": -3.13636e-05,
+                "mean_error": 0.0085790312
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0099081914,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": 5.0612e-06,
+                "mean_error": 0.0085790312
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0317068024,
+                "coverage90": 0.4,
+                "outside": 5,
+                "variance_error": -0.0013207042,
+                "mean_error": 0.0293688705
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0323401889,
+                "coverage90": 0.4,
+                "outside": 5,
+                "variance_error": -0.0013798362,
+                "mean_error": 0.0293688705
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0317068024,
+                "coverage90": 0.4,
+                "outside": 5,
+                "variance_error": -0.0013207042,
+                "mean_error": 0.0293688705
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0322698668,
+                "coverage90": 0.4,
+                "outside": 5,
+                "variance_error": -0.0013736656,
+                "mean_error": 0.0293688705
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.031816417,
+                "coverage90": 0.4,
+                "outside": 5,
+                "variance_error": -0.001331823,
+                "mean_error": 0.0293688705
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0314714794,
+                "coverage90": 0.4,
+                "outside": 5,
+                "variance_error": -0.0012953982,
+                "mean_error": 0.0293688705
+              }
+            }
+          },
+          "DF": {
+            "cv": 0.0204460009,
+            "annual_trend": 0.0194767064,
+            "lag1": 0.3669139231,
+            "bootstrap_cv": {
+              "3": {
+                "p10": 0.0169242887,
+                "p50": 0.0199064369,
+                "p90": 0.0228731222
+              },
+              "6": {
+                "p10": 0.01662097,
+                "p50": 0.0197368355,
+                "p90": 0.0228690183
+              },
+              "12": {
+                "p10": 0.0165209524,
+                "p50": 0.019897871,
+                "p90": 0.0224086684
+              }
+            },
+            "historic_m1": {
+              "a": 0.9548520641,
+              "m": 1,
+              "b": 1.0451479359
+            },
+            "stress_against_historic_m1": {
+              "n": 24,
+              "crps": 0.0655074822,
+              "coverage90": 0.1666666667,
+              "outside": 15,
+              "variance_error": -0.0059336281,
+              "mean_error": 0.055954284
+            },
+            "training": {
+              "M1": {
+                "n": 36,
+                "crps": 0.0115680872,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "M2": {
+                "n": 36,
+                "crps": 0.0115943388,
+                "coverage90": 0.8611111111,
+                "outside": 0,
+                "variance_error": -6.69142e-05,
+                "mean_error": 0.0
+              },
+              "M3": {
+                "n": 36,
+                "crps": 0.0115680872,
+                "coverage90": 0.9444444444,
+                "outside": 0,
+                "variance_error": -0.0,
+                "mean_error": 0.0
+              },
+              "low": {
+                "n": 36,
+                "crps": 0.0117005859,
+                "coverage90": 0.8055555556,
+                "outside": 1,
+                "variance_error": -0.0001417823,
+                "mean_error": 0.0
+              },
+              "moderate": {
+                "n": 36,
+                "crps": 0.0115721836,
+                "coverage90": 0.9166666667,
+                "outside": 0,
+                "variance_error": -2.84963e-05,
+                "mean_error": 0.0
+              },
+              "high": {
+                "n": 36,
+                "crps": 0.0116139034,
+                "coverage90": 0.9722222222,
+                "outside": 0,
+                "variance_error": 0.000104953,
+                "mean_error": 0.0
+              }
+            },
+            "validation": {
+              "M1": {
+                "n": 12,
+                "crps": 0.0234872071,
+                "coverage90": 0.5,
+                "outside": 1,
+                "variance_error": -0.0001338106,
+                "mean_error": -0.0292269077
+              },
+              "M2": {
+                "n": 12,
+                "crps": 0.023968208,
+                "coverage90": 0.4166666667,
+                "outside": 2,
+                "variance_error": -0.0002007248,
+                "mean_error": -0.0292269077
+              },
+              "M3": {
+                "n": 12,
+                "crps": 0.0234872071,
+                "coverage90": 0.5,
+                "outside": 1,
+                "variance_error": -0.0001338106,
+                "mean_error": -0.0292269077
+              },
+              "low": {
+                "n": 12,
+                "crps": 0.0246088905,
+                "coverage90": 0.4166666667,
+                "outside": 4,
+                "variance_error": -0.0002755929,
+                "mean_error": -0.0292269077
+              },
+              "moderate": {
+                "n": 12,
+                "crps": 0.0236772603,
+                "coverage90": 0.5,
+                "outside": 2,
+                "variance_error": -0.0001623069,
+                "mean_error": -0.0292269077
+              },
+              "high": {
+                "n": 12,
+                "crps": 0.0229073588,
+                "coverage90": 0.5,
+                "outside": 1,
+                "variance_error": -2.88575e-05,
+                "mean_error": -0.0292269077
+              }
+            },
+            "test": {
+              "M1": {
+                "n": 10,
+                "crps": 0.0724236716,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": 0.0001648005,
+                "mean_error": -0.0841092535
+              },
+              "M2": {
+                "n": 10,
+                "crps": 0.0733998168,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": 9.78863e-05,
+                "mean_error": -0.0841092535
+              },
+              "M3": {
+                "n": 10,
+                "crps": 0.0724236716,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": 0.0001648005,
+                "mean_error": -0.0841092535
+              },
+              "low": {
+                "n": 10,
+                "crps": 0.0746098063,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": 2.30182e-05,
+                "mean_error": -0.0841092535
+              },
+              "moderate": {
+                "n": 10,
+                "crps": 0.0728289836,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": 0.0001363042,
+                "mean_error": -0.0841092535
+              },
+              "high": {
+                "n": 10,
+                "crps": 0.0710388351,
+                "coverage90": 0.0,
+                "outside": 10,
+                "variance_error": 0.0002697536,
+                "mean_error": -0.0841092535
+              }
+            }
+          }
+        }
+      }
+    },
+    "supermercados_alimentos_bebidas": {
+      "cv": 0.0168507431,
+      "annual_trend": 0.0417312185,
+      "lag1": -0.3323536791,
+      "bootstrap_cv": {
+        "3": {
+          "p10": 0.0142412332,
+          "p50": 0.0165303463,
+          "p90": 0.0191245066
+        },
+        "6": {
+          "p10": 0.0141177744,
+          "p50": 0.0166151397,
+          "p90": 0.0192314081
+        },
+        "12": {
+          "p10": 0.0143226432,
+          "p50": 0.0167018329,
+          "p90": 0.0186545282
+        }
+      },
+      "historic_m1": {
+        "a": 0.9514109629,
+        "m": 1,
+        "b": 1.0485890371
+      },
+      "stress_against_historic_m1": {
+        "n": 24,
+        "crps": 0.027053605,
+        "coverage90": 0.5,
+        "outside": 7,
+        "variance_error": -0.0013826354,
+        "mean_error": 0.0026205873
+      },
+      "training": {
+        "M1": {
+          "n": 36,
+          "crps": 0.009494621,
+          "coverage90": 0.8888888889,
+          "outside": 0,
+          "variance_error": 0.0,
+          "mean_error": 0.0
+        },
+        "M2": {
+          "n": 36,
+          "crps": 0.0095003331,
+          "coverage90": 0.8611111111,
+          "outside": 0,
+          "variance_error": -3.60454e-05,
+          "mean_error": 0.0
+        },
+        "M3": {
+          "n": 36,
+          "crps": 0.009494621,
+          "coverage90": 0.8888888889,
+          "outside": 0,
+          "variance_error": 0.0,
+          "mean_error": 0.0
+        },
+        "low": {
+          "n": 36,
+          "crps": 0.0095591739,
+          "coverage90": 0.8333333333,
+          "outside": 1,
+          "variance_error": -8.4636e-05,
+          "mean_error": 0.0
+        },
+        "moderate": {
+          "n": 36,
+          "crps": 0.0094940163,
+          "coverage90": 0.8888888889,
+          "outside": 0,
+          "variance_error": -7.8847e-06,
+          "mean_error": 0.0
+        },
+        "high": {
+          "n": 36,
+          "crps": 0.0095566776,
+          "coverage90": 0.9722222222,
+          "outside": 0,
+          "variance_error": 8.58995e-05,
+          "mean_error": 0.0
+        }
+      },
+      "validation": {
+        "M1": {
+          "n": 12,
+          "crps": 0.0233829028,
+          "coverage90": 0.5,
+          "outside": 4,
+          "variance_error": -5.17035e-05,
+          "mean_error": 0.0308772906
+        },
+        "M2": {
+          "n": 12,
+          "crps": 0.0238141106,
+          "coverage90": 0.5,
+          "outside": 4,
+          "variance_error": -8.77489e-05,
+          "mean_error": 0.0308772906
+        },
+        "M3": {
+          "n": 12,
+          "crps": 0.0233829028,
+          "coverage90": 0.5,
+          "outside": 4,
+          "variance_error": -5.17035e-05,
+          "mean_error": 0.0308772906
+        },
+        "low": {
+          "n": 12,
+          "crps": 0.0242569681,
+          "coverage90": 0.3333333333,
+          "outside": 5,
+          "variance_error": -0.0001363395,
+          "mean_error": 0.0308772906
+        },
+        "moderate": {
+          "n": 12,
+          "crps": 0.0234529987,
+          "coverage90": 0.5,
+          "outside": 4,
+          "variance_error": -5.95881e-05,
+          "mean_error": 0.0308772906
+        },
+        "high": {
+          "n": 12,
+          "crps": 0.0227276454,
+          "coverage90": 0.5833333333,
+          "outside": 3,
+          "variance_error": 3.4196e-05,
+          "mean_error": 0.0308772906
+        }
+      },
+      "test": {
+        "M1": {
+          "n": 10,
+          "crps": 0.0422100721,
+          "coverage90": 0.1,
+          "outside": 7,
+          "variance_error": -1.685e-07,
+          "mean_error": 0.0516773033
+        },
+        "M2": {
+          "n": 10,
+          "crps": 0.0428212552,
+          "coverage90": 0.1,
+          "outside": 8,
+          "variance_error": -3.62139e-05,
+          "mean_error": 0.0516773033
+        },
+        "M3": {
+          "n": 10,
+          "crps": 0.0422100721,
+          "coverage90": 0.1,
+          "outside": 7,
+          "variance_error": -1.685e-07,
+          "mean_error": 0.0516773033
+        },
+        "low": {
+          "n": 10,
+          "crps": 0.0436785762,
+          "coverage90": 0.1,
+          "outside": 9,
+          "variance_error": -8.48045e-05,
+          "mean_error": 0.0516773033
+        },
+        "moderate": {
+          "n": 10,
+          "crps": 0.042335372,
+          "coverage90": 0.1,
+          "outside": 7,
+          "variance_error": -8.0532e-06,
+          "mean_error": 0.0516773033
+        },
+        "high": {
+          "n": 10,
+          "crps": 0.0409647695,
+          "coverage90": 0.1,
+          "outside": 6,
+          "variance_error": 8.5731e-05,
+          "mean_error": 0.0516773033
+        }
+      },
+      "regional": {
+        "ufs": [
+          "CE",
+          "PE",
+          "BA",
+          "MG",
+          "ES",
+          "RJ",
+          "SP",
+          "PR",
+          "SC",
+          "RS",
+          "GO",
+          "DF"
+        ],
+        "pairs": 66,
+        "min": -0.0933571894,
+        "mean": 0.4542099499,
+        "max": 0.8710737934,
+        "by_uf": {}
+      }
+    },
+    "industria_cosmeticos_higiene": {
+      "cv": 0.069125893,
+      "annual_trend": 0.0063097477,
+      "lag1": 0.4336287063,
+      "bootstrap_cv": {
+        "3": {
+          "p10": 0.0520045294,
+          "p50": 0.0668506254,
+          "p90": 0.0810463715
+        },
+        "6": {
+          "p10": 0.0504328057,
+          "p50": 0.0654439601,
+          "p90": 0.0805807692
+        },
+        "12": {
+          "p10": 0.0526746865,
+          "p50": 0.0667350951,
+          "p90": 0.0794528942
+        }
+      },
+      "historic_m1": {
+        "a": 0.8670864933,
+        "m": 1,
+        "b": 1.1329135067
+      },
+      "stress_against_historic_m1": {
+        "n": 24,
+        "crps": 0.1296171341,
+        "coverage90": 0.2916666667,
+        "outside": 14,
+        "variance_error": -0.0078766949,
+        "mean_error": -0.1471813725
+      },
+      "training": {
+        "M1": {
+          "n": 36,
+          "crps": 0.0376301178,
+          "coverage90": 0.8888888889,
+          "outside": 2,
+          "variance_error": -0.0,
+          "mean_error": 0.0
+        },
+        "M2": {
+          "n": 36,
+          "crps": 0.0374297637,
+          "coverage90": 0.8611111111,
+          "outside": 3,
+          "variance_error": -0.0007938239,
+          "mean_error": 0.0
+        },
+        "M3": {
+          "n": 36,
+          "crps": 0.0376862077,
+          "coverage90": 0.8888888889,
+          "outside": 0,
+          "variance_error": 0.0001743242,
+          "mean_error": 0.0
+        },
+        "low": {
+          "n": 36,
+          "crps": 0.0374598312,
+          "coverage90": 0.7777777778,
+          "outside": 3,
+          "variance_error": -0.0022349212,
+          "mean_error": 0.0
+        },
+        "moderate": {
+          "n": 36,
+          "crps": 0.0374933079,
+          "coverage90": 0.8888888889,
+          "outside": 2,
+          "variance_error": -0.0004954772,
+          "mean_error": 0.0
+        },
+        "high": {
+          "n": 36,
+          "crps": 0.0383154486,
+          "coverage90": 0.9166666667,
+          "outside": 0,
+          "variance_error": 0.0017148713,
+          "mean_error": 0.0
+        }
+      },
+      "validation": {
+        "M1": {
+          "n": 12,
+          "crps": 0.0963716436,
+          "coverage90": 0.3333333333,
+          "outside": 2,
+          "variance_error": 0.0001082578,
+          "mean_error": 0.126905945
+        },
+        "M2": {
+          "n": 12,
+          "crps": 0.0984667709,
+          "coverage90": 0.3333333333,
+          "outside": 5,
+          "variance_error": -0.0006855661,
+          "mean_error": 0.126905945
+        },
+        "M3": {
+          "n": 12,
+          "crps": 0.0959357634,
+          "coverage90": 0.3333333333,
+          "outside": 2,
+          "variance_error": 0.000282582,
+          "mean_error": 0.126905945
+        },
+        "low": {
+          "n": 12,
+          "crps": 0.1035272839,
+          "coverage90": 0.25,
+          "outside": 8,
+          "variance_error": -0.0021266634,
+          "mean_error": 0.126905945
+        },
+        "moderate": {
+          "n": 12,
+          "crps": 0.097695459,
+          "coverage90": 0.3333333333,
+          "outside": 2,
+          "variance_error": -0.0003872194,
+          "mean_error": 0.126905945
+        },
+        "high": {
+          "n": 12,
+          "crps": 0.0926667988,
+          "coverage90": 0.4166666667,
+          "outside": 1,
+          "variance_error": 0.0018231291,
+          "mean_error": 0.126905945
+        }
+      },
+      "test": {
+        "M1": {
+          "n": 10,
+          "crps": 0.107519456,
+          "coverage90": 0.3,
+          "outside": 3,
+          "variance_error": 0.0008165284,
+          "mean_error": 0.1434148705
+        },
+        "M2": {
+          "n": 10,
+          "crps": 0.1098879256,
+          "coverage90": 0.2,
+          "outside": 3,
+          "variance_error": 2.27046e-05,
+          "mean_error": 0.1434148705
+        },
+        "M3": {
+          "n": 10,
+          "crps": 0.1070255376,
+          "coverage90": 0.3,
+          "outside": 3,
+          "variance_error": 0.0009908526,
+          "mean_error": 0.1434148705
+        },
+        "low": {
+          "n": 10,
+          "crps": 0.1158221984,
+          "coverage90": 0.2,
+          "outside": 7,
+          "variance_error": -0.0014183928,
+          "mean_error": 0.1434148705
+        },
+        "moderate": {
+          "n": 10,
+          "crps": 0.1090243752,
+          "coverage90": 0.3,
+          "outside": 3,
+          "variance_error": 0.0003210512,
+          "mean_error": 0.1434148705
+        },
+        "high": {
+          "n": 10,
+          "crps": 0.1033105793,
+          "coverage90": 0.5,
+          "outside": 2,
+          "variance_error": 0.0025313997,
+          "mean_error": 0.1434148705
+        }
+      },
+      "regional": null
+    },
+    "varejo_farmacia_cosmeticos": {
+      "cv": 0.0237719664,
+      "annual_trend": 0.059777498,
+      "lag1": 0.2693258673,
+      "bootstrap_cv": {
+        "3": {
+          "p10": 0.0161864616,
+          "p50": 0.0231053123,
+          "p90": 0.0294096418
+        },
+        "6": {
+          "p10": 0.016149569,
+          "p50": 0.0229997232,
+          "p90": 0.0289511632
+        },
+        "12": {
+          "p10": 0.0175511244,
+          "p50": 0.0235067083,
+          "p90": 0.0278172876
+        }
+      },
+      "historic_m1": {
+        "a": 0.9701021976,
+        "m": 1,
+        "b": 1.0298978024
+      },
+      "stress_against_historic_m1": {
+        "n": 24,
+        "crps": 0.0497944567,
+        "coverage90": 0.1666666667,
+        "outside": 19,
+        "variance_error": -0.0029414811,
+        "mean_error": -0.0362451355
+      },
+      "training": {
+        "M1": {
+          "n": 36,
+          "crps": 0.0123418377,
+          "coverage90": 0.9444444444,
+          "outside": 1,
+          "variance_error": 0.0,
+          "mean_error": 0.0
+        },
+        "M2": {
+          "n": 36,
+          "crps": 0.0121675476,
+          "coverage90": 0.8611111111,
+          "outside": 1,
+          "variance_error": -0.0002413942,
+          "mean_error": 0.0
+        },
+        "M3": {
+          "n": 36,
+          "crps": 0.013920841,
+          "coverage90": 0.9722222222,
+          "outside": 0,
+          "variance_error": 0.0008239837,
+          "mean_error": 0.0
+        },
+        "low": {
+          "n": 36,
+          "crps": 0.0121344871,
+          "coverage90": 0.8888888889,
+          "outside": 2,
+          "variance_error": -0.0003042978,
+          "mean_error": 0.0
+        },
+        "moderate": {
+          "n": 36,
+          "crps": 0.012289503,
+          "coverage90": 0.9444444444,
+          "outside": 1,
+          "variance_error": -3.61191e-05,
+          "mean_error": 0.0
+        },
+        "high": {
+          "n": 36,
+          "crps": 0.0128217036,
+          "coverage90": 0.9722222222,
+          "outside": 1,
+          "variance_error": 0.0002730635,
+          "mean_error": 0.0
+        }
+      },
+      "validation": {
+        "M1": {
+          "n": 12,
+          "crps": 0.0132552801,
+          "coverage90": 0.8333333333,
+          "outside": 0,
+          "variance_error": 7.94888e-05,
+          "mean_error": 0.0093828284
+        },
+        "M2": {
+          "n": 12,
+          "crps": 0.0136353021,
+          "coverage90": 0.75,
+          "outside": 0,
+          "variance_error": -0.0001619054,
+          "mean_error": 0.0093828284
+        },
+        "M3": {
+          "n": 12,
+          "crps": 0.0142682412,
+          "coverage90": 1.0,
+          "outside": 0,
+          "variance_error": 0.0009034725,
+          "mean_error": 0.0093828284
+        },
+        "low": {
+          "n": 12,
+          "crps": 0.0136990324,
+          "coverage90": 0.6666666667,
+          "outside": 2,
+          "variance_error": -0.000224809,
+          "mean_error": 0.0093828284
+        },
+        "moderate": {
+          "n": 12,
+          "crps": 0.0132558316,
+          "coverage90": 0.8333333333,
+          "outside": 0,
+          "variance_error": 4.33697e-05,
+          "mean_error": 0.0093828284
+        },
+        "high": {
+          "n": 12,
+          "crps": 0.0134476125,
+          "coverage90": 1.0,
+          "outside": 0,
+          "variance_error": 0.0003525522,
+          "mean_error": 0.0093828284
+        }
+      },
+      "test": {
+        "M1": {
+          "n": 10,
+          "crps": 0.0178931002,
+          "coverage90": 0.8,
+          "outside": 0,
+          "variance_error": 0.000246043,
+          "mean_error": 0.0249759576
+        },
+        "M2": {
+          "n": 10,
+          "crps": 0.0192167087,
+          "coverage90": 0.8,
+          "outside": 1,
+          "variance_error": 4.6488e-06,
+          "mean_error": 0.0249759576
+        },
+        "M3": {
+          "n": 10,
+          "crps": 0.017653657,
+          "coverage90": 1.0,
+          "outside": 0,
+          "variance_error": 0.0010700267,
+          "mean_error": 0.0249759576
+        },
+        "low": {
+          "n": 10,
+          "crps": 0.0192875851,
+          "coverage90": 0.5,
+          "outside": 2,
+          "variance_error": -5.82548e-05,
+          "mean_error": 0.0249759576
+        },
+        "moderate": {
+          "n": 10,
+          "crps": 0.0179851872,
+          "coverage90": 0.8,
+          "outside": 0,
+          "variance_error": 0.0002099239,
+          "mean_error": 0.0249759576
+        },
+        "high": {
+          "n": 10,
+          "crps": 0.0175274744,
+          "coverage90": 0.9,
+          "outside": 0,
+          "variance_error": 0.0005191065,
+          "mean_error": 0.0249759576
+        }
+      },
+      "regional": {
+        "ufs": [
+          "CE",
+          "PE",
+          "BA",
+          "MG",
+          "ES",
+          "RJ",
+          "SP",
+          "PR",
+          "SC",
+          "RS",
+          "GO",
+          "DF"
+        ],
+        "pairs": 66,
+        "min": -0.134789269,
+        "mean": 0.318717875,
+        "max": 0.8573088044,
+        "by_uf": {}
+      }
+    }
+  }
+}

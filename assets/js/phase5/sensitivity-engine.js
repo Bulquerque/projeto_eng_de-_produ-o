@@ -132,3 +132,41 @@ export function runSensitivityMatrix({
     errors: [],
   };
 }
+
+// Variação local, um fator por vez, sob as mesmas condições nas duas redes.
+// A avaliação é injetada para reutilizar a política física da análise pareada.
+export function pairedSensitivity({ base, spread, evaluate }) {
+  const center = evaluate(base);
+  return Object.entries(spread)
+    .map(([driver, width]) => {
+      const additive = driver === 'inventory_days' || driver === 'wacc';
+      const step = width * (additive ? 1 : base[driver]);
+      const low = Math.max(additive ? 0 : Number.EPSILON, base[driver] - step);
+      const high = Math.min(
+        driver === 'inventory_days' ? 365 : driver === 'wacc' ? 1 : Infinity,
+        base[driver] + step
+      );
+      const left = evaluate({ ...base, [driver]: low });
+      const right = evaluate({ ...base, [driver]: high });
+      return {
+        driver,
+        low,
+        high,
+        center: base[driver],
+        center_cost: center.cost,
+        center_saving_pct: center.saving_pct,
+        low_cost: left.cost,
+        high_cost: right.cost,
+        low_saving_pct: left.saving_pct,
+        high_saving_pct: right.saving_pct,
+        low_fill_rate: left.fill_rate,
+        high_fill_rate: right.fill_rate,
+        cost_range: Math.abs(right.cost - left.cost),
+        elasticity:
+          high !== low && center.cost > 0
+            ? ((right.cost - left.cost) * base[driver]) / ((high - low) * center.cost)
+            : null,
+      };
+    })
+    .sort((a, b) => b.cost_range - a.cost_range);
+}

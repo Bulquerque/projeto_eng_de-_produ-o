@@ -10,6 +10,7 @@ code = (
     NODE_DECRYPT_HELPER
     + r"""
 import fs from 'fs';
+import {MODEL_DEFAULTS} from './assets/js/core/model-configuration.js';
 import {buildObjective} from './assets/js/phase4/objective-builder.js';
 import {runOptimization} from './assets/js/phase4/scenario-optimizer.js';
 import {selectFinalScenario} from './assets/js/phase5/final-scenario-selector.js';
@@ -30,7 +31,7 @@ for (const companyId of ['empresa1','empresa2']) {
  const scenario=sel.selected_scenario.scenario;
  if(Number(scenario.changes?.freight_multiplier ?? 1)!==1) throw new Error('selected scenario changed freight');
  if(Number(scenario.changes?.demand_multiplier ?? 1)!==1) throw new Error('selected scenario changed demand');
- if(Number(scenario.changes?.inventory_days ?? 45)!==45) throw new Error('selected scenario changed inventory');
+ if(Number(scenario.changes?.inventory_days)!==MODEL_DEFAULTS.inventory_days) throw new Error('selected scenario changed inventory');
  if((scenario.changes?.tax_mode || '')==='disabled') throw new Error('selected scenario disabled tax');
  const original=JSON.stringify(scenario);
  const cases=buildStressCaseLibrary({companyId}).stress_cases;

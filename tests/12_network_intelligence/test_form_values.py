@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = r"""
 import assert from 'node:assert/strict';
+import { MODEL_DEFAULTS } from './assets/js/core/model-configuration.js';
 import {
   parseOptimizerForm,
   parseRiskForm,
@@ -18,7 +19,7 @@ const validScenarioData = form({ scenario_name: 'Cenário A', tax_mode: 'current
 const scenario = parseScenarioForm(validScenarioData, [{ value: 'CD-1' }]);
 assert.deepEqual(scenario, {
   scenario_name: 'Cenário A', active_cds: ['CD-1'], freight_multiplier: 1,
-  demand_multiplier: 1, inventory_days: 45, wacc: 0.15, tax_mode: 'current',
+  demand_multiplier: 1, inventory_days: MODEL_DEFAULTS.inventory_days, wacc: MODEL_DEFAULTS.reference_wacc, tax_mode: 'current',
 });
 assert.deepEqual(validateScenarioValues(scenario), { valid: true, message: '' });
 assert.equal(parseScenarioForm(form({ scenario_name: ' ' }), []).scenario_name, ' ');
@@ -27,7 +28,7 @@ assert.equal(validateScenarioValues({ ...scenario, active_cds: [] }).message, 'S
 assert.equal(validateScenarioValues({ ...scenario, freight_multiplier: 0 }).message, 'O multiplicador de frete deve ser maior ou igual a 0,1.');
 assert.equal(validateScenarioValues({ ...scenario, demand_multiplier: 0 }).message, 'O multiplicador de demanda deve ser maior ou igual a 0,1.');
 assert.equal(validateScenarioValues({ ...scenario, inventory_days: -1 }).message, 'Dias de estoque não pode ser negativo.');
-assert.equal(validateScenarioValues({ ...scenario, wacc: -1 }).message, 'WACC não pode ser negativo.');
+assert.equal(validateScenarioValues({ ...scenario, wacc: -1 }).message, 'A taxa anual de carregamento do estoque não pode ser negativa.');
 assert.equal(validateScenarioValues({ ...scenario, tax_mode: 'disabled' }).message, 'O modo tributário desligado não é permitido pela política vigente.');
 
 const optimizer = parseOptimizerForm(form({}), {});

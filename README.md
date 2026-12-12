@@ -2,6 +2,8 @@
 
 Simulador estático de malha logística com validação de dados, baseline, cenários, análise tributária parametrizada, otimização e entrega executiva. O runtime roda no navegador com JavaScript modular e carrega os dados protegidos somente após desbloqueio local.
 
+Veja o [guia de Monte Carlo pareado, demanda e nível de serviço](docs/monte-carlo-pareado.md).
+
 ## Comece aqui
 
 1. Instale as dependências JavaScript com `npm ci`.

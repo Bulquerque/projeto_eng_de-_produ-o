@@ -13,6 +13,7 @@ export function createEmptyData() {
     scenario_quality: null,
     comparison: null,
     monte_carlo: null,
+    paired_risk: null,
     stress: null,
     sensitivity: null,
     sensitivity_matrix: null,
@@ -27,12 +28,14 @@ export function createEmptyData() {
 }
 
 export function clearScenarioResults(state) {
+  state.ui.paired_error = null;
   Object.assign(state.data, {
     selected_scenario: null,
     scenario_result: null,
     scenario_quality: null,
     comparison: null,
     monte_carlo: null,
+    paired_risk: null,
     stress: null,
     sensitivity: null,
     sensitivity_matrix: null,
@@ -69,6 +72,9 @@ export function createInitialState(config = {}) {
       scenario_draft_dirty: false,
       optimizer_config: null,
       risk_config: null,
+      paired_config: null,
+      paired_running: false,
+      paired_error: null,
       compared_scenario_ids: null,
     },
     dev: {
@@ -99,6 +105,9 @@ export function resetCompanyScopedState(state, companyId) {
   state.ui.scenario_draft_dirty = false;
   state.ui.optimizer_config = null;
   state.ui.risk_config = null;
+  state.ui.paired_config = null;
+  state.ui.paired_running = false;
+  state.ui.paired_error = null;
   state.ui.compared_scenario_ids = null;
   return state.context.generation;
 }

@@ -20,6 +20,9 @@ PUBLIC_TESTS = [
     'tests/06_fase3_cenarios/test_phase3_file_structure.py',
     'tests/06_fase3_cenarios/test_phase3_library_view.py',
     'tests/06_fase3_cenarios/test_phase3_js_syntax.py',
+    'tests/06_fase3_cenarios/test_demand_calibration.py',
+    'tests/06_fase3_cenarios/test_demand_operation.py',
+    'tests/06_fase3_cenarios/test_paired_public.py',
     'tests/06_fase3_cenarios/test_phase3_http_server.py',
     'tests/07_fase4_score_otimizador/test_phase4_file_structure.py',
     'tests/07_fase4_score_otimizador/test_phase4_objective_preview_view.py',
@@ -39,6 +42,7 @@ PUBLIC_TESTS = [
     'tests/09_quality_checks/test_release_contract.py',
     'tests/12_network_intelligence/test_app_contracts.py',
     'tests/12_network_intelligence/test_form_values.py',
+    'tests/12_network_intelligence/test_paired_risk_ui.py',
     'tests/12_network_intelligence/test_decision_optimizer_flow.py',
 ]
 

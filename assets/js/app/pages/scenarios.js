@@ -506,8 +506,8 @@ export function renderScenarioRisk(state, advanced = false) {
   const riskBand = mc.risk_band || robustness.robustness_status || '—';
   const pageTitle = advanced ? 'Risco avançado' : 'Risco e sensibilidade';
   const pageDescription = advanced
-    ? 'Explore as distribuições, os drivers e os efeitos das variáveis do cenário.'
-    : 'Avalie a robustez do cenário e o impacto da incerteza nos resultados.';
+    ? 'Explore as distribuições e os efeitos das premissas no Monte Carlo original, com orçamento fixo.'
+    : 'O Monte Carlo original usa orçamento fixo. Para recalcular as duas malhas sob os mesmos choques, abra Monte Carlo pareado.';
   const kpis = `<section class="ni-workspace-kpis" aria-label="Indicadores de risco">${kpi('P(saving > 0)', mc.probability_saving_positive == null ? '—' : formatPct(mc.probability_saving_positive * 100))}${kpi('Robustez', robustness.robustness_score == null ? '—' : `${robustness.robustness_score.toFixed(0)}/100`, robustness.robustness_interpretation || 'classificação do cenário')}${kpi('Saving · P10', mc.p10_saving_pct == null ? '—' : formatPct(mc.p10_saving_pct))}${kpi('Saving · P50', mc.median_saving_pct == null ? '—' : formatPct(mc.median_saving_pct))}</section>`;
   const header = `<header class="ni-page-heading ni-workspace-header" data-testid="page-scenarios-risk"><div class="ni-workspace-header-copy"><p class="ni-eyebrow">${advanced ? '09' : '08'} · Cenários · Risco & sensibilidade</p><h1>${pageTitle}</h1><p>${pageDescription}</p></div><aside class="ni-workspace-header-context" aria-label="Cenário e faixa de risco"><span>Cenário analisado</span><strong>${escapeHtml(selectedScenario?.scenario_name || selectedScenario?.scenario_id || 'Cenário ativo')}</strong><small>${statusChip(riskBand, riskBand === '—' ? 'aguardando classificação' : `Faixa ${riskBand}`)}</small></aside></header>`;
 

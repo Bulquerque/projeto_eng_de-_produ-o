@@ -38,7 +38,7 @@ if (
 )
   throw new Error('inventory demand sensitivity is not monotonic');
 if (
-  calculateInventoryCost({ baseInventoryCost: 100, ...sameDrivers, inventoryDays: 60 }) <=
+  calculateInventoryCost({ baseInventoryCost: 100, ...sameDrivers, inventoryDays: MODEL_DEFAULTS.inventory_days + 15 }) <=
   referenceInventory
 )
   throw new Error('inventory days sensitivity is not monotonic');

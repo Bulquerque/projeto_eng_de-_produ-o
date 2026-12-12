@@ -1,0 +1,3 @@
+# Os SHA-256 do CSV original e das respostas da API são calculados byte a byte.
+series_centrais.csv -text whitespace=cr-at-eol
+ibge/*.json -text

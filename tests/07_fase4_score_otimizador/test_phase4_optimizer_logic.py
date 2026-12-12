@@ -10,6 +10,7 @@ code = (
     NODE_DECRYPT_HELPER
     + r"""
 import fs from 'fs';
+import {MODEL_DEFAULTS} from './assets/js/core/model-configuration.js';
 import {buildObjective} from './assets/js/phase4/objective-builder.js';
 import {generateCandidateScenarios} from './assets/js/phase4/candidate-scenario-generator.js';
 import {runOptimization} from './assets/js/phase4/scenario-optimizer.js';
@@ -43,13 +44,13 @@ for (const companyId of ['empresa1','empresa2']) {
  if(opt.search_log.seed !== 77) throw new Error('optimizer seed not persisted');
  if(opt.scored_scenarios.some(s=>Number(s.scenario?.changes?.freight_multiplier ?? 1)!==1)) throw new Error('optimizer changed freight');
  if(opt.scored_scenarios.some(s=>Number(s.scenario?.changes?.demand_multiplier ?? 1)!==1)) throw new Error('optimizer changed demand');
- if(opt.scored_scenarios.some(s=>Number(s.scenario?.changes?.inventory_days ?? 45)!==45)) throw new Error('optimizer changed inventory');
+ if(opt.scored_scenarios.some(s=>Number(s.scenario?.changes?.inventory_days)!==MODEL_DEFAULTS.inventory_days)) throw new Error('optimizer changed inventory');
  if(opt.scored_scenarios.some(s=>(s.scenario?.changes?.tax_mode || '')==='disabled')) throw new Error('optimizer disabled tax');
  if(!opt.best_scenarios.length) throw new Error('no best scenarios');
  const best = opt.best_scenarios[0];
  if(Number(best.scenario?.changes?.freight_multiplier ?? 1)!==1) throw new Error('best scenario changed freight');
  if(Number(best.scenario?.changes?.demand_multiplier ?? 1)!==1) throw new Error('best scenario changed demand');
- if(Number(best.scenario?.changes?.inventory_days ?? 45)!==45) throw new Error('best scenario changed inventory');
+ if(Number(best.scenario?.changes?.inventory_days)!==MODEL_DEFAULTS.inventory_days) throw new Error('best scenario changed inventory');
  if((best.scenario?.changes?.tax_mode || '')==='disabled') throw new Error('best scenario disabled tax');
  if(opt.best_scenarios[0].scenario_id!==opt2.best_scenarios[0].scenario_id) throw new Error('seed not reproducible');
  const frontier=buildTradeoffFrontier({companyId,scenarioRecords:opt.scenario_records,scoredScenarios:opt.scored_scenarios});

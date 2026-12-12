@@ -1,3 +1,4 @@
+import { runPairedWorker } from '../services/paired-runner.js';
 import { loadPhase2Bundle } from '../../core/data-loader.js';
 import { loadOptimizationConfig } from '../../core/optimization-config-store.js';
 import { lockCryptoSession } from '../../core/crypto-session.js';
@@ -201,6 +202,28 @@ export async function createProjectProvider() {
         warnings: result.warnings || [],
         errors: result.errors || [],
       };
+    },
+    async runPairedRisk({ selectedScenario, iterations, seed, config, signal, onProgress }) {
+      const companyId = this.context?.company_id;
+      if (
+        !companyId ||
+        selectedScenario?.company_id !== companyId ||
+        this.baselineBundle?.model?.company_id !== companyId
+      ) {
+        throw new Error('Cenário ou referência incompatível com a empresa selecionada.');
+      }
+      assertNoMockLeakage(selectedScenario, companyId);
+      return runPairedWorker(
+        {
+          companyId,
+          selectedScenario,
+          iterations,
+          seed,
+          config,
+          baselineBundle: this.baselineBundle,
+        },
+        { signal, onProgress }
+      );
     },
     async runRiskSuite({ selectedScenario, deterministicResult = null, config = {} } = {}) {
       const companyId = this.context.company_id;

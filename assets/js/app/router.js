@@ -8,6 +8,7 @@ export const ROUTES = Object.freeze([
   '#/network/scenarios/compare',
   '#/network/scenarios/risk',
   '#/network/scenarios/risk/advanced',
+  '#/network/scenarios/paired',
   '#/network/optimizer/configure',
   '#/network/optimizer/results',
   '#/network/optimizer/tradeoffs',

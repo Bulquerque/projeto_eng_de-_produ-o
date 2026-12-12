@@ -51,6 +51,7 @@ export function sectionTabs(section, currentPath) {
         ['Resultado', '#/network/scenarios/result'],
         ['Comparar', '#/network/scenarios/compare'],
         ['Risco & sensibilidade', '#/network/scenarios/risk'],
+        ['Monte Carlo pareado', '#/network/scenarios/paired'],
       ],
       optimizer: [
         ['Configurar', '#/network/optimizer/configure'],

@@ -1,3 +1,4 @@
+import { renderPairedRisk } from './pages/paired-risk.js';
 import { renderDevConsolePage } from './dev/dev-console.js';
 import {
   renderOverviewCosts,
@@ -30,6 +31,7 @@ export const ROUTE_RENDERERS = {
   '/network/overview/network': renderOverviewNetwork,
   '/network/overview/costs': renderOverviewCosts,
   '/network/overview/tax': renderOverviewTax,
+  '/network/scenarios/paired': renderPairedRisk,
   '/network/scenarios/build': renderScenarioBuild,
   '/network/scenarios/result': renderScenarioResult,
   '/network/scenarios/compare': renderScenarioCompare,

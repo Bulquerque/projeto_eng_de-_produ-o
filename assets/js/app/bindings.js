@@ -1,3 +1,8 @@
+import {
+  parsePairedForm,
+  refreshPairedControls,
+  resetPairedSpreadForProfile,
+} from './pages/paired-controls.js';
 import { navigate } from './router.js';
 import { setSelectedScenario } from './state.js';
 import { showLoading, showToast } from './shell.js';
@@ -85,6 +90,14 @@ export function installBindings({ root, store, controller }) {
     } else if (action === 'select-compared-scenario') {
       const scenarioId = event.target.closest('[data-scenario-id]')?.dataset.scenarioId;
       if (scenarioId) void controller.selectComparedScenario(scenarioId);
+    } else if (action === 'reset-variance') {
+      const form = event.target.closest('form');
+      form.elements.namedItem('varianceScale').value = '100';
+      refreshPairedControls(form);
+    } else if (action === 'cancel-paired') {
+      controller.cancelPaired();
+    } else if (action === 'export-paired') {
+      void controller.exportPaired();
     } else if (action === 'run-risk') {
       void controller.runRisk();
     } else if (action === 'download-export') {
@@ -159,6 +172,10 @@ export function installBindings({ root, store, controller }) {
         riskConfig: values.risk_config,
       });
     }
+    if (event.target.id === 'niPairedForm') {
+      event.preventDefault();
+      if (event.target.reportValidity()) void controller.runPaired(parsePairedForm(event.target));
+    }
     if (event.target.id === 'niRiskForm') {
       event.preventDefault();
       const data = new FormData(event.target);
@@ -171,7 +188,18 @@ export function installBindings({ root, store, controller }) {
       void controller.runRisk(values);
     }
   });
+  root.addEventListener('input', (event) => {
+    if (
+      event.target.form?.id === 'niPairedForm' &&
+      ['varianceScale', 'minimum', 'mostLikely', 'maximum'].includes(event.target.name)
+    )
+      refreshPairedControls(event.target.form);
+  });
   root.addEventListener('change', (event) => {
+    if (event.target.form?.id === 'niPairedForm') {
+      if (event.target.name === 'profile') resetPairedSpreadForProfile(event.target.form);
+      refreshPairedControls(event.target.form);
+    }
     if (!event.target.matches('[data-testid="scenario-import"]')) return;
     const file = event.target.files?.[0];
     if (file) void controller.importScenario(file);

@@ -230,6 +230,8 @@ export function createScenarioActions({ root, store, getProvider, operationGuard
         state.data.scenario_quality = output.quality || null;
         state.data.comparison = output.comparison || null;
         state.data.monte_carlo = null;
+        state.data.paired_risk = null;
+        state.ui.paired_error = null;
         state.data.stress = null;
         state.data.sensitivity = null;
         state.data.sensitivity_matrix = null;

@@ -164,6 +164,7 @@ const HISTORICAL_DOMAINS = Object.freeze({
 });
 
 function isValidHistoricalValue(driver, value) {
+  if (value == null || typeof value === 'boolean' || String(value).trim() === '') return false;
   const numeric = Number(value);
   const domain = HISTORICAL_DOMAINS[driver];
   return Boolean(
@@ -186,8 +187,10 @@ function normalizeHistoricalData(history = {}) {
   const normalized = Object.fromEntries(
     allowed
       .map((driver) => {
-        const rawValues = Array.isArray(history?.[driver]) ? history[driver].map(Number) : [];
-        const values = rawValues.filter((value) => isValidHistoricalValue(driver, value));
+        const rawValues = Array.isArray(history?.[driver]) ? history[driver] : [];
+        const values = rawValues
+          .filter((value) => isValidHistoricalValue(driver, value))
+          .map(Number);
         rejected[driver] = rawValues.length - values.length;
         return [driver, values.length >= 2 ? values : []];
       })
@@ -883,4 +886,4 @@ export function runMonteCarloSimulation({
   };
 }
 
-export { buildMonteCarloConfig };
+export { buildMonteCarloConfig, createRng, gaussian, quantile, standardDeviation };

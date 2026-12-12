@@ -19,7 +19,7 @@ export function renderShell({ companyId, route, debugEnabled = false } = {}) {
         <a href="#/network/trust/overview" data-route="#/network/trust/overview" data-section="trust"><span class="network-nav-number" aria-hidden="true">04</span><span>Dados & confiança</span></a>
         ${debugEnabled ? '<a href="#/network/dev/console" data-route="#/network/dev/console" data-section="dev"><img class="network-nav-icon" src="assets/icons/bootstrap-icons/gear.svg" alt="" aria-hidden="true"><span>Debug</span></a>' : ''}
       </nav>
-      <div class="network-sidebar-tools"><button type="button" data-action="open-help"><img class="network-tool-icon" src="assets/icons/bootstrap-icons/question-circle.svg" alt="" aria-hidden="true">Ajuda</button></div>
+      <a class="paired-shortcut" data-route="#/network/scenarios/paired" href="#/network/scenarios/paired"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 19h20M2 16C8 16 7 5 12 5s4 11 10 11M12 9v8" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>Monte Carlo</a><div class="network-sidebar-tools"><button type="button" data-action="open-help"><img class="network-tool-icon" src="assets/icons/bootstrap-icons/question-circle.svg" alt="" aria-hidden="true">Ajuda</button></div>
       <div class="network-sidebar-foot"><small>Decision workspace</small><span data-testid="mode-badge">runtime</span></div>
     </aside>
     <div class="network-content">
