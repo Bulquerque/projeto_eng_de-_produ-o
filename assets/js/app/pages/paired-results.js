@@ -1,3 +1,4 @@
+import { shockText } from '../services/paired-external.js';
 import { buildMonteCarloConfig } from '../../phase3/monte-carlo-engine.js';
 import { renderPairedCharts } from './paired-charts.js';
 import { DISTRIBUTIONS } from './paired-density.js';
@@ -230,6 +231,7 @@ export function renderPairedResults(result, settings, companyId) {
     ${kpi(weight ? 'Fill rate médio' : 'Cobertura média', rate(s.mean_fill_rate), weight ? 'Em kg' : 'Receita a preços constantes')}
   </section>
   <p class="ni-note" data-testid="paired-scope">${comparableNote} O custo de uma malha com menor atendimento pode cair por deixar demanda sem serviço.</p>
+  ${result.diagnostics?.external_shock ? '<p class="ni-note">' + esc(shockText(result.diagnostics.external_shock)) + '</p>' : ''}
   ${demandNote(result, config)}
   ${renderPairedCharts(result)}
   ${associationPanel(result, config)}

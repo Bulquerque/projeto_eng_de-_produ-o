@@ -1,3 +1,4 @@
+import { annualShock, applyShock } from '../../assets/js/app/services/paired-external.js';
 import { driverAssociations } from '../../assets/js/phase3/paired-associations.js';
 import assert from 'node:assert/strict';
 import { runPairedMonteCarlo } from '../../assets/js/phase3/paired-monte-carlo.js';
@@ -212,3 +213,18 @@ if (process.argv.includes('--internal')) {
   }
   console.log('PAIRED_INTERNAL_OK');
 }
+
+const testShock = { externalYear: 2022, exposure: 0.5, mode: 'premises' };
+const macro = annualShock('empresa1', testShock);
+near(macro.wacc, 0.0390625);
+near(macro.demand, 0);
+near(macro.freight, 0.22224323983498173);
+const volume = annualShock('empresa2', { ...testShock, mode: 'demand', externalYear: 2023 });
+near(volume.demand, 0.022769887499999975);
+near(volume.wacc, 0);
+near(volume.freight, 0);
+const prior = { changes: { freight_multiplier: 1, demand_multiplier: 1, wacc: 0.15 } };
+near(applyShock(prior, macro).changes.wacc, 0.1890625);
+near(prior.changes.wacc, 0.15);
+assert.equal(applyShock(prior, null), prior);
+assert.throws(() => annualShock('empresa1', { ...testShock, externalYear: 2030 }));

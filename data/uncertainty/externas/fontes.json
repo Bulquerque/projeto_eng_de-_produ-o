@@ -1,0 +1,11 @@
+{
+  "anp": {
+    "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/mensal/mensal-brasil-desde-jan2013.xlsx",
+    "sha256": "d20fafbe6d53ad1d780d9485b7368bf534466ebcb3edf1e621876728cfba8629"
+  },
+  "bcb": {
+    "url": "https://www.bcb.gov.br/api/servico/sitebcb/historicotaxasjuros",
+    "sha256": "2d85607d46b70f78f4123cb823913e7087655a2af7c6c58e8a60760309f9118e"
+  },
+  "mensal_sha256": "66029a1871144aa37f6dec86e114321049307ed8114b0572da8e9d8dbdbc87b4"
+}

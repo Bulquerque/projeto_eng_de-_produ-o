@@ -50,3 +50,5 @@ Os desvios e limites são hipóteses de engenharia herdadas do simulador para te
 A relação capacidade = carga inicial / utilização implica margens sobre a carga de 42,86%, 25%, 11,11% e 5,26%. A margem é local a cada CD. Rotas, geografia e canais diretos podem impedir o aproveitamento de capacidade ociosa. As taxas de utilização são hipóteses dimensionais. Uma calibração operacional exigiria capacidade por turno, dias trabalhados, produtividade e gargalos de expedição. O atendimento aqui é fração da demanda coberta. A meta de 98% é um limiar experimental, sem garantia de pontualidade, OTIF ou nível contratual.
 
 **E7. Verificação conjunta.** A análise combinada acrescenta choques de custo ao modelo mensal. Não se somam resultados ou tamanhos amostrais das três análises para aumentar a precisão. A mesma semente tem a função de reduzir ruído nas diferenças.
+
+Consulte também as [fontes externas e hipóteses de engenharia](fontes-engenharia.md).

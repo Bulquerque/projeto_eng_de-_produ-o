@@ -1,3 +1,4 @@
+import { annualShock, shockText } from '../services/paired-external.js';
 import { densityPreview, DISTRIBUTIONS } from './paired-density.js';
 import { DEMAND_PROFILES } from '../../phase3/demand-profiles.js';
 import { missingCapacityCds } from '../../phase3/demand-network.js';
@@ -64,6 +65,8 @@ export function parsePairedForm(form) {
     seed: Number(value('seed')),
     config: {
       mode: value('mode'),
+      externalYear: Number(value('externalYear')) || null,
+      exposure: Number(value('exposure')) || 0.5,
       distribution: value('distribution'),
       triangle: manual
         ? {
@@ -139,6 +142,11 @@ function triangularPreview(companyId, config) {
 export function refreshPairedControls(form) {
   const companyId = form.dataset.company;
   const { mode, proxy, utilization } = parsePairedForm(form).config;
+  const stress = parsePairedForm(form).config;
+  form.querySelector('[data-shock-preview]').textContent = shockText(
+    annualShock(companyId, stress)
+  );
+  form.elements.namedItem('exposure').disabled = !stress.externalYear;
   const group = form.querySelector('[data-triangular]');
   form.querySelector('[data-mode-guide]').textContent = METHOD[mode];
   group.hidden = group.disabled = mode === 'premises';
@@ -229,6 +237,16 @@ export function renderPairedControls(state) {
         ${numeric('spread_tax_multiplier', 'Impacto tributário · relativo', spread.tax_multiplier, 0, 1, 0.005)}
       </div>
     </details>
+    <fieldset><legend>Estresse com dados públicos</legend>
+      <div class="ni-form-grid">
+      ${select('externalYear', 'Variação anual', { 0: 'Sem choque adicional', 2022: '2022 sobre 2021', 2023: '2023 sobre 2022', 2024: '2024 sobre 2023', 2025: '2025 sobre 2024' }, c.externalYear || 0)}
+      <fieldset${c.externalYear ? '' : ' data-off'}>${select('exposure', 'Repasse hipotético', { 0.5: '50% · parcial', 1: '100% · integral' }, c.exposure ?? 0.5).replace('<select ', c.externalYear ? '<select ' : '<select disabled ')}</fieldset>
+      </div>
+      <p class="paired-guide" data-shock-preview aria-live="polite">${shockText(annualShock(companyId, c))}</p>
+      <details><summary>Como entram os dados da ANP, do Banco Central e do IBGE?</summary>
+      <p>Premissas usa a variação do preço nacional de revenda do diesel S10 para o frete e a diferença da meta Selic para a taxa de carregamento. Demanda usa a variação do índice nacional de ${weight ? 'varejo geral' : 'produção de cosméticos'} para deslocar o nível anual, mesmo ao trocar a curva mensal. Combinado aplica os três choques.</p>
+      <p>Comparamos médias anuais de 12 meses. O repasse é uma hipótese de estresse. Diesel cobre parte do frete e Selic não equivale ao custo de capital da empresa. As distribuições continuam ativas ao redor dos novos valores.</p></details>
+    </fieldset>
     <fieldset data-triangular${c.mode === 'premises' ? hidden : ''}>
       <legend>Distribuição da demanda mensal</legend>
       <p class="paired-guide">O IBGE fornece a variação setorial. O ajuste principal usa o coeficiente de variação dos resíduos de 2022 a 2024. A transferência para a empresa é uma hipótese. A curva mostra o multiplicador antes da sazonalidade.</p>
