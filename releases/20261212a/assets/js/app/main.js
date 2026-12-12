@@ -225,6 +225,8 @@ function initializeNetworkIntelligence() {
         );
         store.update((state) => {
           commitProviderSnapshot(state, snapshot);
+          // The demo still has an asynchronous decision package to load.
+          if (isMockTenant(companyId)) state.ui.loading = true;
           state.data.baseline = baseline.baseline;
           state.data.scenarios = scenarios.scenarios || [];
           state.data.saved_scenarios = savedScenarios;

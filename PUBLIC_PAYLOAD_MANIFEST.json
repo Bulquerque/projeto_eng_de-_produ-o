@@ -108,8 +108,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/app/main.js",
-      "bytes": 16443,
-      "sha256": "d08f998e812497fd98088eac8cfc62b6572e18744c06e1e067c0f5ed11670e0e"
+      "bytes": 16581,
+      "sha256": "f25443a3f291890ae9525e1d2bfa70adb5308edaf233246512340660441dd1c9"
     },
     {
       "path": "releases/20261212a/assets/js/app/metric-registry.js",
