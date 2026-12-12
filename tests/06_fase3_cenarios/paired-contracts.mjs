@@ -1,3 +1,4 @@
+import { driverAssociations } from '../../assets/js/phase3/paired-associations.js';
 import assert from 'node:assert/strict';
 import { runPairedMonteCarlo } from '../../assets/js/phase3/paired-monte-carlo.js';
 import { buildBaselineScenario } from '../../assets/js/phase4/optimizer-utils.js';
@@ -124,6 +125,25 @@ assert.throws(() =>
 );
 assert.throws(() => run({ history: { provenance, wacc: [null, '', 0.15] } }));
 const gaussian = run({ mode: 'premises' });
+assert.equal(gaussian.diagnostics.associations.length, 5);
+assert.equal(a.diagnostics.associations.length, 4);
+assert.equal(run(deterministic).diagnostics.associations.length, 0);
+const [assoc] = driverAssociations(
+  [1, 1, 2, 4].map((x) => ({ inputs: { x }, cost: 7 - x, saving_pct: x === 2 ? null : 3 * x })),
+  { annual_drivers: ['x'], clipped: { x: 0 } }
+);
+near(assoc.cost_rho, -1);
+near(assoc.saving_rho, 1);
+assert.equal(assoc.n_saving, 3);
+const [flat] = driverAssociations(
+  [
+    { inputs: { x: 1 }, cost: 3, saving_pct: null },
+    { inputs: { x: 1 }, cost: 5, saving_pct: null },
+  ],
+  { annual_drivers: ['x'], clipped: { x: 0 } }
+);
+assert.equal(flat.cost_rho, null);
+assert.equal(flat.saving_rho, null);
 for (let i = 0; i < a.samples.length; i++) {
   assert.equal(a.samples[i].inputs.demand_multiplier, 1);
   for (const key of ['freight_multiplier', 'inventory_days', 'wacc', 'tax_multiplier'])

@@ -3428,3 +3428,9 @@ body.network-ui-active {
   .paired-statline b,.paired-limits b {font-size:12px}
   .paired-triple input {padding:6px}
 }
+
+.ni-paired .paired-guide {margin:12px 0; padding:10px 14px; color:#225d58; background:#eff8f6; border-left:3px solid #188378; border-radius:0 8px 8px 0}
+.ni-paired-range .paired-signed {position:relative; border-radius:4px}
+.paired-signed::after {content:''; position:absolute; left:50%; top:-4px; bottom:-4px; width:1px; background:#406260}
+.paired-axis {display:flex; justify-content:space-between; color:#426460; font-size:12px}
+@media(max-width:600px) {.ni-paired-range .paired-axis {grid-column:1/-1; grid-row:2}}

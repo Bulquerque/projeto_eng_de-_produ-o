@@ -1,3 +1,4 @@
+import { buildMonteCarloConfig } from '../../phase3/monte-carlo-engine.js';
 import { renderPairedCharts } from './paired-charts.js';
 import { DISTRIBUTIONS } from './paired-density.js';
 import {
@@ -26,6 +27,57 @@ const metrics = (entries) =>
   `<dl class="ni-paired-metrics">${entries
     .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
     .join('')}</dl>`;
+
+function associationPanel(result, config) {
+  const items = result.diagnostics?.associations;
+  if (!items?.length) return '';
+  const drivers = result.diagnostics.drivers;
+  const preset = buildMonteCarloConfig({ profile: config.profile }).spread;
+  const bars = items.map(
+    ({ driver, cost_rho: r }) =>
+      `<div><span>${esc(DRIVERS[driver])}</span><i class="paired-signed"><b style="margin-left:${50 + Math.min(0, r) * 50}%;width:${Math.abs(r) * 50}%;background:${r < 0 ? '#b05222' : '#00746b'}"></b></i><strong>${number(r, 3)}</strong></div>`
+  );
+  return `<section class="ni-card ni-workspace-panel" data-testid="paired-associations">
+  <h2>Quais premissas acompanham o custo anual?</h2>
+  <p>Correlação de Spearman entre os sorteios e o custo da candidata. À esquerda de zero, a relação é inversa. À direita, é direta. Associação não mede causalidade nem participação na variância.</p>
+  <div class="ni-paired-range">${bars.join('')}<div><span></span><div class="paired-axis"><span>−1</span><span>0</span><span>+1</span></div><span></span></div></div>
+  <details><summary>Conferir origem, dispersão observada nos sorteios e efeito sobre a economia</summary>
+  ${table(
+    [
+      'Premissa',
+      'Origem',
+      'Desvio informado',
+      'Média simulada',
+      'Desvio simulado',
+      'Cortes',
+      'ρ custo',
+      'ρ economia',
+    ],
+    items.map((d) =>
+      row([
+        DRIVERS[d.driver],
+        drivers.historical_drivers.includes(d.driver)
+          ? 'Histórico'
+          : drivers.spread[d.driver] === preset[d.driver]
+            ? 'Perfil de engenharia'
+            : 'Personalizada',
+        number(drivers.spread[d.driver], 4),
+        number(d.mean, 4),
+        number(d.sd, 4),
+        number(d.clipped),
+        number(d.cost_rho, 3),
+        number(d.saving_rho, 3),
+      ])
+    )
+  )}
+  <p>Desvios simulados em unidades da variável. Cortes contam sorteios ajustados aos limites. Custo usa ${number(items[0].n)} trajetórias válidas. Economia usa ${number(items[0].n_saving)} pares elegíveis. Sem variação ou com menos de dois valores, a correlação fica indisponível.</p></details></section>`;
+}
+
+function demandNote(result, config) {
+  const profile = result.diagnostics?.operation?.profile;
+  if (config.mode === 'premises' || !profile) return '';
+  return `<p class="ni-note">Demanda mensal · ${esc(profile.label)} · ${config.triangle ? 'limites manuais' : esc(profile.profile) + ' · ' + number(100 * profile.transferFactor ** 2) + '% da variância do perfil'} · ${profile.byUF ? 'por UF' : 'nacional'} · ${config.seasonal ? 'com' : 'sem'} sazonalidade · ${config.utilization == null ? 'capacidade ilimitada' : config.reallocate ? 'com realocação de excedentes' : 'sem realocação de excedentes'}. A proxy representa o setor. A utilização é uma hipótese de engenharia.</p>`;
+}
 
 function monthlyChart(monthly, unit) {
   if (!monthly.length) return '';
@@ -85,7 +137,7 @@ function sensitivityPanel(items) {
     );
   return `<section class="ni-card ni-workspace-panel" data-testid="paired-sensitivity">
     <h2>Sensibilidade das premissas</h2>
-    <p>Diferença absoluta entre custos anuais ao variar uma premissa por vez, uma dispersão abaixo e acima do valor central. A demanda de referência é uniforme. O fator tributário incide após o cálculo fiscal.</p>
+    <p>Diferença absoluta entre custos anuais ao variar uma premissa por vez, uma dispersão abaixo e acima do valor central. Este ensaio separado usa demanda constante entre meses, sem os sorteios da proxy. O fator tributário incide após o cálculo fiscal.</p>
     <div class="ni-paired-range">${bars.join('')}</div>
     <details><summary>Ver extremos e economia pareada</summary>
     ${table(
@@ -178,7 +230,9 @@ export function renderPairedResults(result, settings, companyId) {
     ${kpi(weight ? 'Fill rate médio' : 'Cobertura média', rate(s.mean_fill_rate), weight ? 'Em kg' : 'Receita a preços constantes')}
   </section>
   <p class="ni-note" data-testid="paired-scope">${comparableNote} O custo de uma malha com menor atendimento pode cair por deixar demanda sem serviço.</p>
+  ${demandNote(result, config)}
   ${renderPairedCharts(result)}
+  ${associationPanel(result, config)}
   <div class="ni-workspace-grid">
     <section class="ni-card ni-workspace-panel">
       <h2>Custos e economia anual</h2>

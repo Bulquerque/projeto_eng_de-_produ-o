@@ -56,6 +56,7 @@ const study = {
       'assets/js/phase3/demand-laws.js',
       'assets/js/phase3/demand-network.js',
       'assets/js/phase3/demand-operation.js',
+      'assets/js/phase3/paired-associations.js',
       'assets/js/phase3/paired-costs.js',
       'assets/js/phase3/paired-inputs.js',
       'assets/js/phase3/paired-monte-carlo.js',
@@ -142,6 +143,7 @@ for (const companyId of ['empresa1', 'empresa2']) {
       config: r.config,
       summary: r.summary,
       convergence: r.convergence,
+      associations: r.diagnostics.associations,
       elapsed_ms: Math.round(performance.now() - start),
     };
     if (['E7', 'P'].includes(id))
@@ -165,6 +167,21 @@ for (const companyId of ['empresa1', 'empresa2']) {
   const cap = { mode: 'combined', utilization: 0.8 };
   const demand = { mode: 'demand', seasonal: false };
   run('P', 'Premissas pareadas', { mode: 'premises' });
+  for (const profile of ['conservative', 'balanced', 'broad']) {
+    run('P_' + profile, 'Premissas · ' + profile, { mode: 'premises', profile }, long);
+  }
+  for (const utilization of [0.7, 0.8, 0.9, 0.95]) {
+    for (const reallocate of [false, true]) {
+      run(
+        'D' + Math.round(100 * utilization) + (reallocate ? 'R' : 'F'),
+        'Só demanda · ' +
+          Math.round(100 * utilization) +
+          '% ' +
+          (reallocate ? 'com realocação' : 'sem realocação'),
+        { mode: 'demand', utilization, reallocate }
+      );
+    }
+  }
   run('E2', 'Triangular agregada', { ...demand, rho: 1, byUF: false });
   run('E3', 'Destinos independentes', { ...demand, rho: 0 });
   run('E4', 'Dependência regional', demand);
@@ -213,7 +230,7 @@ const lines = [
   '',
   'Uso interno. Simulações exploratórias. ' + study.policy,
   'A economia pareada é condicional à meta anual de 98% e à mesma falta por destino e mês. A diferença orçamentária inclui eventuais faltas e mudanças de escopo. Valores ausentes aparecem como traço.',
-  'E0 e E1 seguem a metodologia antiga. P separa as premissas da demanda triangular. E2 a E6 isolam etapas da demanda. E7 combina os dois grupos. E8 varia uma hipótese por vez, com a mesma semente. As duas proxies nacionais usam a mesma correlação.',
+  'E0 e E1 seguem a metodologia antiga. P isola as premissas anuais. P_conservative, P_balanced e P_broad variam apenas as dispersões. D cruza utilização e realocação sem perturbar custos unitários. E2 a E6 isolam etapas da demanda. E7 combina os dois grupos. E8 varia uma hipótese por vez, com a mesma semente. As duas proxies nacionais usam a mesma correlação.',
   '',
 ];
 function num(x, d = 2) {
