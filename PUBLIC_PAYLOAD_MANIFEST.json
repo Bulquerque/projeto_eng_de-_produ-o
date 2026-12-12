@@ -138,8 +138,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/app/pages/paired-controls.js",
-      "bytes": 15205,
-      "sha256": "44570c9eb6df464f66355fde4938a1cfefebe39d1632135d1d69904ed155f02d"
+      "bytes": 16997,
+      "sha256": "d565a30bab07857f14d7cb4c0e31a43bf64d52b6c78568bdcfbc4a1a5553faf7"
     },
     {
       "path": "releases/20261212a/assets/js/app/pages/paired-density.js",
@@ -148,8 +148,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/app/pages/paired-results.js",
-      "bytes": 14006,
-      "sha256": "b4ec6288011a40d490f46735db1bd941968acd409e10149139b52aeb18c40cc1"
+      "bytes": 14196,
+      "sha256": "05ba9b2fd4da039ccba6c20a4e5cc6169604da0f451fffa6c4d8ed49d84a1e45"
     },
     {
       "path": "releases/20261212a/assets/js/app/pages/paired-risk.js",
@@ -222,14 +222,24 @@
       "sha256": "762e9ded1235973321a8be91c4f69f2bed26d8f676769af21351b58ed4a87781"
     },
     {
+      "path": "releases/20261212a/assets/js/app/services/paired-external.js",
+      "bytes": 1870,
+      "sha256": "030fcc11102eb3d5d53416d8c38b2735d1aeebb835103f30a9ebb33371a55824"
+    },
+    {
       "path": "releases/20261212a/assets/js/app/services/paired-runner.js",
       "bytes": 881,
       "sha256": "83b6c88fcde47cf5a58798cf5cc240edc13d912bfae6784516d6de56421a87df"
     },
     {
+      "path": "releases/20261212a/assets/js/app/services/paired-series.js",
+      "bytes": 1879,
+      "sha256": "833455ee059a69a7e5c349c2b4bb3bcb5a088c3d99535144dba9f0c15843e6e5"
+    },
+    {
       "path": "releases/20261212a/assets/js/app/services/paired-worker.js",
-      "bytes": 626,
-      "sha256": "4695ea808381db9f1b6d5d22a4fb3f4f1b6e706729c74fc865eccad35e806044"
+      "bytes": 863,
+      "sha256": "e719590042951a864f47cff752d966c2e9e26d2508d37526430207df6e0c0c05"
     },
     {
       "path": "releases/20261212a/assets/js/app/services/risk-service.js",
