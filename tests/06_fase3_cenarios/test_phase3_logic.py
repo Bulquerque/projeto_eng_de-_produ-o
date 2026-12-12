@@ -40,7 +40,7 @@ for (const companyId of ['empresa1','empresa2']) {
     const fullResult = runScenario({companyId, scenario: fullScenario, baselineBundle: bundle});
     if ((fullResult.flow_summary.reallocated_flows || 0) !== 0) throw new Error('full baseline should not reallocate flows');
     if ((fullResult.flow_summary.uncovered_flows || 0) !== 0) throw new Error('full baseline should not uncover flows');
-    if (Math.abs(fullResult.costs.transfer_cost || 0) < 0.0001) throw new Error('full baseline should create transfer cost');
+    if (fullResult.costs.transfer_cost !== 0 || !(fullResult.costs.diagnostics.fallback_counts.excluded_transfer > 0)) throw new Error('transfer must be excluded and flagged without a supplier tariff');
   }
   const bad = buildScenarioFromForm({companyId, baselineBundle: bundle, formValues: {scenario_name:'bad', active_cds:[], freight_multiplier:-1, demand_multiplier:1, inventory_days:45, wacc:0.15, tax_mode:'current'}});
   const badValidation = validateScenario({companyId, scenario: bad, baselineBundle: bundle});
@@ -65,7 +65,11 @@ for (const companyId of ['empresa1','empresa2']) {
     if (!Number.isFinite(inputs.tax_multiplier) || inputs.tax_multiplier < 0.7 || inputs.tax_multiplier > 1.35) throw new Error('tax sample outside contract bounds');
     if (!Number.isFinite(inputs.common_shock)) throw new Error('common shock missing from sample');
   }
-  if (Math.abs(Number(mcA.summary.baseline_total_with_tax) - Number(bundle.costs.costs.total_with_tax)) > 0.1) throw new Error('monte carlo denominator is not the official baseline');
+  if (mcA.pairing?.status !== 'paired' || new Set(mcA.samples.map(x=>x.baseline_total_with_tax)).size<2) throw new Error('reference should follow the sampled shocks');
+  for (const sample of mcA.samples) {
+    const reference = sample.baseline_total_with_tax;
+    if (!(reference>0) || Math.abs(sample.saving_pct-100*(1-sample.total_with_tax/reference))>1e-8) throw new Error('wrong paired denominator');
+  }
   if (mcA.baseline_scenario_id !== bundle.model.scenario_id) throw new Error('monte carlo baseline id mismatch');
   if (mcA.deterministic_scenario_id !== result.scenario_id) throw new Error('monte carlo deterministic id mismatch');
   if (!mcA.summary.total_percentile_curve || mcA.summary.total_percentile_curve.length !== 11) throw new Error('total percentile curve missing');

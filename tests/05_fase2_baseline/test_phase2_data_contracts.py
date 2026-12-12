@@ -89,7 +89,7 @@ def test_empresa1_baseline_contract():
     assert b['model']['metadata']['derived_baseline']['active'] is True
     assert raw_costs['tax_impact'] == 0
     assert raw_costs['transfer_cost'] == 0
-    assert costs['transfer_cost'] > 0
+    assert costs['transfer_cost'] == 0
     assert costs['distribution_cost'] > 0
     assert costs['storage_cost'] > 0
     assert costs['inventory_cost'] > 0
@@ -97,7 +97,7 @@ def test_empresa1_baseline_contract():
     assert costs['total_logistics_cost'] > 0
     assert abs(costs['total_logistics_cost'] + costs['tax_impact'] - costs['total_with_tax']) < 0.05
     breakdown_by_metric = {row['metric']: row for row in b['costs']['cost_breakdown']}
-    assert breakdown_by_metric['transfer_cost']['source'] == 'distance_matrix_recomputed_with_transfer_proxy'
+    assert breakdown_by_metric['transfer_cost']['source'] == 'excluded_no_supplier_rate'
     assert breakdown_by_metric['distribution_cost']['source'] == 'distance_matrix_recomputed'
     tax = b['tax_results']
     assert tax['tax_results']['total_tax_impact'] > 0

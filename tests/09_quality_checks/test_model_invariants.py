@@ -83,11 +83,11 @@ for (const companyId of ['empresa1', 'empresa2']) {
   if (companyId === 'empresa1') {
     if (
       fullResult.costs.diagnostics.source_classification !==
-      'observed_distribution_plus_cross_company_calibrated_transfer_proxy'
+      'distribution_only_transfer_unavailable'
     )
       throw new Error('empresa1: transfer proxy provenance is not classified');
-    if (!String(fullResult.costs.diagnostics.transfer_proxy_provenance?.source_company).length)
-      throw new Error('empresa1: transfer proxy source company is missing');
+    if (fullResult.costs.transfer_cost !== 0 || fullResult.costs.diagnostics.transfer_proxy_provenance !== null || !(fullResult.costs.diagnostics.fallback_counts.excluded_transfer > 0))
+      throw new Error('empresa1: custo ou fonte de transferência sem tarifa comprovada');
     if (!String(fullResult.tax_results.tax_source_label).includes('Proxy tributário'))
       throw new Error('empresa1: tax proxy is not visible in the scenario result');
   }
