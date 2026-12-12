@@ -228,3 +228,86 @@ near(applyShock(prior, macro).changes.wacc, 0.1890625);
 near(prior.changes.wacc, 0.15);
 assert.equal(applyShock(prior, null), prior);
 assert.throws(() => annualShock('empresa1', { ...testShock, externalYear: 2030 }));
+
+import './fiscal-review.mjs';
+import './logistics-review.mjs';
+import './ranking-review.mjs';
+import { reviewedRun } from '../../assets/js/phase3/paired-comparison.js';
+import { retailExample } from '../../assets/js/app/services/paired-demo.js';
+const reviewed = {
+  ...retailExample(),
+  iterations: 35,
+  config: {
+    mode: 'combined',
+    compare: 'close',
+    weights: { total_cost: 1, service_quality: 1, overload: 1 },
+    premiseLaw: 'triangular',
+    triangles: {
+      freight_multiplier: [0.92, 1, 1.08],
+      storage_multiplier: [0.6, 1, 1.4],
+      wacc: [0.08, 0.11, 0.14],
+      inventory_days: [51, 60, 69],
+    },
+  },
+};
+const review = reviewedRun(reviewed);
+assert.equal(review.diagnostics.fit.national.n, 10);
+assert.equal(review.diagnostics.fit.national.covered, 4);
+assert.equal(review.diagnostics.comparison.rows.length, 4);
+assert.equal(review.diagnostics.comparison.errors.length, 0);
+assert(review.diagnostics.comparison.rows.some((r) => r.pareto));
+assert(
+  review.samples.every(
+    (s) =>
+      s.inputs.wacc >= 0.08 &&
+      s.inputs.wacc <= 0.14 &&
+      s.inputs.storage_multiplier >= 0.6 &&
+      s.inputs.storage_multiplier <= 1.4
+  )
+);
+assert.equal(a.summary.robust_share, 0);
+assert.equal(a.summary.paired_difference.mean, 0);
+assert.throws(() => reviewedRun({ ...reviewed, config: { ...reviewed.config, triangles: {} } }));
+assert.throws(() => reviewedRun({ ...reviewed, config: { strict: true } }));
+assert.throws(() => reviewedRun({ ...reviewed, config: { tariffs: '{"active_cds":[]}' } }));
+import { runMonteCarloSimulation } from '../../assets/js/phase3/monte-carlo-engine.js';
+import { calculateRobustness } from '../../assets/js/phase5/robustness-scorer.js';
+const original = retailExample();
+original.selectedScenario.changes.active_cds = original.baselineBundle.model.active_cds;
+original.selectedScenario.changes.closed_cds = [];
+const legacyPair = runMonteCarloSimulation({ ...original, iterations: 50 });
+assert.equal(legacyPair.summary.probability_saving_positive, 0);
+assert.equal(calculateRobustness({ monteCarlo: legacyPair }).robustness_score, 0);
+assert(legacyPair.samples.every((v) => v.total_with_tax === v.baseline_total_with_tax));
+const runFixed = (config) =>
+  reviewedRun({
+    ...retailExample(),
+    iterations: 3,
+    config: { mode: 'demand', seasonal: false, transferFactor: 0, ...config },
+  });
+const tariff = JSON.stringify({
+  storage_by_cd: Object.fromEntries(
+    ['Norte', 'Sul', 'Centro'].map((cd) => [cd, { fixed_monthly: 100, variable_per_kg: 0.2 }])
+  ),
+});
+const applied = runFixed({ tariffs: tariff, cmv: 60, pooling: 25, utilization: 0.7 });
+near(applied.summary.components.storage, 2400 + 0.2 * 12 * applied.summary.mean_served);
+near(
+  applied.summary.components.inventory,
+  ((applied.summary.mean_served * 120 * 0.6 * 0.75 * 60) / 365) * 0.15
+);
+near(
+  runFixed({ regime: 'reform_2026' }).summary.components.tax,
+  runFixed({ regime: 'current' }).summary.components.tax
+);
+assert(
+  runFixed({ regime: 'reform_full_2033', credit: 80 }).summary.components.tax <
+    runFixed({ regime: 'reform_full_2033', credit: 10 }).summary.components.tax
+);
+assert.throws(() =>
+  runFixed({
+    tariffs: JSON.stringify({
+      storage_by_cd: { Norte: { fixed_monthly: 100, variable_per_kg: 1 } },
+    }),
+  })
+);

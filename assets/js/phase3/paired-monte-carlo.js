@@ -1,3 +1,4 @@
+import { fitCheck } from './paired-fit.js';
 import { driverAssociations } from './paired-associations.js';
 import { validateScenario } from './scenario-validator.js';
 import { prepareDemandOperation } from './demand-operation.js';
@@ -150,6 +151,7 @@ function runPair({
       components,
       cost,
       baseline_cost: baselineCost,
+      saving_brl: comparable ? delta : null,
       saving_pct: comparable ? (100 * delta) / baselineCost : null,
       budget_saving_pct: canonicalCost > 0 ? (100 * (canonicalCost - cost)) / canonicalCost : null,
       comparison_status: !same ? 'different_service' : !comparable ? 'below_target' : 'comparable',
@@ -172,7 +174,7 @@ function runPair({
 function reportWarnings({ summary, options, companyId, audit, canonicalCost }) {
   const warnings = [
     'Resultados exploratórios. A referência física segue a mesma política da candidata. O orçamento canônico permanece fixo e pode ter escopo fiscal diferente.',
-    'Armazenagem anual fixa por malha. Estoque proporcional ao atendimento, sem acúmulo mensal. A taxa de carregamento é uma premissa.',
+    'Consulte o método de armazenagem e a base de estoque nos diagnósticos. Não há acúmulo mensal. A taxa de carregamento é uma premissa.',
     companyId === 'empresa1'
       ? 'Transferência por kg e tributação usam referências externas. Cobertura por distância não mede pontualidade.'
       : 'Atendimento ponderado por faturamento. Sem peso por destino, o frete usa percentual de receita. Canais diretos ficam sem limite de CD.',
@@ -206,7 +208,7 @@ export function runPairedMonteCarlo({
   companyId,
   selectedScenario,
   baselineBundle,
-  iterations = 300,
+  iterations = 1000,
   seed = 42,
   config = {},
   onProgress,
@@ -220,12 +222,12 @@ export function runPairedMonteCarlo({
   const active = baselineBundle.model.active_cds;
   const reference = {
     ...selectedScenario,
-    changes: { ...changes, active_cds: active, closed_cds: [] },
+    changes: { ...changes, inventory_pooling: false, active_cds: active, closed_cds: [] },
   };
   const base = prepareNetwork({ ...args, scenario: reference });
   const candidate =
     active.length === changes.active_cds.length &&
-    active.every((cd, i) => cd === changes.active_cds[i])
+    active.every((cd) => changes.active_cds.includes(cd))
       ? base
       : prepareNetwork(args);
   const budget = Number(baselineBundle.costs.costs.total_with_tax);
@@ -272,6 +274,17 @@ export function runPairedMonteCarlo({
   const evaluate = (inputs) => runPair({ ...common, inputs, draw: 1, deterministic: true }).sample;
   const center = evaluate(premises.base);
   const summary = summarizePairs(samples, iterations, canonicalCost, base.metadata.unit);
+  const centralBase = base.run({ seed, draw: 1, month: 1, deterministic: true }, premises.base);
+  const budgetComponents = baselineBundle.costs.costs;
+  summary.reconciliation = Object.entries(centralBase.components).map(([key, amount]) => {
+    const budget = budgetComponents[key === 'tax' ? 'tax_impact' : key + '_cost'];
+    return {
+      key,
+      amount,
+      budget: Number.isFinite(budget) ? budget : null,
+      gap_pct: budget > 0 ? 100 * (amount / budget - 1) : null,
+    };
+  });
   summary.reference_cost = center.baseline_cost;
   summary.reference_gap_pct = canonicalCost
     ? (100 * (center.baseline_cost - canonicalCost)) / canonicalCost
@@ -301,8 +314,14 @@ export function runPairedMonteCarlo({
     invalid_draws,
     monthly,
     convergence: convergenceTable(samples),
-    sensitivity: pairedSensitivity({ base: premises.base, spread: premises.spread, evaluate }),
+    sensitivity: pairedSensitivity({
+      base: premises.base,
+      spread: premises.spread,
+      triangles: premises.audit.triangles,
+      evaluate,
+    }),
     diagnostics: {
+      fit: options.mode === 'premises' ? null : fitCheck(candidate.metadata.profile),
       associations: driverAssociations(samples, premises.audit),
       drivers: premises.audit,
       base: base.diagnostics,

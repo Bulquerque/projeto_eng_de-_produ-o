@@ -1,3 +1,4 @@
+import { reviewResults } from './paired-review.js';
 import { shockText } from '../services/paired-external.js';
 import { buildMonteCarloConfig } from '../../phase3/monte-carlo-engine.js';
 import { renderPairedCharts } from './paired-charts.js';
@@ -13,6 +14,7 @@ import {
 
 const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 const DRIVERS = {
+  storage_multiplier: 'Armazenagem ×',
   freight_multiplier: 'Frete ×',
   demand_multiplier: 'Demanda ×',
   inventory_days: 'Estoque (dias)',
@@ -57,11 +59,14 @@ function associationPanel(result, config) {
     items.map((d) =>
       row([
         DRIVERS[d.driver],
-        drivers.historical_drivers.includes(d.driver)
-          ? 'Histórico'
-          : drivers.spread[d.driver] === preset[d.driver]
-            ? 'Perfil de engenharia'
-            : 'Personalizada',
+        drivers.triangles?.[d.driver]
+          ? 'Triangular · ' +
+            ['a', 'm', 'b'].map((k) => number(drivers.triangles[d.driver][k], 4)).join(' / ')
+          : drivers.historical_drivers.includes(d.driver)
+            ? 'Histórico'
+            : drivers.spread[d.driver] === preset[d.driver]
+              ? 'Perfil de engenharia'
+              : 'Personalizada',
         number(drivers.spread[d.driver], 4),
         number(d.mean, 4),
         number(d.sd, 4),
@@ -71,7 +76,7 @@ function associationPanel(result, config) {
       ])
     )
   )}
-  <p>Desvios simulados em unidades da variável. Cortes contam sorteios ajustados aos limites. Custo usa ${number(items[0].n)} trajetórias válidas. Economia usa ${number(items[0].n_saving)} pares elegíveis. Sem variação ou com menos de dois valores, a correlação fica indisponível.</p></details></section>`;
+  <p>Desvios simulados em unidades da variável. Triangulares mostram mínimo, moda e máximo. Para normais, os limites são 60–180% do frete, 60–160% da demanda, 0–365 dias, taxa de 0 a 1 e tributo de 0,70 a 1,35. Cortes contam sorteios ajustados aos limites. Custo usa ${number(items[0].n)} trajetórias válidas. Economia usa ${number(items[0].n_saving)} pares elegíveis. Sem variação ou com menos de dois valores, a correlação fica indisponível.</p></details></section>`;
 }
 
 function demandNote(result, config) {
@@ -138,7 +143,7 @@ function sensitivityPanel(items) {
     );
   return `<section class="ni-card ni-workspace-panel" data-testid="paired-sensitivity">
     <h2>Sensibilidade das premissas</h2>
-    <p>Diferença absoluta entre custos anuais ao variar uma premissa por vez, uma dispersão abaixo e acima do valor central. Este ensaio separado usa demanda constante entre meses, sem os sorteios da proxy. O fator tributário incide após o cálculo fiscal.</p>
+    <p>Diferença absoluta entre custos anuais ao variar uma premissa por vez, uma dispersão abaixo e acima do valor central, respeitando os limites da triangular quando ativa. Este ensaio separado usa demanda constante entre meses, sem os sorteios da proxy. O fator tributário incide após o cálculo fiscal.</p>
     <div class="ni-paired-range">${bars.join('')}</div>
     <details><summary>Ver extremos e economia pareada</summary>
     ${table(
@@ -234,6 +239,7 @@ export function renderPairedResults(result, settings, companyId) {
   ${result.diagnostics?.external_shock ? '<p class="ni-note">' + esc(shockText(result.diagnostics.external_shock)) + '</p>' : ''}
   ${demandNote(result, config)}
   ${renderPairedCharts(result)}
+  ${reviewResults(result)}
   ${associationPanel(result, config)}
   <div class="ni-workspace-grid">
     <section class="ni-card ni-workspace-panel">

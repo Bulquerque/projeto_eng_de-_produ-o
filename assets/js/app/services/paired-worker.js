@@ -1,13 +1,14 @@
 import { annualShock, applyShock } from './paired-external.js';
-import { runPairedMonteCarlo } from '../../phase3/paired-monte-carlo.js';
+import { reviewedRun } from '../../phase3/paired-comparison.js';
 
 // One run per worker. Keep the protected bundle in memory only for this run.
 self.onmessage = ({ data }) => {
   let sent = 0;
   try {
     const shock = annualShock(data.companyId, data.config);
-    const result = runPairedMonteCarlo({
+    const result = reviewedRun({
       ...data,
+      config: { ...data.config, externalRateShift: shock?.wacc ?? 0 },
       selectedScenario: applyShock(data.selectedScenario, shock),
       onProgress(fraction) {
         const progress = Math.floor(fraction * 100);

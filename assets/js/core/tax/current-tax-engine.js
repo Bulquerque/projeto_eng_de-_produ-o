@@ -90,6 +90,7 @@ export function calculateCurrentTax({
   baseTaxBlock = {},
   demandMultiplier = 1,
   baselineBundle = {},
+  esOriginIncentive = null,
 } = {}) {
   const totalTax = safeNumber(baseTaxBlock.total_tax_impact, 0);
   const totalRevenue = fiscalFlows.reduce((sum, flow) => sum + safeNumber(flow.gross_revenue), 0);
@@ -158,7 +159,15 @@ export function calculateCurrentTax({
     } else {
       matchCounts.fallback += 1;
     }
-    current = grossRevenue * appliedRate * safeNumber(demandMultiplier, 1);
+    const incentiveRate =
+      esOriginIncentive?.enabled === true && normalizeText(flow.origin_uf) === 'ES'
+        ? safeNumber(esOriginIncentive.rate_reduction, 0)
+        : 0;
+    current =
+      grossRevenue *
+      appliedRate *
+      (1 - Math.max(0, Math.min(1, incentiveRate))) *
+      safeNumber(demandMultiplier, 1);
     const sourceRow = taxData.find(
       (row) =>
         normalizeText(firstValue(row, ['UF_ORIGEM', 'uf_origem', 'UF Origem'])) ===
@@ -175,6 +184,8 @@ export function calculateCurrentTax({
       current_tax: current,
       total_tax: current,
       tax_rate: appliedRate,
+      origin_incentive_applied: incentiveRate > 0,
+      origin_incentive_rate_reduction: incentiveRate,
       tax_input_source: source,
       tax_input_confidence: source.startsWith('observed_')
         ? isEmpresa1

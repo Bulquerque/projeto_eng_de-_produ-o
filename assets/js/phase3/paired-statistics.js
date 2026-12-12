@@ -43,6 +43,14 @@ export function summarizePairs(samples, requested, canonicalCost, unit) {
   const { costs, savings, ...totals } = metrics(samples);
   const n = costs.length;
   const [wilson_low, wilson_high] = wilson(totals.probability_positive, savings.length);
+  const deltas = samples
+    .map((s) => s.saving_brl)
+    .filter(Number.isFinite)
+    .sort((a, b) => a - b);
+  const pairedMean = mean(samples, 'saving_brl');
+  const pairedError =
+    deltas.length > 1 ? standardDeviation(deltas) / Math.sqrt(deltas.length) : null;
+  const joint = samples.filter((s) => s.saving_brl > 0).length;
   const se = n > 1 ? standardDeviation(costs) / Math.sqrt(n) : null;
   // Integral empírica do quantil no último 5%, inclusive o peso
   // fracionário da observação na fronteira (também para empates).
@@ -51,6 +59,17 @@ export function summarizePairs(samples, requested, canonicalCost, unit) {
   for (let i = 0; i < tail; i++) loss += Math.min(1, tail - i) * costs[n - i - 1];
   return {
     ...totals,
+    paired_difference: {
+      mean: pairedMean,
+      sd: deltas.length > 1 ? standardDeviation(deltas) : null,
+      ci95:
+        pairedError == null
+          ? null
+          : [pairedMean - 1.96 * pairedError, pairedMean + 1.96 * pairedError],
+      quantiles: deltas.length ? [0.05, 0.5, 0.95].map((q) => quantile(deltas, q)) : null,
+    },
+    robust_share: n ? joint / n : null,
+    robust_ci95: wilson(n ? joint / n : 0, n),
     unit,
     canonical_cost: canonicalCost,
     valid_iterations: n,

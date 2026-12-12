@@ -106,11 +106,14 @@ export function buildFiscalFlows({
       credit_eligible:
         flow?.credit_eligible != null
           ? Boolean(flow.credit_eligible)
-          : Boolean(categoryRule.credit_eligible),
+          : Boolean(
+              categoryRule.credit_eligible ?? getFiscalCategoryRule(fiscal_category).credit_eligible
+            ),
       specific_regime: flow?.specific_regime || null,
       selective_tax_category:
         flow?.selective_tax_category ||
         (fiscal_category === 'selective_goods' ? fiscal_category : null),
+      selective_tax_rate: flow?.selective_tax_rate ?? flow?.imposto_seletivo_rate ?? null,
       source_flow: flow,
     });
   }

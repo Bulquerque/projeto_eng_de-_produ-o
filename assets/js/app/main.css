@@ -3434,3 +3434,8 @@ body.network-ui-active {
 .paired-signed::after {content:''; position:absolute; left:50%; top:-4px; bottom:-4px; width:1px; background:#406260}
 .paired-axis {display:flex; justify-content:space-between; color:#426460; font-size:12px}
 @media(max-width:600px) {.ni-paired-range .paired-axis {grid-column:1/-1; grid-row:2}}
+.paired-review textarea,.paired-review pre{box-sizing:border-box;display:block;width:100%;max-width:100%;padding:12px;border:1px solid #c5d5dc;border-radius:8px;background:#f6fafb;color:#183344;font:13px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.paired-review textarea{resize:vertical;background:white}
+.paired-review summary{cursor:pointer}
+.ni-paired-form [data-cost-triangles] .paired-triple{margin-top:10px}
+.ni-paired-form [data-cost-triangles] label{overflow-wrap:anywhere}

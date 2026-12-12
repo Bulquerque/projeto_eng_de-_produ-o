@@ -107,6 +107,7 @@ function buildBaselineReferenceMetrics(baselineRecord) {
 }
 
 function buildRankedScenarios(scoring, records) {
+  let sharedRank = 0;
   const recordById = new Map(records.map((record) => [record.result.scenario_id, record]));
   return scoring.scored_scenarios
     .map((scored) => {
@@ -121,7 +122,10 @@ function buildRankedScenarios(scoring, records) {
       };
     })
     .sort(compareExactRanking)
-    .map((record, index) => ({ ...record, rank: index + 1 }));
+    .map((record, index, rows) => {
+      if (index === 0 || rows[index - 1].final_score !== record.final_score) sharedRank = index + 1;
+      return { ...record, rank: sharedRank };
+    });
 }
 
 export function runOptimization({

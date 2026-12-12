@@ -3,6 +3,13 @@
 import { calculatePhysicalCosts } from './physical-cost-engine.js';
 import { calculateInventoryCost } from '../core/model-configuration.js';
 import { runTaxCalculation } from '../core/tax/tax-orchestrator.js';
+import {
+  storageVariable,
+  storageByCdCost,
+  inventoryMerchandiseBasis,
+  resolveLogisticsRate,
+  logisticsDiagnostics,
+} from './paired-logistics.js';
 
 function revenue(flows) {
   return flows.reduce(
@@ -16,6 +23,13 @@ export function preparePairedCosts({ companyId, scenario, baselineBundle, templa
   const changes = { ...scenario.changes, demand_multiplier: 1, freight_multiplier: 1 };
   const unitScenario = { ...scenario, changes };
   const costs = baselineBundle.costs.costs;
+  if (
+    changes.distribution_fraction != null &&
+    (!Number.isFinite(Number(changes.distribution_fraction)) ||
+      Number(changes.distribution_fraction) < 0 ||
+      Number(changes.distribution_fraction) > 1)
+  )
+    throw new Error('distribution_fraction deve estar entre 0 e 1.');
   if (
     [costs.inventory_cost, costs.storage_cost].some(
       (v) => v == null || !Number.isFinite(Number(v)) || Number(v) < 0
@@ -62,7 +76,19 @@ export function preparePairedCosts({ companyId, scenario, baselineBundle, templa
   });
   const taxById = new Map(tax.flow_breakdown.map((row) => [row.flow_id, row.total_tax]));
   const logistics = new Map(physical.flow_cost_detail.map((row) => [row.flow_id, row]));
+  const explicitStorage = storageByCdCost({
+    companyId,
+    flows: [],
+    changes,
+    fallback: physical.storage_cost,
+  });
+  const inventoryBasis = inventoryMerchandiseBasis(
+    changes,
+    costs.inventory_cost,
+    revenue(baselineBundle.flows)
+  );
   const rates = new Map();
+
   for (const f of templates) {
     const row = logistics.get(f.flow_id);
     const taxCost =
@@ -77,8 +103,8 @@ export function preparePairedCosts({ companyId, scenario, baselineBundle, templa
     )
       throw new Error('Fluxo sem identificador único, tarifa ou vínculo fiscal para a simulação.');
     rates.set(f.flow_id, {
-      distribution: row.distribution_cost,
-      transfer: row.transfer_cost,
+      ...resolveLogisticsRate(f, row, changes),
+      storage: storageVariable(f, changes),
       tax: taxCost,
     });
   }
@@ -88,33 +114,68 @@ export function preparePairedCosts({ companyId, scenario, baselineBundle, templa
       methods: physical.diagnostics.flow_method_counts,
       transfer_methods: physical.diagnostics.transfer_method_counts,
       tax_regime: tax.tax_regime,
+      es_origin_templates: templates.filter((t) => t.origin_uf === 'ES').length,
+      transfer_overrides: [...rates.values()].filter((v) => v.explicit_transfer).length,
       tax_matches: tax.tax_input_match_summary ?? null,
       fiscal_coverage_limited: tax.tax_coverage?.coverage_limited ?? null,
-      storage_annual: physical.storage_cost,
+      storage_annual_fixed: explicitStorage.cost,
+      inventory_method: inventoryBasis.method,
+      storage_method: explicitStorage.method,
+      logistics: logisticsDiagnostics(physical.flow_cost_detail),
+      storage_warnings: explicitStorage.warnings,
+      reconstruction: (() => {
+        const baseFlows = baselineBundle.flows;
+        const observed = new Map(
+          baseFlows
+            .filter(
+              (f) =>
+                f.flow_id != null && Number.isFinite(f.distribution_cost) && f.distribution_cost > 0
+            )
+            .map((f) => [f.flow_id, f.distribution_cost])
+        );
+        const errors = [];
+        for (const t of templates) {
+          const actual = observed.get(t.reference_flow_id);
+          if (t.reallocation_status === 'unchanged' && actual && companyId === 'empresa1')
+            errors.push(Math.abs(rates.get(t.flow_id).distribution - actual) / actual);
+        }
+        return {
+          same_cd_flow_count: errors.length,
+          distribution_mape_pct: errors.length
+            ? (100 * errors.reduce((a, b) => a + b, 0)) / errors.length
+            : null,
+          excluded_flow_count: baseFlows.length - errors.length,
+        };
+      })(),
     },
     // Cada montante tem unidade R$/ano ao ritmo do mês, antes de somar 1/12.
     price({ flows, servedRatio }, inputs) {
-      let distribution = 0,
+      let storage = explicitStorage.cost,
+        distribution = 0,
         transfer = 0,
         tax = 0;
       for (const f of flows) {
         const rate = rates.get(f.flow_id);
         if (!rate || !(f.scale >= 0) || !Number.isFinite(f.scale))
           throw new Error('Escala ou rota de atendimento inválida.');
+        storage += rate.storage * f.scale;
         distribution += rate.distribution * f.scale;
         transfer += rate.transfer * f.scale;
         tax += rate.tax * f.scale;
       }
-      const inventory = calculateInventoryCost({
-        baseInventoryCost: costs.inventory_cost,
-        demandMultiplier: servedRatio,
-        inventoryDays: inputs.inventory_days,
-        wacc: inputs.wacc,
-      });
+      const inventory =
+        inventoryBasis.cmv == null
+          ? calculateInventoryCost({
+              baseInventoryCost: inventoryBasis.legacyCost,
+              demandMultiplier: servedRatio,
+              inventoryDays: inputs.inventory_days,
+              wacc: inputs.wacc,
+            })
+          : ((inventoryBasis.cmv * servedRatio * inputs.inventory_days) / 365) * inputs.wacc;
       const components = {
         distribution: distribution * inputs.freight_multiplier,
         transfer: transfer * inputs.freight_multiplier,
-        storage: physical.storage_cost,
+        storage: storage * (inputs.storage_multiplier ?? 1),
         inventory,
         tax: tax * inputs.tax_multiplier,
       };

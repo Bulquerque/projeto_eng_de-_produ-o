@@ -135,14 +135,19 @@ export function runSensitivityMatrix({
 
 // Variação local, um fator por vez, sob as mesmas condições nas duas redes.
 // A avaliação é injetada para reutilizar a política física da análise pareada.
-export function pairedSensitivity({ base, spread, evaluate }) {
+export function pairedSensitivity({ base, spread, triangles = {}, evaluate }) {
   const center = evaluate(base);
   return Object.entries(spread)
     .map(([driver, width]) => {
       const additive = driver === 'inventory_days' || driver === 'wacc';
       const step = width * (additive ? 1 : base[driver]);
-      const low = Math.max(additive ? 0 : Number.EPSILON, base[driver] - step);
+      const low = Math.max(
+        triangles[driver]?.a ?? -Infinity,
+        additive ? 0 : Number.EPSILON,
+        base[driver] - step
+      );
       const high = Math.min(
+        triangles[driver]?.b ?? Infinity,
         driver === 'inventory_days' ? 365 : driver === 'wacc' ? 1 : Infinity,
         base[driver] + step
       );
