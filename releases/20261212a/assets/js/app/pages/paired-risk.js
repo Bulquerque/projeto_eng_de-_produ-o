@@ -5,6 +5,9 @@ import { renderPairedResults } from './paired-results.js';
 
 function panel(state) {
   const demo = state.context.company_id === 'empresa_mock';
+  if (demo && !state.ui.paired_running && (state.ui.loading || !state.data.baseline)) {
+    return '<section class="ni-card ni-workspace-panel" role="status">Preparando a rede de demonstração…</section>';
+  }
   if (
     !demo &&
     (!state.data.selected_scenario || !state.data.scenario_result || state.ui.scenario_draft_dirty)

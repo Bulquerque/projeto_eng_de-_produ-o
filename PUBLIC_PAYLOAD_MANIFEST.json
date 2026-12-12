@@ -153,8 +153,8 @@
     },
     {
       "path": "releases/20261212a/assets/js/app/pages/paired-risk.js",
-      "bytes": 3431,
-      "sha256": "38b1aa596a3a274b38535a96ac3faac989428f5769176849a374d83124d766bb"
+      "bytes": 3644,
+      "sha256": "7d09458a66db72cc82f2443c08b61cba98fd380e7c5b4b8a2f9eb5119a6cde64"
     },
     {
       "path": "releases/20261212a/assets/js/app/pages/scenarios.js",
